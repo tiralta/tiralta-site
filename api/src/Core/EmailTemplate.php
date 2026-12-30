@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Velora\Core;
+namespace Tiralta\Core;
 
-use Velora\Core\Locale\LocaleManager;
+use Tiralta\Core\Locale\LocaleManager;
 
 /**
- * قالب استاندارد و ریسپانسیو ایمیل‌های پلتفرم VELORA
+ * قالب استاندارد و ریسپانسیو ایمیل‌های پلتفرم TIRALTA
  * منطبق بر استانداردهای کلاینت‌های مدرن (Gmail, Outlook, Apple Mail) و قوانین آنتی‌اسپم.
  */
 final class EmailTemplate
@@ -100,9 +100,9 @@ HTML;
 <table role="presentation" width="620" cellspacing="0" cellpadding="0" border="0" style="width:100%;max-width:620px;background:#0e1626;border:1px solid #26334d;border-radius:16px;overflow:hidden;box-shadow:0 12px 32px rgba(10,16,29,0.22);">
 <tr><td align="center" style="padding:28px 25px 22px;background:#0a101d;border-bottom:1px solid #26334d;">
 <a href="{$frontendBase}" style="text-decoration:none;display:inline-block;">
-  <img src="{$logoUrlSafe}" width="52" height="52" alt="VELORA TRADE" style="display:block;margin:0 auto 10px;width:52px;height:52px;border:0;outline:none;" />
+  <img src="{$logoUrlSafe}" width="52" height="52" alt="TIRALTA TRADE" style="display:block;margin:0 auto 10px;width:52px;height:52px;border:0;outline:none;" />
 </a>
-<div style="font-family:Arial,Tahoma,sans-serif;font-size:24px;line-height:28px;font-weight:bold;letter-spacing:4px;color:#d4af37;text-align:center;direction:ltr;">VELORA</div>
+<div style="font-family:Arial,Tahoma,sans-serif;font-size:24px;line-height:28px;font-weight:bold;letter-spacing:4px;color:#d4af37;text-align:center;direction:ltr;">TIRALTA</div>
 <div style="margin-top:6px;font-family:Arial,Tahoma,sans-serif;font-size:11px;letter-spacing:3px;color:#cbd5e1;text-align:center;direction:ltr;">{$subtitleSafe}</div>
 </td></tr>
 <tr><td style="padding:30px 26px;font-family:Tahoma,Arial,sans-serif;color:#f3f4f6;direction:{$direction};text-align:{$textAlign};">

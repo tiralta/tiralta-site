@@ -1,4 +1,4 @@
-VELORA browser OCR language assets
+TIRALTA browser OCR language assets
 
 These runtime assets are pinned local copies from the following npm packages:
 - eng.traineddata.gz: @tesseract.js-data/eng version 1.0.0, file 4.0.0_best_int/eng.traineddata.gz

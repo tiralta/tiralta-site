@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Velora\AI\Services;
+namespace Tiralta\AI\Services;
 
-use Velora\AI\Providers\CredentialStatus;
-use Velora\AI\Repositories\AICredentialMetadataRepository;
+use Tiralta\AI\Providers\CredentialStatus;
+use Tiralta\AI\Repositories\AICredentialMetadataRepository;
 
 /**
  * Runtime activation gate.

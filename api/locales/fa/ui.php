@@ -1,7 +1,7 @@
 <?php
 
 /**
- * VELORA — Persian Translation File
+ * TIRALTA — Persian Translation File
  * 
  * This file contains all static UI translations for Persian language.
  * Organized by category for easy maintenance.
@@ -133,7 +133,7 @@ return [
         'register_button' => 'ثبت‌نام',
         'logout_button' => 'خروج از حساب',
         'welcome_back' => 'خوش برگشتید',
-        'welcome_message' => 'به ولورا خوش آمدید',
+        'welcome_message' => 'به تیرالتا خوش آمدید',
         'password_requirements' => 'حداقل 8 کاراکتر، شامل یک حرف انگلیسی و یک عدد',
         'email_sent' => 'ایمیل ارسال شد',
         'check_email' => 'صندوق ورودی خود را چک کنید',

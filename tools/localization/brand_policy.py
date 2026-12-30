@@ -19,8 +19,8 @@ def localized_message_keys(policy: dict[str, Any], locale: str) -> set[str]:
 
 
 def default_token(policy: dict[str, Any]) -> str:
-    value = policy.get("defaultToken", "VELORA")
-    return str(value) if isinstance(value, str) and value else "VELORA"
+    value = policy.get("defaultToken", "TIRALTA")
+    return str(value) if isinstance(value, str) and value else "TIRALTA"
 
 
 def localized_token(policy: dict[str, Any], locale: str) -> str | None:

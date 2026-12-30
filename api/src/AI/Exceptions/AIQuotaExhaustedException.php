@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Velora\AI\Exceptions;
+namespace Tiralta\AI\Exceptions;
 
 /**
  * Quota exhausted, rate limited, or API key missing/invalid.

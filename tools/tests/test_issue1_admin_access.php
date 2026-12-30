@@ -70,9 +70,9 @@ putenv('MAIL_DRIVER=log');
 file_put_contents($tmp . '/config/velora.env', "APP_ENV=local\nDB_DRIVER=sqlite\nDB_DATABASE={$tmp}/data/v.sqlite\nJWT_SECRET=" . str_repeat('j', 48) . "\nAPP_ENCRYPTION_KEY=" . base64_encode(random_bytes(32)) . "\nCORS_ALLOWED_ORIGINS=http://localhost\nFRONTEND_URL=http://localhost\nMAIL_DRIVER=log\n");
 require $root . '/api/src/bootstrap.php';
 
-use Velora\Auth\AuthMiddleware;
-use Velora\Core\Request;
-use Velora\Core\Exceptions\ForbiddenException;
+use Tiralta\Auth\AuthMiddleware;
+use Tiralta\Core\Request;
+use Tiralta\Core\Exceptions\ForbiddenException;
 
 $forbidden = null;
 try {

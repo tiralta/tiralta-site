@@ -150,13 +150,13 @@ if (!is_file($ROOT . '/config/velora.env')) {
 ini_set('error_log', $ROOT . '/logs/php-error.log');
 require dirname(__DIR__, 2) . '/api/src/bootstrap.php';
 
-use Velora\Admin\IntegrationConnectivityProbe;
-use Velora\Admin\IntegrationHealthRepository;
-use Velora\Admin\SystemHealthController;
-use Velora\Admin\SystemHealthService;
-use Velora\Admin\SystemLogController;
-use Velora\Core\Request;
-use Velora\Core\SystemLogRepository;
+use Tiralta\Admin\IntegrationConnectivityProbe;
+use Tiralta\Admin\IntegrationHealthRepository;
+use Tiralta\Admin\SystemHealthController;
+use Tiralta\Admin\SystemHealthService;
+use Tiralta\Admin\SystemLogController;
+use Tiralta\Core\Request;
+use Tiralta\Core\SystemLogRepository;
 
 $pdo = new PDO('sqlite:' . $ROOT . '/data/velora.sqlite');
 $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
@@ -189,16 +189,16 @@ switch ($case) {
 
     // ---- RBAC ----
     case 'user_diagnostics':
-        \Velora\Auth\AuthMiddleware::adminOnly()(mkRequest('/api/v1/admin/system/diagnostics', [], 'user', 3));
+        \Tiralta\Auth\AuthMiddleware::adminOnly()(mkRequest('/api/v1/admin/system/diagnostics', [], 'user', 3));
         echo json_encode(['ok' => true]); break;
     case 'user_logs':
-        \Velora\Auth\AuthMiddleware::adminOnly()(mkRequest('/api/v1/admin/logs/system', [], 'user', 3));
+        \Tiralta\Auth\AuthMiddleware::adminOnly()(mkRequest('/api/v1/admin/logs/system', [], 'user', 3));
         echo json_encode(['ok' => true]); break;
     case 'admin_diagnostics':
-        \Velora\Auth\AuthMiddleware::requirePermission(\Velora\Auth\Role::P_SYSTEM_HEALTH_VIEW)(mkRequest('/api/v1/admin/system/diagnostics', [], 'admin', 4));
+        \Tiralta\Auth\AuthMiddleware::requirePermission(\Tiralta\Auth\Role::P_SYSTEM_HEALTH_VIEW)(mkRequest('/api/v1/admin/system/diagnostics', [], 'admin', 4));
         (new SystemHealthController())->diagnostics(mkRequest('/api/v1/admin/system/diagnostics', [], 'admin', 4)); break;
     case 'admin_logs':
-        \Velora\Auth\AuthMiddleware::requirePermission(\Velora\Auth\Role::P_SYSTEM_LOGS_VIEW)(mkRequest('/api/v1/admin/logs/system', [], 'admin', 4));
+        \Tiralta\Auth\AuthMiddleware::requirePermission(\Tiralta\Auth\Role::P_SYSTEM_LOGS_VIEW)(mkRequest('/api/v1/admin/logs/system', [], 'admin', 4));
         (new SystemLogController())->index(mkRequest('/api/v1/admin/logs/system', [], 'admin', 4)); break;
 
     // ---- Diagnostics ----
@@ -221,7 +221,7 @@ switch ($case) {
         );
         $s->refresh(mkRequest('/api/v1/admin/system/diagnostics/refresh', [], 'admin', 4)); break;
     case 'probe_notconfigured':
-        \Velora\Core\SecureCredentialStore::encryptDelete(\Velora\Core\IntegrationConfigResolver::SECRET_METAAPI_TOKEN);
+        \Tiralta\Core\SecureCredentialStore::encryptDelete(\Tiralta\Core\IntegrationConfigResolver::SECRET_METAAPI_TOKEN);
         $s = new SystemHealthController(
             new SystemHealthService(new IntegrationHealthRepository()),
             new IntegrationHealthRepository(),
@@ -231,8 +231,8 @@ switch ($case) {
 
     // ---- System logs ----
     case 'log_write':
-        \Velora\Core\SystemLogRepository::recordIfAvailable('ERROR', 'metaapi', 'Connection failed for ' . $SECRET, 'req_abc', 'ctx-health', 5, 'NETWORK_ERROR', ['token' => $SS]);
-        \Velora\Core\SystemLogRepository::recordIfAvailable('INFO', 'auth', 'Login successful', 'req_def', 'ctx-health', 3, null, []);
+        \Tiralta\Core\SystemLogRepository::recordIfAvailable('ERROR', 'metaapi', 'Connection failed for ' . $SECRET, 'req_abc', 'ctx-health', 5, 'NETWORK_ERROR', ['token' => $SS]);
+        \Tiralta\Core\SystemLogRepository::recordIfAvailable('INFO', 'auth', 'Login successful', 'req_def', 'ctx-health', 3, null, []);
         echo 'LOG_WRITE_OK'; break;
     case 'log_read':
         (new SystemLogController())->index(mkRequest('/api/v1/admin/logs/system?page=1&per_page=50', [], 'admin', 4)); break;

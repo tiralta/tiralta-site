@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Velora\AI\Repositories;
+namespace Tiralta\AI\Repositories;
 
 /**
  * Key-value store for the Admin-managed GLOBAL AI settings (v1.4).

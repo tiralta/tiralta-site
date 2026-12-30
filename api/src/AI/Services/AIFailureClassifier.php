@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-namespace Velora\AI\Services;
+namespace Tiralta\AI\Services;
 
-use Velora\AI\Exceptions\AIConsentRequiredException;
-use Velora\AI\Exceptions\AIException;
-use Velora\AI\Exceptions\AIProviderException;
-use Velora\AI\Exceptions\AIQuotaExhaustedException;
-use Velora\AI\Exceptions\AITimeoutException;
-use Velora\AI\Exceptions\AIValidationException;
+use Tiralta\AI\Exceptions\AIConsentRequiredException;
+use Tiralta\AI\Exceptions\AIException;
+use Tiralta\AI\Exceptions\AIProviderException;
+use Tiralta\AI\Exceptions\AIQuotaExhaustedException;
+use Tiralta\AI\Exceptions\AITimeoutException;
+use Tiralta\AI\Exceptions\AIValidationException;
 
 /**
  * Centralized failure classification for the provider fallback chain.

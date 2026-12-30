@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
-VELORA — FRONTEND_URL staging safety guard
-Run ID: VELORA-FRONTEND-URL-GUARD
+TIRALTA — FRONTEND_URL staging safety guard
+Run ID: TIRALTA-FRONTEND-URL-GUARD
 
 Purpose
 -------
@@ -221,7 +221,7 @@ def main() -> int:
 
     value = data.get(KEY)
 
-    print("VELORA FRONTEND_URL guard")
+    print("TIRALTA FRONTEND_URL guard")
     print(f"  APP_ENV        : {app_env}")
     print(f"  mode           : {'production (advisory)' if is_production else 'non-production (blocking)'}")
     print(f"  expected origin: {args.expect}")

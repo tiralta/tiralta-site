@@ -1,5 +1,5 @@
 
--- FIXES FOR VELORA DATABASE (Based on analysis)
+-- FIXES FOR TIRALTA DATABASE (Based on analysis)
 -- Applied to: piknet_velora
 
 ALTER TABLE users

@@ -4,9 +4,9 @@ Focused contracts for the owner-ordered shell refinement (brand identity,
 header controls, account control, theme control, footer), asserted against a
 served artifact with a stubbed data layer:
 
-  R1  real Velora logo (site SVG asset + gradient defs), no letter "V" block
+  R1  real Tiralta logo (site SVG asset + gradient defs), no letter "V" block
   R2  header shows NO hostname/URL/route — environment = real backend state
-  R3  watermark = clean "VELORA ADMIN" (no build tag for users, "[object Object]"
+  R3  watermark = clean "TIRALTA ADMIN" (no build tag for users, "[object Object]"
       impossible), dev-only build tag from real provenance token
   R4  theme control: sun/moon SVG, localized accessible label, persistence,
       keyboard operation
@@ -39,7 +39,7 @@ try:
         OUT["R1_svg_paths"] = pg.evaluate("()=>document.querySelectorAll('.brand .logo-mark svg path, .brand .logo-mark svg rect').length")
         OUT["R1_grad"] = pg.evaluate("()=>{const s=document.querySelector('.brand .logo-mark svg'); return s? (s.outerHTML.match(/url\\(#vl-g[A-Z]\\)/g)||[]).length : 0}")
         OUT["R1_defs"] = pg.evaluate("()=>!!document.querySelector('#vl-gA')&&!!document.querySelector('#vl-gC')&&!!document.querySelector('#vl-gD')")
-        OUT["R1_no_text_V"] = pg.evaluate("()=>document.querySelector('.brand .logo-mark').textContent.trim()==='' && document.querySelector('.brand .logo-txt b').textContent==='VELORA'")
+        OUT["R1_no_text_V"] = pg.evaluate("()=>document.querySelector('.brand .logo-mark').textContent.trim()==='' && document.querySelector('.brand .logo-txt b').textContent==='TIRALTA'")
         OUT["R1_no_img"] = pg.evaluate("()=>document.querySelectorAll('.brand img').length===0")
         pg.close()
         # ---------- B) header environment: no hostnames/URLs ----------
@@ -154,12 +154,12 @@ chk("js", len(OUT["js"]) == 0)
 chk("R1_logo_paths", OUT["R1_svg_paths"] >= 7)
 chk("R1_grad_refs", OUT["R1_grad"] >= 3)
 chk("R1_defs", OUT["R1_defs"] is True)
-chk("R1_no_text_V", OUT["R1_no_text_V"] is True)  # real-site structure: no stray text in the tile; wordmark VELORA in .logo-txt
+chk("R1_no_text_V", OUT["R1_no_text_V"] is True)  # real-site structure: no stray text in the tile; wordmark TIRALTA in .logo-txt
 chk("R1_no_img", OUT["R1_no_img"] is True)
 chk("R2_ready_env", OUT["R2_env"]["chip"] == "LIVE" and OUT["R2_env"]["host"] == "متصل به بک‌اند" and OUT["R2_env"]["sub"] == "زنده · پاسخ‌گوی واقعی")
 chk("R2_demo_env", OUT["R2_demo"]["chip"] == "LOCAL" and OUT["R2_demo"]["host"] == "بدون لایهٔ داده")
 chk("R2_no_urls", OUT["R2_scan"] == [])
-chk("R3_wm_clean", OUT["R3_wm"] == "VELORA ADMIN")
+chk("R3_wm_clean", OUT["R3_wm"] == "TIRALTA ADMIN")
 chk("R3_devonly_empty", OUT["R3_devonly_empty"]["sb"] == "" and OUT["R3_devonly_empty"]["wm"] == "")
 chk("R3_no_object", OUT["R3_no_object"] is False)
 chk("R3_release_tag", OUT["R3_release_tag"]["sb"] == "velora-shellref-TEST" and OUT["R3_release_tag"]["wm"] == "velora-shellref-TEST")

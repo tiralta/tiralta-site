@@ -2,17 +2,17 @@
 
 declare(strict_types=1);
 
-namespace Velora\Accounts;
+namespace Tiralta\Accounts;
 
 use Closure;
 use PDO;
-use Velora\Core\Config;
-use Velora\Core\Crypto;
-use Velora\Core\Database;
-use Velora\Core\Exceptions\ApiException;
-use Velora\Core\Exceptions\ConflictException;
-use Velora\Trades\MetaApiDealAssembler;
-use Velora\Trades\MetaApiInstantResolver;
+use Tiralta\Core\Config;
+use Tiralta\Core\Crypto;
+use Tiralta\Core\Database;
+use Tiralta\Core\Exceptions\ApiException;
+use Tiralta\Core\Exceptions\ConflictException;
+use Tiralta\Trades\MetaApiDealAssembler;
+use Tiralta\Trades\MetaApiInstantResolver;
 
 /**
  * MetaApi bridge with durable provisioning operations and reconciliation-safe
@@ -50,8 +50,8 @@ final class MetaApiService
         // Phase C: read via IntegrationConfigResolver so an Admin-managed value
         // (encrypted store) is effective at runtime, with ENV / velora.env as
         // the documented fallbacks. Precedence lives in ONE place.
-        $this->apiToken = \Velora\Core\IntegrationConfigResolver::metaApiToken();
-        $configured = rtrim(\Velora\Core\IntegrationConfigResolver::metaApiBaseUrl(), '/');
+        $this->apiToken = \Tiralta\Core\IntegrationConfigResolver::metaApiToken();
+        $configured = rtrim(\Tiralta\Core\IntegrationConfigResolver::metaApiBaseUrl(), '/');
         $this->provisioningBaseUrl = str_replace('mt-client-api-v1', 'mt-provisioning-api-v1', $configured);
         $this->clientBaseUrl = str_replace('mt-provisioning-api-v1', 'mt-client-api-v1', $configured);
     }
@@ -400,7 +400,7 @@ final class MetaApiService
         try {
             if (!$created['created']) {
                 // Any prior attempt may have ended after the provider accepted
-                // creation but before Velora observed/persisted the response.
+                // creation but before Tiralta observed/persisted the response.
                 $providerAccountId = $this->reconcileProviderMarker($marker);
             }
             if ($providerAccountId === null && !empty($operation['provider_account_id'])) {
@@ -525,7 +525,7 @@ final class MetaApiService
         return $account;
     }
 
-    /** External-first deletion; only Velora-marked provider resources are automatic. */
+    /** External-first deletion; only Tiralta-marked provider resources are automatic. */
     public function deleteAccount(int $accountId, int $userId): void
     {
         $account = $this->accounts->findByIdForUser($accountId, $userId);
@@ -540,7 +540,7 @@ final class MetaApiService
         $operation = $this->operations->findByAccount($accountId);
         if ($operation === null || empty($operation['provider_marker']) || empty($operation['provider_account_id'])) {
             throw new ConflictException(
-                'Automatic provider deletion is refused because no Velora operation marker is recorded.',
+                'Automatic provider deletion is refused because no Tiralta operation marker is recorded.',
                 'METAAPI_MARKER_REQUIRED'
             );
         }

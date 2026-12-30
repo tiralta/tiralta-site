@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-namespace Velora\Admin;
+namespace Tiralta\Admin;
 
-use Velora\AI\Providers\GeminiProvider;
-use Velora\AI\Services\AiRouteResolver;
-use Velora\Core\RateLimiter;
-use Velora\Core\Request;
-use Velora\Core\Response;
-use Velora\Core\Exceptions\ValidationException;
+use Tiralta\AI\Providers\GeminiProvider;
+use Tiralta\AI\Services\AiRouteResolver;
+use Tiralta\Core\RateLimiter;
+use Tiralta\Core\Request;
+use Tiralta\Core\Response;
+use Tiralta\Core\Exceptions\ValidationException;
 
 /**
  * Phase B — Admin-managed GLOBAL AI route.

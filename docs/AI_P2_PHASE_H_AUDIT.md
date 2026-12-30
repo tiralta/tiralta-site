@@ -19,14 +19,14 @@
 `trades.id, user_id, account_id, symbol, direction, entry_price, exit_price, volume, commission, swap, profit_loss, r_multiple, open_time, close_time, occurred_open_at_utc, created_at …`
 `trading_accounts.id, user_id, provider, platform, sync_status, last_synced_at, connection_checked_at, consecutive_errors, last_error …`
 
-- `profit_loss` is the canonical per-trade P&L. A documented, canonical aggregator already exists: `Velora\Dashboard\MetricsService` (bcmath: win/loss/breakeven, totalPnl, win rate). Trading P&L is **trading performance ⇒ NOT platform revenue**.
+- `profit_loss` is the canonical per-trade P&L. A documented, canonical aggregator already exists: `Tiralta\Dashboard\MetricsService` (bcmath: win/loss/breakeven, totalPnl, win rate). Trading P&L is **trading performance ⇒ NOT platform revenue**.
 - Sample: 3 trades (XAUUSD buy +118, EURUSD sell +90, BTCUSD buy −50), all user_id=2.
 
 ### AI — `ai_requests` (10 cols) + `ai_jobs` + `ai_feature_providers` + `ai_global_settings`
 `ai_requests.id, user_id, feature, provider, model, prompt_hash, tokens_used, status, cost, created_at`
 
 - **`ai_requests` is the authoritative request ledger** (not `system_logs`). `status` includes `success` / `quota_exhausted`. `tokens_used`, `cost` present.
-- Canonical accessor: `Velora\AI\Repositories\AIRequestRepository` (note its `usageStats()` is written in MySQL syntax and is therefore not used here; Phase H queries `ai_requests` directly through the service, which is the same authoritative table).
+- Canonical accessor: `Tiralta\AI\Repositories\AIRequestRepository` (note its `usageStats()` is written in MySQL syntax and is therefore not used here; Phase H queries `ai_requests` directly through the service, which is the same authoritative table).
 - Sample: 3 requests (trade_analysis gemini success 320t; extraction gemini success 880t; weekly_report gemini quota_exhausted 120t), user_id=2. `ai_jobs`=0, `ai_feature_providers`=0.
 
 ### Integrations — `integration_health` (6 cols) + `integration_settings`
@@ -35,8 +35,8 @@
 - Authoritative health ledger (`IntegrationHealthRepository`). Sample: metaapi NOT_CONFIGURED, email HEALTHY.
 
 ### Operational — `system_logs` (10 cols) + `admin_audit_logs` (13 cols)
-`system_logs.id, severity, source, message, request_id, correlation_id, user_id, error_code, metadata_json, created_at` — canonical via `Velora\Core\SystemLogRepository`.
-`admin_audit_logs.id, actor_user_id, actor_role, action, target_type, target_id, result, summary, ip_address, user_agent, context_id, metadata_json, created_at` — canonical via `Velora\Admin\AdminAuditLogRepository`.
+`system_logs.id, severity, source, message, request_id, correlation_id, user_id, error_code, metadata_json, created_at` — canonical via `Tiralta\Core\SystemLogRepository`.
+`admin_audit_logs.id, actor_user_id, actor_role, action, target_type, target_id, result, summary, ip_address, user_agent, context_id, metadata_json, created_at` — canonical via `Tiralta\Admin\AdminAuditLogRepository`.
 Sample: 3 system_logs (INFO auth, WARN metaapi, ERROR api); 40 admin_audit_logs.
 
 ### Feature flags — `ai_feature_flags` (canonical via `AIFeatureFlagRepository`), `ai_provider_credentials` (secrets — **never surfaced**).

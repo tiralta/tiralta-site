@@ -1,7 +1,7 @@
 <?php
 
 /**
- * VELORA — English Translation File
+ * TIRALTA — English Translation File
  * 
  * This file contains all static UI translations for English language.
  * Organized by category for easy maintenance.
@@ -133,7 +133,7 @@ return [
         'register_button' => 'Sign Up',
         'logout_button' => 'Logout',
         'welcome_back' => 'Welcome Back',
-        'welcome_message' => 'Welcome to Velora',
+        'welcome_message' => 'Welcome to Tiralta',
         'password_requirements' => 'Minimum 8 characters, including one letter and one number',
         'email_sent' => 'Email sent',
         'check_email' => 'Check your inbox',

@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace Velora\AI\Extraction;
+namespace Tiralta\AI\Extraction;
 
-use Velora\AI\DTOs\AIRequestDTO;
-use Velora\AI\Exceptions\AIException;
-use Velora\AI\Prompts\PromptManager;
-use Velora\AI\Services\AIManager;
-use Velora\AI\Services\ImageProcessor;
+use Tiralta\AI\DTOs\AIRequestDTO;
+use Tiralta\AI\Exceptions\AIException;
+use Tiralta\AI\Prompts\PromptManager;
+use Tiralta\AI\Services\AIManager;
+use Tiralta\AI\Services\ImageProcessor;
 
 /**
  * High-level extraction service — hardened foundation.
@@ -27,7 +27,7 @@ final class ScreenshotExtractor implements VisionExtractorInterface
     /**
      * Generic generate for future compatibility.
      */
-    public function generate(\Velora\AI\DTOs\AIRequestDTO $request, float $deadline): \Velora\AI\DTOs\AIResponseDTO
+    public function generate(\Tiralta\AI\DTOs\AIRequestDTO $request, float $deadline): \Tiralta\AI\DTOs\AIResponseDTO
     {
         $prompt = $request->prompt;
         if ($prompt === '') {

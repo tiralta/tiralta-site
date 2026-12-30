@@ -46,7 +46,7 @@ if (!is_file($ROOT . '/config/velora.env')) {
 
 require dirname(__DIR__, 2) . '/api/src/bootstrap.php';
 
-use Velora\AI\Services\EffectiveConfigService;
+use Tiralta\AI\Services\EffectiveConfigService;
 
 $failures = 0;
 $checks = 0;

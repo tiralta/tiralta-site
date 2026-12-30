@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Velora\Core\Exceptions;
+namespace Tiralta\Core\Exceptions;
 
 /**
  * 503 — the service is temporarily unable to handle the request, typically

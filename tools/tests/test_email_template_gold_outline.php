@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Velora\Core\Locale;
+namespace Tiralta\Core\Locale;
 
 final class LocaleManager
 {
@@ -20,13 +20,13 @@ final class LocaleManager
             'email.common.privacy' => 'Privacy',
             'email.common.contact' => 'Support',
             'email.common.rightsReserved' => 'All rights reserved.',
-            'email.common.copyright' => '© ' . ($params['year'] ?? '2026') . ' VELORA TRADE',
+            'email.common.copyright' => '© ' . ($params['year'] ?? '2026') . ' TIRALTA TRADE',
         ];
         return $values[$key] ?? $key;
     }
 }
 
-namespace Velora\Core;
+namespace Tiralta\Core;
 
 final class Config
 {

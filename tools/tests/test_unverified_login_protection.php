@@ -66,13 +66,13 @@ try {
         ->execute([$email, password_hash($password, PASSWORD_BCRYPT), 'Gate User']);
     $userId = (int) $pdo->lastInsertId();
 
-    $auth = new Velora\Auth\AuthService();
+    $auth = new Tiralta\Auth\AuthService();
 
     // --- Gate: unverified credentials must be rejected -----------------------
     $blocked = null;
     try {
         $auth->login(['email' => $email, 'password' => $password], '10.0.0.1', 'gate-test');
-    } catch (Velora\Core\Exceptions\UnauthorizedException $e) {
+    } catch (Tiralta\Core\Exceptions\UnauthorizedException $e) {
         $blocked = $e;
     }
     $expect($blocked !== null, 'login with an unverified email must be rejected');

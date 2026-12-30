@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Velora\Trades;
+namespace Tiralta\Trades;
 
-use Velora\Core\Exceptions\ValidationException;
+use Tiralta\Core\Exceptions\ValidationException;
 
 /**
  * Trade business logic: validate input, compute PnL/R-multiple via
@@ -19,7 +19,7 @@ final class TradeService
     public function __construct(
         private readonly TradeRepository $repository = new TradeRepository(),
         private readonly TradeTimeResolutionService $timeResolution = new TradeTimeResolutionService(),
-        private readonly \Velora\Accounts\AccountRepository $accounts = new \Velora\Accounts\AccountRepository(),
+        private readonly \Tiralta\Accounts\AccountRepository $accounts = new \Tiralta\Accounts\AccountRepository(),
         // Session is DERIVED from canonical UTC. Production reads the spec's
         // approved windows; while those are empty (unapproved) the engine
         // reports 'unconfigured' and never invents labels. Activation is a
@@ -226,16 +226,16 @@ final class TradeService
         // بررسی اولین معامله و ارسال ایمیل + دستاورد جدید
         try {
             if ($this->repository->countTradesForUser($userId) === 1) {
-                $user = (new \Velora\Auth\UserRepository())->findById($userId);
+                $user = (new \Tiralta\Auth\UserRepository())->findById($userId);
                 if ($user !== null) {
-                    $dashboardUrl = rtrim((string) \Velora\Core\Config::get('frontend_url', 'https://veloratrade.ir'), '/') . '/dashboard';
-                    $profileUrl = rtrim((string) \Velora\Core\Config::get('frontend_url', 'https://veloratrade.ir'), '/') . '/profile';
-                    $emailLocale = \Velora\Core\NotificationService::resolveEmailLocale(
+                    $dashboardUrl = rtrim((string) \Tiralta\Core\Config::get('frontend_url', 'https://veloratrade.ir'), '/') . '/dashboard';
+                    $profileUrl = rtrim((string) \Tiralta\Core\Config::get('frontend_url', 'https://veloratrade.ir'), '/') . '/profile';
+                    $emailLocale = \Tiralta\Core\NotificationService::resolveEmailLocale(
                         $user['locale'] ?? null,
                         null,
                     );
 
-                    \Velora\Core\NotificationService::sendFirstTradeEmail(
+                    \Tiralta\Core\NotificationService::sendFirstTradeEmail(
                         $user['email'],
                         $user['full_name'] ?: $user['email'],
                         $created['symbol'],
@@ -247,13 +247,13 @@ final class TradeService
 
                     $achievementTitleKey = 'achievements.firstTrade.title';
                     $achievementDescriptionKey = 'achievements.firstTrade.description';
-                    if ((new \Velora\Core\UserAchievementRepository())->unlock(
+                    if ((new \Tiralta\Core\UserAchievementRepository())->unlock(
                         $userId,
                         'FIRST_TRADE',
                         $achievementTitleKey,
                         $achievementDescriptionKey,
                     )) {
-                        \Velora\Core\NotificationService::sendAchievementUnlockedEmail(
+                        \Tiralta\Core\NotificationService::sendAchievementUnlockedEmail(
                             $user['email'],
                             $user['full_name'] ?: $user['email'],
                             $achievementTitleKey,

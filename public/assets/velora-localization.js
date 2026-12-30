@@ -1,5 +1,5 @@
 /*
- * VELORA presentation-only localization.
+ * TIRALTA presentation-only localization.
  * Server/build-localized HTML owns first paint. Browser catalogs are feature-scoped,
  * cacheable assets; live/data APIs remain locale-neutral and never pass through translation.
  */
@@ -8,7 +8,7 @@
 
   var registry = global.__VELORA_LOCALE_REGISTRY__;
   if (!registry || !registry.locales || typeof registry.locales !== 'object') {
-    throw new Error('VELORA locale registry must load before velora-localization.js');
+    throw new Error('TIRALTA locale registry must load before velora-localization.js');
   }
   var localeIndex = Object.create(null);
   Object.keys(registry.locales).forEach(function (code) {
@@ -32,10 +32,10 @@
   function persistPreference(locale) {
     if (pendingPersist) return pendingPersist;
     try {
-      var veloraData = global.VeloraData;
-      var veloraAccessToken = veloraData && typeof veloraData.getAccessToken === 'function'
-        ? veloraData.getAccessToken() : null;
-      if (!veloraAccessToken || typeof global.fetch !== 'function') {
+      var tiraltaData = global.TiraltaData;
+      var tiraltaAccessToken = tiraltaData && typeof tiraltaData.getAccessToken === 'function'
+        ? tiraltaData.getAccessToken() : null;
+      if (!tiraltaAccessToken || typeof global.fetch !== 'function') {
         pendingPersist = Promise.resolve({ persisted: false, reason: 'no-session' });
         return pendingPersist;
       }
@@ -45,7 +45,7 @@
       }, 4000) : null;
       pendingPersist = global.fetch('/api/v1/auth/me/preferences', {
         method: 'PATCH',
-        headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + veloraAccessToken },
+        headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + tiraltaAccessToken },
         body: JSON.stringify({ locale: locale }),
         signal: controller ? controller.signal : undefined,
         credentials: 'same-origin'
@@ -388,11 +388,11 @@
   }
 
   /* Canonical trade instant (occurred*AtUtc). Formats the already-UTC instant
-     in the user's explicit display timezone + calendar via VeloraTime. Falls
+     in the user's explicit display timezone + calendar via TiraltaTime. Falls
      back to the UTC instant; returns '—' when no canonical instant exists. */
   function tradeDate(canonicalUtc, legacyWall, options) {
-    if (global.VeloraTime) {
-      var r = global.VeloraTime.tradeTimeDisplay(canonicalUtc, legacyWall, options || {});
+    if (global.TiraltaTime) {
+      var r = global.TiraltaTime.tradeTimeDisplay(canonicalUtc, legacyWall, options || {});
       return r.text || '—';
     }
     var v = dateValue(canonicalUtc);
@@ -570,7 +570,7 @@
     });
   }
 
-  global.VeloraLocale = global.I18n = api;
+  global.TiraltaLocale = global.I18n = api;
   observe();
   api.ready = setLocale(current, { persist: false }).then(function (locale) {
     mountSwitcher();

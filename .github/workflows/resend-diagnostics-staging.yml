@@ -67,7 +67,7 @@ jobs:
           request('POST', 'https://api.mail.tm/accounts', {'address': address, 'password': password})
           _, auth = request('POST', 'https://api.mail.tm/token', {'address': address, 'password': password})
           token = auth['token']; print('::add-mask::' + token)
-          marker = 'VELORA-RESEND-' + ''.join(random.choices(string.ascii_uppercase + string.digits, k=12))
+          marker = 'TIRALTA-RESEND-' + ''.join(random.choices(string.ascii_uppercase + string.digits, k=12))
           print('::add-mask::' + marker)
           with open(os.environ['GITHUB_ENV'], 'a', encoding='utf-8') as out:
               out.write('TEST_EMAIL=' + address + '\n')
@@ -83,7 +83,7 @@ jobs:
           cat > /tmp/resend-real-test.php <<'PHP'
           <?php
           declare(strict_types=1);
-          namespace Velora\Core;
+          namespace Tiralta\Core;
           final class Config {
               public static function env(string $key, string $default = ''): string {
                   $value = getenv($key);
@@ -95,8 +95,8 @@ jobs:
           $ok = Mailer::send(
               getenv('TEST_EMAIL'),
               getenv('TEST_MARKER'),
-              '<!doctype html><html><body><p>VELORA Resend staging diagnostic</p></body></html>',
-              'VELORA Resend staging diagnostic'
+              '<!doctype html><html><body><p>TIRALTA Resend staging diagnostic</p></body></html>',
+              'TIRALTA Resend staging diagnostic'
           );
           if (!$ok) {
               fwrite(STDERR, '::error::Mailer failed: ' . (Mailer::$lastError ?? 'unknown safe error') . PHP_EOL);
@@ -136,11 +136,11 @@ jobs:
           address = (sender.get('address') or '').lower()
           name = (sender.get('name') or '').strip()
           if address != 'no-reply@veloratrade.ir':
-              raise SystemExit('::error::From address با قرارداد VELORA تطابق ندارد')
-          if name != 'VELORA TRADE':
-              raise SystemExit('::error::From name با قرارداد VELORA تطابق ندارد')
+              raise SystemExit('::error::From address با قرارداد TIRALTA تطابق ندارد')
+          if name != 'TIRALTA TRADE':
+              raise SystemExit('::error::From name با قرارداد TIRALTA تطابق ندارد')
           print(f'تحویل خارجی در {attempt * 10} ثانیه: PASS')
-          print('From identity: VELORA TRADE <no-reply@veloratrade.ir> — PASS')
+          print('From identity: TIRALTA TRADE <no-reply@veloratrade.ir> — PASS')
           PY
 
       - name: Summary
@@ -150,7 +150,7 @@ jobs:
             echo
             echo '- API request: ✅ accepted'
             echo '- External delivery: ✅ received'
-            echo '- From: `VELORA TRADE <no-reply@veloratrade.ir>` ✅'
+            echo '- From: `TIRALTA TRADE <no-reply@veloratrade.ir>` ✅'
             echo '- Resend message id: `${{ steps.send.outputs.message_id }}`'
             echo '- Secret values printed: **No**'
             echo '- Production touched: **No**'

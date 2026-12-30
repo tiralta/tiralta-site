@@ -49,12 +49,12 @@ vm.createContext(context);
 const windowStub = context;
 vm.runInContext(fs.readFileSync(path.join(ROOT, 'public/assets/velora-data.js'), 'utf8'), context);
 
-assert(typeof windowStub.VeloraData === 'object', 'VeloraData global was not created');
-assert(typeof windowStub.VeloraData.setSession === 'function', 'VeloraData.setSession missing');
+assert(typeof windowStub.TiraltaData === 'object', 'TiraltaData global was not created');
+assert(typeof windowStub.TiraltaData.setSession === 'function', 'TiraltaData.setSession missing');
 
 // setSession with a user.locale must dispatch velora:user-locale.
 events.length = 0;
-windowStub.VeloraData.setSession({
+windowStub.TiraltaData.setSession({
   accessToken: 'at-' + Math.random().toString(36).slice(2),
   user: { id: 1, email: 'e@example.com', locale: 'en', fullName: 'E' },
 });
@@ -65,8 +65,8 @@ assert(enEvent && enEvent.detail.locale === 'en', 'velora:user-locale with local
 // unauthenticated state so a leftover currentUser from the previous call
 // cannot trigger it).
 events.length = 0;
-windowStub.VeloraData.clearAuth();
-windowStub.VeloraData.setSession({ accessToken: 'at2', user: null });
+windowStub.TiraltaData.clearAuth();
+windowStub.TiraltaData.setSession({ accessToken: 'at2', user: null });
 assert(!events.some((e) => e.type === 'velora:user-locale'), 'event dispatched without user');
 
 // ---- velora-localization.js: event listener respects explicit URL --------
@@ -113,11 +113,11 @@ process.on('unhandledRejection', () => {});
 vm.createContext(locWindow);
 vm.runInContext(fs.readFileSync(path.join(ROOT, 'public/assets/velora-localization.js'), 'utf8'), locWindow);
 
-assert(locWindow.VeloraLocale.locale === 'fa', 'initial locale should be fa');
+assert(locWindow.TiraltaLocale.locale === 'fa', 'initial locale should be fa');
 
 // A user-locale=en event arriving while on /fa/... must be ignored because
 // explicit URL prefix wins.
 locWindow.dispatchEvent(new locWindow.CustomEvent('velora:user-locale', { detail: { locale: 'en' } }));
-assert(locWindow.VeloraLocale.locale === 'fa', 'explicit /fa/ URL was overridden by user-locale event');
+assert(locWindow.TiraltaLocale.locale === 'fa', 'explicit /fa/ URL was overridden by user-locale event');
 
 console.log('USER_LOCALE_EVENT_TEST_OK dispatch=true explicit_url_wins=true no_event_without_user=true');

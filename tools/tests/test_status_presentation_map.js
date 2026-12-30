@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 /**
- * VELORA — Phase L.2 frontend status presentation-map contract.
+ * TIRALTA — Phase L.2 frontend status presentation-map contract.
  *
- * Pure-node regression over the single-authoritative VeloraStatus mapper in
+ * Pure-node regression over the single-authoritative TiraltaStatus mapper in
  * public/assets/velora-admin-ai.js (consumed by both the AI provider panel and
  * the Integrations panel). Pins the safety rules:
  *   - every authoritative backend status enum maps to a localized label key AND
@@ -42,7 +42,7 @@ function buildSandbox() {
       head: { appendChild: function () {} },
       addEventListener: function () {}
     },
-    VeloraLocale: {
+    TiraltaLocale: {
       t: function (key, data) {
         const EN = {
           'admin.ai.status.valid': 'Valid',
@@ -101,9 +101,9 @@ function buildSandbox() {
     confirm: function () { return true; },
     setTimeout: function () {},
     clearTimeout: function () {},
-    // The template VeloraAdminAIKeys map (single source of the key literal);
+    // The template TiraltaAdminAIKeys map (single source of the key literal);
     // K() resolves stem -> full catalog key.
-    VeloraAdminAIKeys: {
+    TiraltaAdminAIKeys: {
       'statusDetail': 'admin.ai.statusDetail',
       'aiStatus.valid': 'admin.ai.status.valid',
       'aiStatus.success': 'admin.ai.status.success',
@@ -128,15 +128,15 @@ function buildSandbox() {
   };
   sandbox.window = sandbox;
   sandbox.globalThis = sandbox;
-  sandbox.VeloraData = { ready: function () { return Promise.resolve({ role: 'admin' }); }, request: function () { return Promise.resolve({}); } };
+  sandbox.TiraltaData = { ready: function () { return Promise.resolve({ role: 'admin' }); }, request: function () { return Promise.resolve({}); } };
   vm.createContext(sandbox);
   const src = fs.readFileSync(path.join(ROOT, 'public', 'assets', 'velora-admin-ai.js'), 'utf8');
   vm.runInContext(src, sandbox, { filename: 'velora-admin-ai.js' });
   return sandbox;
 }
 const sb = buildSandbox();
-const VS = sb.VeloraStatus;
-check('module exposes VeloraStatus mapper', !!(VS && VS.label && VS.cls && VS.meta));
+const VS = sb.TiraltaStatus;
+check('module exposes TiraltaStatus mapper', !!(VS && VS.label && VS.cls && VS.meta));
 
 /* ---- Coverage: every supported backend enum maps to non-empty label + class ---- */
 const BACKEND_STATES = [
@@ -215,8 +215,8 @@ check('no label embeds api key / bearer / token / secret / sk- pattern', noSecre
 /* ---- Static guard: the mapper lives in a single file (no second mapping). ---- */
 const aiSrc = fs.readFileSync(path.join(ROOT, 'public', 'assets', 'velora-admin-ai.js'), 'utf8');
 const intSrc = fs.readFileSync(path.join(ROOT, 'public', 'assets', 'velora-admin-integrations.js'), 'utf8');
-check('integrations panel DELEGATES to VeloraStatus (no duplicate taxonomy)', /\bVeloraStatus\b/.test(intSrc) && /VeloraStatus\.label/.test(intSrc));
-check('integrations panel keeps a guarded fallback for missing mapper', /VeloraStatus && .*VeloraStatus\.label/.test(intSrc));
+check('integrations panel DELEGATES to TiraltaStatus (no duplicate taxonomy)', /\bTiraltaStatus\b/.test(intSrc) && /TiraltaStatus\.label/.test(intSrc));
+check('integrations panel keeps a guarded fallback for missing mapper', /TiraltaStatus && .*TiraltaStatus\.label/.test(intSrc));
 
 /* ---- Static guard: no raw backend enum appears as user-visible status text in HTML ---- */
 const adminTpl = fs.readFileSync(path.join(ROOT, 'admin', 'index.html'), 'utf8');

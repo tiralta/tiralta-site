@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Velora\Admin;
+namespace Tiralta\Admin;
 
-use Velora\Core\IntegrationConfigResolver;
+use Tiralta\Core\IntegrationConfigResolver;
 
 /**
  * Phase C — Safe, bounded connectivity/authentication probes for Admin-managed

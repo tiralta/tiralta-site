@@ -57,7 +57,7 @@ try {
     $verifyToken = bin2hex(random_bytes(32));
     $pdo->prepare('INSERT INTO email_verifications (user_id,token_hash,expires_at) VALUES (?,?,?)')
         ->execute([$userId, hash('sha256', $verifyToken), gmdate('Y-m-d H:i:s', time() + 3600)]);
-    $alreadyVerified = (new Velora\Auth\AuthService())->verifyEmail($verifyToken);
+    $alreadyVerified = (new Tiralta\Auth\AuthService())->verifyEmail($verifyToken);
     $expect($alreadyVerified === false, 'first verification must not be reported as already verified');
     $expect((int) $pdo->query('SELECT email_verified_at IS NOT NULL FROM users WHERE id=' . $userId)->fetchColumn() === 1, 'user must be verified');
     $expect((int) $pdo->query('SELECT verified_at IS NOT NULL FROM email_verifications WHERE user_id=' . $userId)->fetchColumn() === 1, 'verification token must be consumed');
@@ -65,7 +65,7 @@ try {
     $expect(in_array('WELCOME_EMAIL', $events, true), 'welcome notification must be emitted');
     $expect(in_array('ACHIEVEMENT_UNLOCKED', $events, true), 'achievement notification must be emitted');
 
-    $secondVerification = (new Velora\Auth\AuthService())->verifyEmail($verifyToken);
+    $secondVerification = (new Tiralta\Auth\AuthService())->verifyEmail($verifyToken);
     $expect($secondVerification === true, 'repeat verification may only report the same user as already verified');
 
     // Password reset: token consume and hash update are atomic; nonexistent markUsed must never return.
@@ -75,7 +75,7 @@ try {
     $pdo->prepare('INSERT INTO user_sessions (user_id,expires_at) VALUES (?,?)')
         ->execute([$userId, gmdate('Y-m-d H:i:s', time() + 3600)]);
     $newPassword = 'NewPassword456!';
-    (new Velora\Auth\PasswordService())->resetPassword(['token' => $resetToken, 'newPassword' => $newPassword]);
+    (new Tiralta\Auth\PasswordService())->resetPassword(['token' => $resetToken, 'newPassword' => $newPassword]);
     $newHash = (string) $pdo->query('SELECT password_hash FROM users WHERE id=' . $userId)->fetchColumn();
     $expect(password_verify($newPassword, $newHash), 'password hash must be updated');
     $expect(!password_verify($oldPassword, $newHash), 'old password must no longer match');
@@ -85,8 +85,8 @@ try {
 
     $secondResetRejected = false;
     try {
-        (new Velora\Auth\PasswordService())->resetPassword(['token' => $resetToken, 'newPassword' => 'AnotherPassword789!']);
-    } catch (Velora\Core\Exceptions\ValidationException) {
+        (new Tiralta\Auth\PasswordService())->resetPassword(['token' => $resetToken, 'newPassword' => 'AnotherPassword789!']);
+    } catch (Tiralta\Core\Exceptions\ValidationException) {
         $secondResetRejected = true;
     }
     $expect($secondResetRejected, 'consumed reset token must not be reusable');

@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Velora\AI\Services;
+namespace Tiralta\AI\Services;
 
-use Velora\AI\Providers\AIProviderInterface;
-use Velora\AI\Repositories\AICredentialMetadataRepository;
-use Velora\AI\Repositories\AIFeatureProviderRepository;
-use Velora\Core\Config;
+use Tiralta\AI\Providers\AIProviderInterface;
+use Tiralta\AI\Repositories\AICredentialMetadataRepository;
+use Tiralta\AI\Repositories\AIFeatureProviderRepository;
+use Tiralta\Core\Config;
 
 /**
  * Resolves the executable, ordered provider chain for a feature.

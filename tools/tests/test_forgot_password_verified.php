@@ -66,7 +66,7 @@ try {
         ->execute([$email, password_hash('OldPassword123!', PASSWORD_BCRYPT), 'Verified User', gmdate('Y-m-d H:i:s')]);
     $userId = (int) $pdo->lastInsertId();
 
-    (new Velora\Auth\PasswordService())->forgotPassword($email);
+    (new Tiralta\Auth\PasswordService())->forgotPassword($email);
     // Reaching here without exception is the service-level success signal.
 
     $count = (int) $pdo->query('SELECT COUNT(*) FROM password_resets WHERE user_id=' . $userId)->fetchColumn();

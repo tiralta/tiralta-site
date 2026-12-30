@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Regression test: every user-facing page ships the canonical numeric layer.
 
-Velora's global Latin-digit invariant is enforced at the DOM/Intl layer by
+Tiralta's global Latin-digit invariant is enforced at the DOM/Intl layer by
 public/assets/velora-latin-digits.js (force -u-nu-latn on Intl.*, patched
 toLocaleString*, MutationObserver over dynamic text) plus the canonical
 localization loaders. If a new page is created without these includes, the

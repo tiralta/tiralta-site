@@ -38,11 +38,11 @@ def main():
     for php_file in base.rglob("*.php"):
         content = php_file.read_text()
         # Check for actual class usage, not just pattern mention in comment
-        if "use Velora\\Trades\\TradeRepository" in content or "new TradeRepository" in content:
+        if "use Tiralta\\Trades\\TradeRepository" in content or "new TradeRepository" in content:
             raise AssertionError(f"{php_file}: must not depend on TradeRepository (AI must not query trades table)")
-        if "use Velora\\Trades\\TradeService" in content or "new TradeService" in content:
+        if "use Tiralta\\Trades\\TradeService" in content or "new TradeService" in content:
             raise AssertionError(f"{php_file}: must not depend on TradeService")
-        if "use Velora\\Auth\\" in content and "UserAIConsentRepository" not in str(php_file):
+        if "use Tiralta\\Auth\\" in content and "UserAIConsentRepository" not in str(php_file):
             # Allow UserAIConsentRepository which updates users table for consent, but not general Auth
             if "UserRepository" in content and "AI" not in str(php_file):
                 raise AssertionError(f"{php_file}: forbidden Auth dependency")

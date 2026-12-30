@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Velora\Trades;
+namespace Tiralta\Trades;
 
 /**
  * Server-side trade ownership resolution for AI features.

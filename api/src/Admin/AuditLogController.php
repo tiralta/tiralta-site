@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Velora\Admin;
+namespace Tiralta\Admin;
 
-use Velora\Core\Request;
-use Velora\Core\Response;
-use Velora\Auth\Role;
+use Tiralta\Core\Request;
+use Tiralta\Core\Response;
+use Tiralta\Auth\Role;
 
 /**
  * Admin audit-log viewer (Module H / I).

@@ -67,7 +67,7 @@ try {
         ->execute([$email, password_hash($oldPassword, PASSWORD_BCRYPT), 'Change Password', gmdate('Y-m-d H:i:s')]);
     $userId = (int) $pdo->lastInsertId();
 
-    $auth = new Velora\Auth\AuthService();
+    $auth = new Tiralta\Auth\AuthService();
 
     // Two live sessions: one from this login, one seeded as a "second device".
     $auth->login(['email' => $email, 'password' => $oldPassword], '10.0.0.1', 'TestAgent/1.0');
@@ -78,7 +78,7 @@ try {
         'precondition: two active sessions',
     );
 
-    (new Velora\Auth\PasswordService())->changePassword($userId, [
+    (new Tiralta\Auth\PasswordService())->changePassword($userId, [
         'currentPassword' => $oldPassword,
         'newPassword' => $newPassword,
     ]);
@@ -86,11 +86,11 @@ try {
     // Wrong current password must be refused (separate negative guard).
     $wrongCurrentRejected = false;
     try {
-        (new Velora\Auth\PasswordService())->changePassword($userId, [
+        (new Tiralta\Auth\PasswordService())->changePassword($userId, [
             'currentPassword' => 'NotTheCurrent1!',
             'newPassword' => 'TrickyPassword22!',
         ]);
-    } catch (Velora\Core\Exceptions\ValidationException) {
+    } catch (Tiralta\Core\Exceptions\ValidationException) {
         $wrongCurrentRejected = true;
     }
     $expect($wrongCurrentRejected, 'change-password must reject a wrong current password');
@@ -99,7 +99,7 @@ try {
     $oldRejected = false;
     try {
         $auth->login(['email' => $email, 'password' => $oldPassword], '10.0.0.1', 'TestAgent/1.0');
-    } catch (Velora\Core\Exceptions\UnauthorizedException $e) {
+    } catch (Tiralta\Core\Exceptions\UnauthorizedException $e) {
         $oldRejected = $e->errorCode() === 'INVALID_CREDENTIALS';
     }
     $expect($oldRejected, 'old password must fail after change');

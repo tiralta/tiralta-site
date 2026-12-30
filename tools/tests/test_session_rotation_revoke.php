@@ -65,7 +65,7 @@ $throws = static function (callable $fn, string $errorCode = ''): bool {
     try {
         $fn();
         return false;
-    } catch (Velora\Core\Exceptions\UnauthorizedException $e) {
+    } catch (Tiralta\Core\Exceptions\UnauthorizedException $e) {
         return $errorCode === '' || $e->errorCode() === $errorCode;
     } catch (Throwable) {
         return false;
@@ -79,7 +79,7 @@ try {
         ->execute([$email, password_hash($password, PASSWORD_BCRYPT), 'Rotation User', gmdate('Y-m-d H:i:s')]);
     $userId = (int) $pdo->lastInsertId();
 
-    $auth = new Velora\Auth\AuthService();
+    $auth = new Tiralta\Auth\AuthService();
 
     // --- 1. Rotation ----------------------------------------------------------
     $pair1 = $auth->login(['email' => $email, 'password' => $password], '10.0.0.1', 'rotation-test');
@@ -123,7 +123,7 @@ try {
     // --- 3. Password change revokes everything ----------------------------------
     $pair3 = $auth->login(['email' => $email, 'password' => $password], '10.0.0.2', 'rotation-test');
     $pair4 = $auth->login(['email' => $email, 'password' => $password], '10.0.0.3', 'rotation-test');
-    (new Velora\Auth\PasswordService())->changePassword($userId, [
+    (new Tiralta\Auth\PasswordService())->changePassword($userId, [
         'currentPassword' => $password,
         'newPassword' => 'Rotated456',
     ]);

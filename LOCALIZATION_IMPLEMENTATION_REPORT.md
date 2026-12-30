@@ -1,4 +1,4 @@
-# VELORA Trade localization refactor — implementation report
+# TIRALTA Trade localization refactor — implementation report
 
 Date: 2026-08-13  
 Release: `2026.08.13.7`  
@@ -30,14 +30,14 @@ Current release inventory:
 | One source page per feature | The duplicate maintained `/en` source tree is removed. `routes.json` maps 28 canonical templates to locale outputs. Generated `localized/` is excluded from migration. |
 | Central catalogs and feature/page loading | Catalogs are centralized and parity-checked. Build-time usage analysis creates `common`, `errors`, `auth`, `dashboard`, `markets`, `trades`, `blog`, `landing`, etc. A page fetches only its declared active-locale chunks. |
 | No full-catalog preload | The 893-byte registry contains metadata only. Feature regression confirms zero full-catalog requests and no inactive-locale fetches. |
-| UI language independent from data | `VeloraData` transports/normalizes raw resources without attaching UI locale. HTTP regressions confirm language-neutral API behavior. |
+| UI language independent from data | `TiraltaData` transports/normalizes raw resources without attaching UI locale. HTTP regressions confirm language-neutral API behavior. |
 | Presentation-only formatting | Number, currency, percent, date/time and relative formatting use centralized `Intl` helpers. Static English output also receives build-time Latin numbering/punctuation normalization. |
 | Original-first dynamic content | Source fields return synchronously; cache lookup is asynchronous; misses keep the source; locale and identity fences reject stale responses. |
 | Translation outside critical path | The public content route is cache-only. Enqueue occurs during ingestion and provider execution is restricted to the CLI worker. |
 | Real-time pipeline protected | Live data does not wait for catalog loading, provider/AI execution or translation queue work. |
 | Future-language/page ready | Locale metadata, route outputs, aliases, shared thresholds and runtime namespaces are data-driven. A new locale/page does not require new locale conditionals in the runtime core. |
 | RTL/LTR | Direction comes from manifest metadata; shared CSS handles logical placement and financial-value isolation. |
-| Policy-scoped public brand | `brand-policy.json` keeps `VELORA` as the default and allowlists only two Persian landing-footer messages for `ولورا`: copyright and legal disclaimer. Catalog/generated-HTML validation resolves the expected token by locale + message key; every other occurrence, including the footer brand heading and `app.VELORA.io/dashboard`, remains `VELORA`. |
+| Policy-scoped public brand | `brand-policy.json` keeps `TIRALTA` as the default and allowlists only two Persian landing-footer messages for `تیرالتا`: copyright and legal disclaimer. Catalog/generated-HTML validation resolves the expected token by locale + message key; every other occurrence, including the footer brand heading and `app.VELORA.io/dashboard`, remains `TIRALTA`. |
 | Navigation-first locale control | The selector mounts inline in an explicit slot, app action bar, landing header or public header. Minimal pages use a bottom logical-corner fallback. The landing selector remains visible outside the collapsed menu; narrow headers use an accessible compact globe control. Locale options remain registry-driven. |
 | cPanel/LiteSpeed | Root `.htaccess` keeps API/static paths outside page negotiation and sends page requests to `locale-router.php`; direct generated/source/tool exposure is denied. |
 | Cache correctness | Negotiated HTML is private/revalidated and varies on cookie/language. Strong ETag returns 304. Static assets/catalog chunks bypass HTML negotiation and receive public cache rules. |
@@ -75,11 +75,11 @@ The validator proves each template reference is covered by its declared chunks a
 ## Final verification
 
 ```text
-BRAND_NORMALIZATION_OK changed_files=0 default_brand=VELORA localized_exceptions=2
+BRAND_NORMALIZATION_OK changed_files=0 default_brand=TIRALTA localized_exceptions=2
 LOCALE_REGISTRY_SYNC_OK locales=2 version=2026.08.13.7 bytes=893 preloaded_messages=0
 LOCALIZED_BUILD_OK templates=28 html=59 feature_chunks=34
 LOCALIZATION_VALIDATION_OK locales=2 keys=1196 references=1050 html=88
-BRAND_POLICY_TEST_OK localized_locale=fa allowlisted_messages=2 default_brand=VELORA other_occurrences=VELORA
+BRAND_POLICY_TEST_OK localized_locale=fa allowlisted_messages=2 default_brand=TIRALTA other_occurrences=TIRALTA
 EN_VISIBLE_SCAN_OK arabic_script=0 invalid_brand=0 html=31
 LOCALE_RESOLUTION_TEST_OK explicit_locale_url=true cookie_priority=true browser_primary=true unsupported_browser=en prelocalized_first_paint=true
 FEATURE_CATALOG_TEST_OK fa_features=3 en_features=3 active_locale_only=true full_catalog_fetches=0 registry_bytes=893

@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-namespace Velora\Accounts;
+namespace Tiralta\Accounts;
 
 use PDOException;
-use Velora\Core\Database;
-use Velora\Core\Exceptions\ConflictException;
+use Tiralta\Core\Database;
+use Tiralta\Core\Exceptions\ConflictException;
 
 /**
- * Durable, non-secret lifecycle journal for Velora-created MetaApi resources.
+ * Durable, non-secret lifecycle journal for Tiralta-created MetaApi resources.
  *
  * Passwords, provider tokens and encrypted credentials are deliberately absent
  * from this table. operation_key and provider_marker are opaque SHA-256 based

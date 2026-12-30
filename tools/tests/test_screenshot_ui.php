@@ -89,7 +89,7 @@ check(strpos($html, 'velora-smart-import.js?v=') !== false, 'page still loads th
 
 echo "== Freshness: new screenshot cannot inherit the previous run ==\n";
 $js = (string) file_get_contents($root . '/public/assets/velora-smart-import.js');
-$resetPos = strpos($js, "window.__vsiExtraction = null;\n    var data = await window.VeloraData.request('/api/v1/trades/extract-screenshot'");
+$resetPos = strpos($js, "window.__vsiExtraction = null;\n    var data = await window.TiraltaData.request('/api/v1/trades/extract-screenshot'");
 $reqPos = strpos($js, "/api/v1/trades/extract-screenshot");
 check($resetPos !== false, 'previous extraction is dropped BEFORE the extract request (failed request cannot repopulate the form)');
 check(strpos($js, 'aiParsed.fields[key]) delete row.fields[key];') !== false, 'OCR rows only supplement fields the external AI result lacks (AI value wins, no silent overwrite)');

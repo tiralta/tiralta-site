@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Velora\Core;
+namespace Tiralta\Core;
 
 /**
  * سرویس ارسال ایمیل — منطبق بر استانداردهای RFC 5322, RFC 2046, RFC 2047
@@ -17,7 +17,7 @@ namespace Velora\Core;
  * تنظیمات Resend در محیط خصوصی:
  *   MAIL_DRIVER=resend
  *   RESEND_API_KEY=...
- * فرستندهٔ Resend در کد به VELORA TRADE <no-reply@veloratrade.ir> محدود است.
+ * فرستندهٔ Resend در کد به TIRALTA TRADE <no-reply@veloratrade.ir> محدود است.
  *
  * تنظیمات SMTP قدیمی در .env:
  *   MAIL_HOST=mail.veloratrade.ir
@@ -25,12 +25,12 @@ namespace Velora\Core;
  *   MAIL_USER=no-reply@veloratrade.ir
  *   MAIL_PASS=...
  *   MAIL_FROM=no-reply@veloratrade.ir
- *   MAIL_FROM_NAME=VELORA TRADE
+ *   MAIL_FROM_NAME=TIRALTA TRADE
  */
 final class Mailer
 {
     private const RESEND_ENDPOINT = 'https://api.resend.com/emails';
-    private const RESEND_FROM = 'VELORA TRADE <no-reply@veloratrade.ir>';
+    private const RESEND_FROM = 'TIRALTA TRADE <no-reply@veloratrade.ir>';
 
     /** آخرین خطای ارسال (برای ثبت در email_notifications.error_message) */
     public static ?string $lastError = null;
@@ -256,7 +256,7 @@ final class Mailer
                 'Authorization: Bearer ' . $apiKey,
                 'Content-Type: application/json',
                 'Accept: application/json',
-                'User-Agent: VELORA-Mailer/3.0',
+                'User-Agent: TIRALTA-Mailer/3.0',
             ],
             CURLOPT_POSTFIELDS => $body,
             CURLOPT_SSL_VERIFYPEER => true,
@@ -318,7 +318,7 @@ final class Mailer
     private static function sendMail(string $to, string $subject, string $htmlBody, ?string $plainBody = null): bool
     {
         $from = self::mailCfg('mailFrom', 'MAIL_FROM', 'no-reply@veloratrade.ir');
-        $fromName = self::mailCfg('mailFromName', 'MAIL_FROM_NAME', 'VELORA TRADE');
+        $fromName = self::mailCfg('mailFromName', 'MAIL_FROM_NAME', 'TIRALTA TRADE');
 
         $encodedSubject = self::encodeHeader($subject);
         $encodedFromName = self::encodeHeader($fromName);
@@ -326,7 +326,7 @@ final class Mailer
         $date = self::generateDate();
         $plainText = $plainBody ?? self::htmlToPlain($htmlBody);
 
-        $altBoundary = '=_Velora_Alt_' . bin2hex(random_bytes(12));
+        $altBoundary = '=_Tiralta_Alt_' . bin2hex(random_bytes(12));
 
         $headers = [
             'Date: ' . $date,
@@ -334,7 +334,7 @@ final class Mailer
             'Reply-To: <' . $from . '>',
             'Message-ID: ' . $messageId,
             'MIME-Version: 1.0',
-            'X-Mailer: VELORA Mailer/2.0',
+            'X-Mailer: TIRALTA Mailer/2.0',
             'Auto-Submitted: auto-generated',
             'List-Unsubscribe: ' . self::listUnsubscribeValue(),
             'Content-Type: multipart/alternative; boundary="' . $altBoundary . '"',
@@ -374,7 +374,7 @@ final class Mailer
         $user = self::mailCfg('mailSmtpUser', 'MAIL_USER', '');
         $pass = self::mailCfg('mailSmtpPassword', 'MAIL_PASS', '');
         $from = self::mailCfg('mailFrom', 'MAIL_FROM', 'no-reply@veloratrade.ir');
-        $fromName = self::mailCfg('mailFromName', 'MAIL_FROM_NAME', 'VELORA TRADE');
+        $fromName = self::mailCfg('mailFromName', 'MAIL_FROM_NAME', 'TIRALTA TRADE');
 
         if ($host === '' || $user === '' || $pass === '') {
             self::logEmail($to, $subject, $htmlBody . "\n[SMTP not configured]");
@@ -460,14 +460,14 @@ final class Mailer
                  . "Message-ID: $messageId\r\n"
                  . "Reply-To: <$from>\r\n"
                  . "MIME-Version: 1.0\r\n"
-                 . "X-Mailer: VELORA Mailer/2.0\r\n"
+                 . "X-Mailer: TIRALTA Mailer/2.0\r\n"
                  . "Auto-Submitted: auto-generated\r\n"
                  . 'List-Unsubscribe: ' . self::listUnsubscribeValue() . "\r\n";
 
         $encodedHtml = self::smtpDataEncode($htmlBody);
         $encodedPlain = self::smtpDataEncode($plainText);
 
-        $altBoundary = '=_Velora_Alt_' . bin2hex(random_bytes(12));
+        $altBoundary = '=_Tiralta_Alt_' . bin2hex(random_bytes(12));
 
         if ($inlineImages === []) {
             $message = $headers . "Content-Type: multipart/alternative; boundary=\"$altBoundary\"\r\n\r\n";
@@ -475,7 +475,7 @@ final class Mailer
             $message .= "--$altBoundary\r\nContent-Type: text/html; charset=UTF-8\r\nContent-Transfer-Encoding: quoted-printable\r\n\r\n$encodedHtml\r\n\r\n";
             $message .= "--$altBoundary--\r\n.\r\n";
         } else {
-            $relBoundary = '=_Velora_Rel_' . bin2hex(random_bytes(12));
+            $relBoundary = '=_Tiralta_Rel_' . bin2hex(random_bytes(12));
             $message = $headers . "Content-Type: multipart/related; boundary=\"$relBoundary\"\r\n\r\n";
             $message .= "--$relBoundary\r\nContent-Type: multipart/alternative; boundary=\"$altBoundary\"\r\n\r\n";
             $message .= "--$altBoundary\r\nContent-Type: text/plain; charset=UTF-8\r\nContent-Transfer-Encoding: quoted-printable\r\n\r\n$encodedPlain\r\n\r\n";

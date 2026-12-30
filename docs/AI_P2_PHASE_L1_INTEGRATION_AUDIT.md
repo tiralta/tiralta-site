@@ -36,7 +36,7 @@ verified, reachable, checked_at, latency_ms, error_code, message, retryable, sou
 | Integration | Credential Storage | Resolver | Real Auth Test | Real Capability Test | UI Status | Audit | Tests |
 |---|---|---|---|---|---|---|---|
 | **AI — Gemini (direct)** | `SecureCredentialStore` + `ai_provider_credentials` (metadata + fingerprint only) | `IntegrationConfigResolver`/`GeminiProvider::getRoute` | **PASS** — real `GET /v1beta/models?pageSize=1` with `x-goog-api-key` | **PARTIAL** — `capabilities()['list_models']=false`; presence is reported truthfully, but model listing is not yet invoked | **PASS** (verify/test-connection + credential status) | **PASS** (was MISSING — fixed this phase §3) | **PASS** (verify_api 27, verification 47, gate 14) |
-| **AI — Gemini (n8n relay)** | relay token (secret store, never returned) | `RelayConfigResolver`/`GeminiProvider` | **PARTIAL** — `verifyCredential` returns `UNKNOWN` (credential held upstream, not provable from Velora — honest) | **PARTIAL** — `testConnection` is a relay reachability TTL/TCP HEAD probe only | **PASS** | **PASS** | **PASS** (relay-config 13) |
+| **AI — Gemini (n8n relay)** | relay token (secret store, never returned) | `RelayConfigResolver`/`GeminiProvider` | **PARTIAL** — `verifyCredential` returns `UNKNOWN` (credential held upstream, not provable from Tiralta — honest) | **PARTIAL** — `testConnection` is a relay reachability TTL/TCP HEAD probe only | **PASS** | **PASS** | **PASS** (relay-config 13) |
 | **AI — OpenAI / Claude / others** | not wired to a verifier | — | **NOT IMPLEMENTED** (`ProviderVerifierRegistry` has only `gemini`; returns honest `CAPABILITY_UNAVAILABLE`) | **NOT APPLICABLE** | **PASS** (reports unavailable, not fabricated) | N/A | N/A |
 | **MetaAPI** | `SecureCredentialStore` (token/webhook secret, encrypted) | `IntegrationConfigResolver::metaApi*` | **PASS** — real authenticated probe with bearer/header | **PARTIAL** — connectivity/auth classification (200/401/403/408/5xx) and NOT_CONFIGURED; real trading-account data check is separate | **PASS** | **PASS** (`integration.test_ran` + `_updated`/`_reset`) | **PASS** (integrations 34) |
 | **Email — Resend** | `SecureCredentialStore` (key) | `IntegrationConfigResolver::mail*` | **PASS** — real authenticated `GET /domains` (no message sent) | **PARTIAL** — auth/connectivity only; no actual send during test (intentional, safe) | **PASS** | **PASS** | **PASS** |
@@ -78,7 +78,7 @@ audit event**, whereas the MetaAPI/email test paths already did. Per §10.
 
 ## 4. Status model normalization (verified against the code)
 
-The project uses `Velora\AI\Providers\CredentialStatus` (semantically richer than the §4 model) and maps the
+The project uses `Tiralta\AI\Providers\CredentialStatus` (semantically richer than the §4 model) and maps the
 required states as follows:
 
 | §4 required state | Project enum / probe result | Where |

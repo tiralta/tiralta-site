@@ -1,6 +1,6 @@
 name: Mail Diagnostics (Staging)
 
-# VELORA — تشخیص علت نرسیدن ایمیل (فقط‌خواندنی)
+# TIRALTA — تشخیص علت نرسیدن ایمیل (فقط‌خواندنی)
 #
 # زنجیرهٔ شکسته: اپ → Exim هاست ✅ اما Exim → اینباکس گیرنده ❌
 # این workflow از مسیر IMAP به جعبهٔ no-reply@veloratrade.ir متصل می‌شود و
@@ -133,7 +133,7 @@ jobs:
           python3 <<'PY'
           import imaplib, smtplib, os, time, re, ssl
           host, user, pw = os.environ['IMAP_HOST'], os.environ['IMAP_USER'], os.environ['IMAP_PASS']
-          mark = f'VELORA-DIAG-{int(time.time())}'
+          mark = f'TIRALTA-DIAG-{int(time.time())}'
           print(f'::add-mask::{mark}')
           sent = None
           for port, mode in [(587, 'starttls'), (465, 'ssl')]:
@@ -237,7 +237,7 @@ jobs:
         run: |
           set -uo pipefail
           php -v 2>/dev/null | head -1 || sudo apt-get install -y -q php-cli > /dev/null
-          mkdir -p /tmp/shade/Velora/Core
+          mkdir -p /tmp/shade/Tiralta/Core
           cp api/src/Core/Mailer.php /tmp/shade/Velora/Core/Mailer.php
           cp api/src/Core/EmailTemplate.php /tmp/shade/Velora/Core/EmailTemplate.php
           cp api/src/Core/Locale/LocaleManager.php /tmp/shade/Velora/Core/LocaleManager.php
@@ -245,7 +245,7 @@ jobs:
           TS=$(date +%s); echo "TS=$TS" >> "$GITHUB_ENV"; echo "::add-mask::$TS"
           cat > /tmp/shade/Velora/Core/Config.php <<'PHPCFG'
           <?php
-          namespace Velora\Core;
+          namespace Tiralta\Core;
           final class Config {
               public static function env(string $k, $d = null) { $v = getenv($k); return $v === false ? $d : $v; }
               public static function get(string $k, $d = null) { $v = getenv(strtoupper($k)); return $v === false ? $d : $v; }
@@ -255,29 +255,29 @@ jobs:
           <?php
           declare(strict_types=1);
           spl_autoload_register(function ($c) {
-              if (str_starts_with($c, 'Velora\\Core\\')) {
-                  $rel = str_replace('\\', '/', substr($c, strlen('Velora\\Core\\')));
+              if (str_starts_with($c, 'Tiralta\\Core\\')) {
+                  $rel = str_replace('\\', '/', substr($c, strlen('Tiralta\\Core\\')));
                   // LocaleManager واقعی نیاز به ساختار پوشه‌ای خودش دارد؛ از ریپو می‌خوانیم
                   $cand1 = getcwd() . '/api/src/Core/' . $rel . '.php';
-                  $cand2 = '/tmp/shade/Velora/Core/' . $rel . '.php';
-                  if ($c === 'Velora\\Core\\Config') { require '/tmp/shade/Velora/Core/Config.php'; return; }
+                  $cand2 = '/tmp/shade/Tiralta/Core/' . $rel . '.php';
+                  if ($c === 'Tiralta\\Core\\Config') { require '/tmp/shade/Velora/Core/Config.php'; return; }
                   if (is_file($cand1)) { require $cand1; return; }
                   if (is_file($cand2)) { require $cand2; return; }
               }
           });
           foreach (['MAIL_DRIVER','MAIL_HOST','MAIL_PORT','MAIL_USER','MAIL_PASS','MAIL_FROM','MAIL_FROM_NAME'] as $k) {
-              $envMap = ['MAIL_DRIVER'=>'smtp','MAIL_HOST'=>getenv('IMAP_HOST'),'MAIL_PORT'=>'587','MAIL_USER'=>getenv('IMAP_USER'),'MAIL_PASS'=>getenv('IMAP_PASS'),'MAIL_FROM'=>getenv('IMAP_USER'),'MAIL_FROM_NAME'=>'VELORA TRADE'];
+              $envMap = ['MAIL_DRIVER'=>'smtp','MAIL_HOST'=>getenv('IMAP_HOST'),'MAIL_PORT'=>'587','MAIL_USER'=>getenv('IMAP_USER'),'MAIL_PASS'=>getenv('IMAP_PASS'),'MAIL_FROM'=>getenv('IMAP_USER'),'MAIL_FROM_NAME'=>'TIRALTA TRADE'];
               putenv($k . '=' . $envMap[$k]);
           }
           $marker = 'PHPCLONE-' . getenv('TS');
           $to = getenv('IMAP_USER');
-          $html = Velora\Core\EmailTemplate::render(
+          $html = Tiralta\Core\EmailTemplate::render(
               'تأیید ایمیل', 'ایمیل خود را تأیید کنید',
               '<p style="color:#fff">سلام ' . $marker . '</p>',
               'تأیید ایمیل', 'https://staging.veloratrade.ir/verify-email#token=' . str_repeat('a', 64),
               'اعتبار این لینک ۲۴ ساعت است.', 'TRADE · ACCOUNT SECURITY', 'fa');
-          $ok = Velora\Core\Mailer::send($to, 'VELORA TRADE | Verify Email (تأیید ایمیل)', $html);
-          echo 'send=' . var_export($ok, true) . ' | lastError=' . var_export(Velora\Core\Mailer::$lastError, true) . ' | bodyLen=' . strlen($html) . "\n";
+          $ok = Tiralta\Core\Mailer::send($to, 'TIRALTA TRADE | Verify Email (تأیید ایمیل)', $html);
+          echo 'send=' . var_export($ok, true) . ' | lastError=' . var_export(Tiralta\Core\Mailer::$lastError, true) . ' | bodyLen=' . strlen($html) . "\n";
           echo 'marker=' . $marker . "\n";
           PHPRUN
           php /tmp/harness.php
@@ -312,12 +312,12 @@ jobs:
           ts = int(time.time())
           def b64(s): return '=?UTF-8?B?' + base64.b64encode(s.encode()).decode() + '?='
           html = '<html><body dir="rtl"><h1>تست قالب</h1><p>سلام، این یک بدنهٔ آزمایشی فارسی است.</p></body></html>'
-          m1 = (f'From: {b64("VELORA TRADE")} <{user}>\r\nTo: <{user}>\r\n'
-                f'Subject: {b64("VELORA TRADE | Verify Email (تأیید ایمیل)")}\r\nMIME-Version: 1.0\r\n'
+          m1 = (f'From: {b64("TIRALTA TRADE")} <{user}>\r\nTo: <{user}>\r\n'
+                f'Subject: {b64("TIRALTA TRADE | Verify Email (تأیید ایمیل)")}\r\nMIME-Version: 1.0\r\n'
                 f'X-Diag: M1-{ts}\r\nContent-Type: text/html; charset=UTF-8\r\n'
                 f'Content-Transfer-Encoding: quoted-printable\r\n\r\n{html}\r\n').encode('utf-8')
-          m2 = (f'From: {b64("VELORA TRADE")} <{user}>\r\nTo: <{user}>\r\n'
-                f'Subject: {b64("VELORA TRADE | Verify Email (تأیید ایمیل)")}\r\nMIME-Version: 1.0\r\n'
+          m2 = (f'From: {b64("TIRALTA TRADE")} <{user}>\r\nTo: <{user}>\r\n'
+                f'Subject: {b64("TIRALTA TRADE | Verify Email (تأیید ایمیل)")}\r\nMIME-Version: 1.0\r\n'
                 f'Date: {time.strftime("%a, %d %b %Y %H:%M:%S +0000", time.gmtime())}\r\n'
                 f'Message-ID: <diag-{ts}@veloratrade.ir>\r\n'
                 f'X-Diag: M2-{ts}\r\nContent-Type: text/html; charset=UTF-8\r\n'

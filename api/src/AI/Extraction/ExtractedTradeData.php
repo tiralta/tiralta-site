@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Velora\AI\Extraction;
+namespace Tiralta\AI\Extraction;
 
 /**
  * DTO for extracted trade data from screenshot.
- * Follows existing Velora trade fields.
+ * Follows existing Tiralta trade fields.
  */
 final class ExtractedTradeData
 {

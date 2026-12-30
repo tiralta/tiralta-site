@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Velora\AI\Exceptions;
+namespace Tiralta\AI\Exceptions;
 
 /**
  * Extracted data failed validation or AI returned malformed JSON.

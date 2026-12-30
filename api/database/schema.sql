@@ -1,5 +1,5 @@
 -- ============================================================================
--- VELORA — v0.1 Core Data Engine — MySQL 8.0 / MariaDB 11 compatible
+-- TIRALTA — v0.1 Core Data Engine — MySQL 8.0 / MariaDB 11 compatible
 -- Schema per Master Roadmap v0.1: users, user_sessions, trading_accounts,
 -- trades, trade_exits. InnoDB + FK constraints + 3NF normalization.
 -- All monetary values use DECIMAL — never FLOAT (CTO checklist #5).

@@ -2,7 +2,7 @@
 'use strict';
 
 /**
- * VELORA — trades/new regression spec.
+ * TIRALTA — trades/new regression spec.
  *
  * Route: trades/new/index.html  (slug: trades-new)
  *

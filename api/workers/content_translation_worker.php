@@ -19,8 +19,8 @@ if (PHP_SAPI !== 'cli') {
 
 require dirname(__DIR__) . '/src/bootstrap.php';
 
-use Velora\Core\Locale\ContentTranslationRepository;
-use Velora\Core\Locale\TranslationProviderClient;
+use Tiralta\Core\Locale\ContentTranslationRepository;
+use Tiralta\Core\Locale\TranslationProviderClient;
 
 $options = getopt('', ['max::']);
 $max = max(1, min(100, (int) ($options['max'] ?? 10)));

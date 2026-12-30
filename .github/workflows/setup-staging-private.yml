@@ -58,7 +58,7 @@ jobs:
               'MAIL_DRIVER': 'resend',
               'RESEND_API_KEY': os.environ['RESEND_API_KEY'],
               'MAIL_FROM': 'no-reply@veloratrade.ir',
-              'MAIL_FROM_NAME': 'VELORA TRADE',
+              'MAIL_FROM_NAME': 'TIRALTA TRADE',
               'GEMINI_API_KEY': os.environ.get('GEMINI_API_KEY', ''),
               'GEMINI_MODEL': os.environ.get('GEMINI_MODEL', 'gemini-3.6-flash'),
               'GEMINI_ROUTE': os.environ.get('GEMINI_ROUTE', ''),

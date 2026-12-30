@@ -33,13 +33,13 @@ file_put_contents($root . '/config/velora.env', implode("\n", [
 
 require __DIR__ . '/../../api/src/bootstrap.php';
 
-use Velora\AI\Exceptions\AIProviderException;
-use Velora\AI\Exceptions\AIQuotaExhaustedException;
-use Velora\AI\Exceptions\AITimeoutException;
-use Velora\AI\Exceptions\AIValidationException;
-use Velora\AI\Providers\GeminiProvider;
-use Velora\AI\Transports\DirectGeminiTransport;
-use Velora\AI\Transports\N8nGeminiRelayTransport;
+use Tiralta\AI\Exceptions\AIProviderException;
+use Tiralta\AI\Exceptions\AIQuotaExhaustedException;
+use Tiralta\AI\Exceptions\AITimeoutException;
+use Tiralta\AI\Exceptions\AIValidationException;
+use Tiralta\AI\Providers\GeminiProvider;
+use Tiralta\AI\Transports\DirectGeminiTransport;
+use Tiralta\AI\Transports\N8nGeminiRelayTransport;
 
 $failures = 0;
 $checks = 0;
@@ -99,7 +99,7 @@ $textOnly = N8nGeminiRelayTransport::buildPayload('p', null, null);
 check(!isset($textOnly['image_base64']) && !isset($textOnly['mime_type']), 'text-only payload omits image fields');
 check(N8nGeminiRelayTransport::buildPayload('p', 'img', null)['mime_type'] === 'image/png', 'null mime defaults to image/png');
 
-echo "== Relay error mapping onto Velora exception model ==\n";
+echo "== Relay error mapping onto Tiralta exception model ==\n";
 check(N8nGeminiRelayTransport::mapRelayError(['code' => 'UPSTREAM_QUOTA_EXHAUSTED', 'http_status' => 429]) instanceof AIQuotaExhaustedException, 'UPSTREAM_QUOTA_EXHAUSTED -> AIQuotaExhaustedException');
 check(N8nGeminiRelayTransport::mapRelayError(['code' => 'QUOTA_EXHAUSTED']) instanceof AIQuotaExhaustedException, 'QUOTA_EXHAUSTED alias -> AIQuotaExhaustedException');
 check(N8nGeminiRelayTransport::mapRelayError(['code' => 'UPSTREAM_NETWORK_TIMEOUT']) instanceof AITimeoutException, 'UPSTREAM_NETWORK_TIMEOUT -> AITimeoutException');
@@ -131,7 +131,7 @@ $refused = new N8nGeminiRelayTransport('https://127.0.0.1:1/webhook/velora-gemin
 try {
     $refused->generateContent('p', null, null, ['model' => 'gemini-3.6-flash'], 3);
     check(false, 'dead-end relay URL must throw');
-} catch (\Velora\AI\Exceptions\AIException $e) {
+} catch (\Tiralta\AI\Exceptions\AIException $e) {
     check(true, 'dead-end relay URL throws AIException subclass (' . get_class($e) . ')');
     check(strpos($e->getMessage(), $FAKE_TOKEN) === false, 'transport failure message never contains the token');
 }

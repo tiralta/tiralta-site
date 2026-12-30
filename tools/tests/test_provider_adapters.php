@@ -35,14 +35,14 @@ file_put_contents($root . '/config/velora.env', implode("\n", [
 
 require dirname(__DIR__, 2) . '/api/src/bootstrap.php';
 
-use Velora\AI\Exceptions\AIProviderException;
-use Velora\AI\Exceptions\AIQuotaExhaustedException;
-use Velora\AI\Exceptions\AITimeoutException;
-use Velora\AI\Exceptions\AIValidationException;
-use Velora\AI\Providers\ClaudeProvider;
-use Velora\AI\Providers\GeminiProvider;
-use Velora\AI\Providers\OpenAIProvider;
-use Velora\AI\Services\ProviderCatalog;
+use Tiralta\AI\Exceptions\AIProviderException;
+use Tiralta\AI\Exceptions\AIQuotaExhaustedException;
+use Tiralta\AI\Exceptions\AITimeoutException;
+use Tiralta\AI\Exceptions\AIValidationException;
+use Tiralta\AI\Providers\ClaudeProvider;
+use Tiralta\AI\Providers\GeminiProvider;
+use Tiralta\AI\Providers\OpenAIProvider;
+use Tiralta\AI\Services\ProviderCatalog;
 
 $failures = 0;
 $checks = 0;

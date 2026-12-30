@@ -1,6 +1,6 @@
-/* VELORA sidebar — glass + warmer gold, still restrained */
+/* TIRALTA sidebar — glass + warmer gold, still restrained */
 aside.sidebar,
-.sidebar#veloraSidebar {
+.sidebar#tiraltaSidebar {
   background:
     linear-gradient(180deg, rgba(255, 236, 180, .08), transparent 24%),
     linear-gradient(165deg, rgba(22, 28, 42, .82), rgba(8, 10, 16, .88) 52%, rgba(28, 22, 10, .78)) !important;

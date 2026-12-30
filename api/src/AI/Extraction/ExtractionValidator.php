@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Velora\AI\Extraction;
+namespace Tiralta\AI\Extraction;
 
-use Velora\AI\Exceptions\AIValidationException;
+use Tiralta\AI\Exceptions\AIValidationException;
 
 /**
  * Validates extracted trade data.

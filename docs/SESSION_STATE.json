@@ -7,8 +7,8 @@
     "contains_secrets": false
   },
   "project_core": {
-    "name": "Velora Trade",
-    "repository": "veloratrade/veloratrade",
+    "name": "Tiralta Trade",
+    "repository": "tiralta/tiralta-site",
     "architecture": "Static/generated HTML + Vanilla JS/CSS + PHP/PDO API",
     "operating_model": "staging-first",
     "documentation_order": [
@@ -41,7 +41,7 @@
       "دو Artifact قدیمی حذف و فقط آخرین بکاپ واقعی Production حدود ۴۹ MB نگهداری شد",
       "Zero-cost guard اضافه شد: بدون larger runner، schedule، cache، packages-write؛ retention حداکثر ۱۴ روز و بدون artifact در dry-run",
       "قالب منتخب Midnight Gold Classic با کارت محتوای Gold Outline در EmailTemplate پیاده‌سازی شد",
-      "لوگوی واقعی VELORA به PNG شفاف ۱۹۲×۱۹۲ و Email-safe تبدیل و به public/assets اضافه شد",
+      "لوگوی واقعی TIRALTA به PNG شفاف ۱۹۲×۱۹۲ و Email-safe تبدیل و به public/assets اضافه شد",
       "لینک کمکی زیر CTA در ساختار وجود ندارد و URL دکمه دقیقاً یک‌بار رندر می‌شود",
       "EmailTemplate Gold Outline contract با ۲۱ assertion و Resend mock با ۲۶ assertion موفق شدند",
       "Gold Outline و لوگوی محیط‌محور روی Staging در run 32312976423 منتشر شدند",

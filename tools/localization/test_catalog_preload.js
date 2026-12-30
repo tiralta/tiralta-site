@@ -64,10 +64,10 @@ async function run(locale) {
   };
   vm.runInNewContext(registrySource, context, { filename: 'velora-locale-registry.js' });
   vm.runInNewContext(localizationSource, context, { filename: 'velora-localization.js' });
-  await window.VeloraLocale.ready;
+  await window.TiraltaLocale.ready;
   if (urls.length !== features.length) throw new Error(`${locale}: expected ${features.length} feature fetches, got ${urls.length}`);
   if (urls.some(url => /\/public\/locales\/(?:fa|en)\.json/.test(url))) throw new Error(`${locale}: full catalog fetched`);
-  if (window.VeloraLocale.t('common.user') === 'common.user') throw new Error(`${locale}: common feature unavailable`);
+  if (window.TiraltaLocale.t('common.user') === 'common.user') throw new Error(`${locale}: common feature unavailable`);
   if (classes.has('velora-locale-booting')) throw new Error(`${locale}: copy remained concealed`);
   return { features: features.length, fetches: urls.length };
 }

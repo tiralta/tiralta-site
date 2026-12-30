@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Velora\Core;
+namespace Tiralta\Core;
 
 /**
  * Minimal dependency-free HS256 JWT implementation.

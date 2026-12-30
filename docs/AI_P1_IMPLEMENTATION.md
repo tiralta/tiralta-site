@@ -1,4 +1,4 @@
-# Velora AI P1 Implementation — Bounded Context
+# Tiralta AI P1 Implementation — Bounded Context
 
 ## Architecture Diagram (Text)
 

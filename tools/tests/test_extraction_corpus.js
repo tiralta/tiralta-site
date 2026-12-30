@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * VELORA — synthetic extraction corpus: field-level normalization + contract
+ * TIRALTA — synthetic extraction corpus: field-level normalization + contract
  * evaluation against the REAL smart-import asset functions (vm sandbox).
  *
  * Corpus: tools/tests/fixtures/extraction_corpus.json — SYNTHETIC payloads
@@ -73,8 +73,8 @@ function loadAsset() {
       head: makeEl('head'), body: makeEl('body'),
       createTextNode(t) { return { textContent: t, nodeType: 3 }; },
     },
-    VeloraData: { request() { return Promise.resolve({ texts: [], extraction: null }); } },
-    VeloraSymbols: { icon() { return ''; }, displayCode(v) { return v; }, countryNameOf() { return null; } },
+    TiraltaData: { request() { return Promise.resolve({ texts: [], extraction: null }); } },
+    TiraltaSymbols: { icon() { return ''; }, displayCode(v) { return v; }, countryNameOf() { return null; } },
     scrollTo() {},
   };
   sandbox.window = sandbox;

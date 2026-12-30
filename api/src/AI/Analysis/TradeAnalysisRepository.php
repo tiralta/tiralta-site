@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Velora\AI\Analysis;
+namespace Tiralta\AI\Analysis;
 
-use Velora\AI\Repositories\AIRepository;
+use Tiralta\AI\Repositories\AIRepository;
 
 /**
  * Repository for trade analysis results.

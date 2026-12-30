@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Velora\Auth;
+namespace Tiralta\Auth;
 
 use PDO;
 use Throwable;
-use Velora\Core\Database;
+use Tiralta\Core\Database;
 
 /**
  * مدیریت دستگاه‌های کاربر در جدول user_devices و تشخیص ورود از دستگاه جدید

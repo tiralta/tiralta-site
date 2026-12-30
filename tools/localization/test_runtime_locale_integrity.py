@@ -10,7 +10,7 @@ Proves the exact failure classes from the localization contract:
   E  untranslated Persian aria-label in EN is DETECTED
   F  untranslated placeholder/title in EN are DETECTED
   G  runtime-generated (JS-injected) untranslated UI is DETECTED
-  H  brand/technical tokens (Velora, MetaAPI, Resend, n8n, flag ids) do NOT
+  H  brand/technical tokens (Tiralta, MetaAPI, Resend, n8n, flag ids) do NOT
      produce false positives
   +  user-identity attribute values (name/email tooltip) are NOT flagged
   I  the real Admin v2 artifact passes both locales over the full canonical
@@ -83,7 +83,7 @@ class ClassifierTests(unittest.TestCase):
 
     def test_brand_tokens_not_flagged(self):                     # Test H (classifier)
         vals = [{"tag": "button", "text": t} for t in
-                ("Velora", "MetaAPI", "Resend", "n8n", "S3", "Free", "Pro")]
+                ("Tiralta", "MetaAPI", "Resend", "n8n", "S3", "Free", "Pro")]
         vals += [{"tag": "option", "text": t} for t in
                  ("DEBUG", "INFO", "WARN", "ERROR", "smtp", "resend",
                   "ai_weekly_report", "ai_trade_analysis")]
@@ -173,7 +173,7 @@ class BrowserFixtureTests(unittest.TestCase):
         self.assertTrue(any("ذخیره" in x["detected"] for x in f), f)
 
     def test_H_brand_and_technical_tokens_clean(self):
-        body = ("<button>Velora</button><button>MetaAPI</button><button>Resend</button>"
+        body = ("<button>Tiralta</button><button>MetaAPI</button><button>Resend</button>"
                 "<button>n8n</button><option>DEBUG</option><option>ai_weekly_report</option>")
         self.assertEqual(self._scan(body, "en"), [])
         self.assertEqual(self._scan(body, "fa"), [])

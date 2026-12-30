@@ -43,12 +43,12 @@ async function check(file) {
       title: 'Verify',
       getElementById(id) { return elements.get(id); },
     },
-    VeloraLocale: {
+    TiraltaLocale: {
       locale: 'fa',
       t(key) { return key; },
       errorMessage() { return 'error'; },
     },
-    VeloraData: {
+    TiraltaData: {
       request(endpoint, options) {
         requestCall = { endpoint, options };
         return Promise.resolve({ verified: true });

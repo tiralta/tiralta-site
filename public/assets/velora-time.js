@@ -1,5 +1,5 @@
 /*!
- * Velora — canonical trade-time FRONTEND layer (Phase 3F).
+ * Tiralta — canonical trade-time FRONTEND layer (Phase 3F).
  *
  * RULES (enforced here, in one place):
  *   - The browser NEVER creates or guesses a canonical instant. Canonical
@@ -193,5 +193,5 @@
   };
 
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
-  global.VeloraTime = api;
+  global.TiraltaTime = api;
 })(typeof window !== 'undefined' ? window : globalThis);

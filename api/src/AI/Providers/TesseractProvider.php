@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Velora\AI\Providers;
+namespace Tiralta\AI\Providers;
 
-use Velora\AI\DTOs\AIResponseDTO;
-use Velora\AI\Extraction\ExtractedTradeData;
-use Velora\AI\Exceptions\AIProviderException;
-use Velora\AI\Exceptions\AITimeoutException;
+use Tiralta\AI\DTOs\AIResponseDTO;
+use Tiralta\AI\Extraction\ExtractedTradeData;
+use Tiralta\AI\Exceptions\AIProviderException;
+use Tiralta\AI\Exceptions\AITimeoutException;
 
 /**
  * Tesseract fallback provider — adapter around existing OCR logic.

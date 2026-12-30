@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Velora\Trades;
+namespace Tiralta\Trades;
 
 /**
  * Deterministic timezone resolution foundation (Phase 2B).

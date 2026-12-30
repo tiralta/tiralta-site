@@ -74,8 +74,8 @@ try {
     // The owner-approved policy may respond softly or with an auth error; both are
     // acceptable as long as the side effects below stay zero.
     try {
-        (new Velora\Auth\PasswordService())->forgotPassword($email);
-    } catch (Velora\Core\Exceptions\ValidationException|Velora\Core\Exceptions\UnauthorizedException) {
+        (new Tiralta\Auth\PasswordService())->forgotPassword($email);
+    } catch (Tiralta\Core\Exceptions\ValidationException|Tiralta\Core\Exceptions\UnauthorizedException) {
         // Policy may reject explicitly — side effects are what this pin checks.
     }
 

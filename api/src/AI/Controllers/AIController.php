@@ -2,19 +2,19 @@
 
 declare(strict_types=1);
 
-namespace Velora\AI\Controllers;
+namespace Tiralta\AI\Controllers;
 
-use Velora\AI\Analysis\TradeAnalyzerService;
-use Velora\AI\Feedback\AIFeedbackService;
-use Velora\AI\Reports\WeeklyReportService;
-use Velora\AI\Repositories\AIAuditLogRepository;
-use Velora\AI\Services\AIFeatureGuard;
-use Velora\Auth\UserRepository;
-use Velora\Core\RateLimiter;
-use Velora\Core\Request;
-use Velora\Core\Response;
-use Velora\Core\Validation;
-use Velora\Trades\TradeResolver;
+use Tiralta\AI\Analysis\TradeAnalyzerService;
+use Tiralta\AI\Feedback\AIFeedbackService;
+use Tiralta\AI\Reports\WeeklyReportService;
+use Tiralta\AI\Repositories\AIAuditLogRepository;
+use Tiralta\AI\Services\AIFeatureGuard;
+use Tiralta\Auth\UserRepository;
+use Tiralta\Core\RateLimiter;
+use Tiralta\Core\Request;
+use Tiralta\Core\Response;
+use Tiralta\Core\Validation;
+use Tiralta\Trades\TradeResolver;
 
 /**
  * AI Controller — P1 endpoints for analysis, reports, feedback.
@@ -136,7 +136,7 @@ final class AIController
                 'confidence' => $response->confidence,
                 'latency_ms' => $response->latencyMs,
             ]);
-        } catch (\Velora\AI\Exceptions\AIException $e) {
+        } catch (\Tiralta\AI\Exceptions\AIException $e) {
             Response::error($e->getMessage(), $e->httpStatus(), $e->errorCode(), $e->details(), $e->messageKey(), $e->params());
         } catch (\Throwable $e) {
             error_log('[VELORA_AI_ANALYZE] failed user=' . $userId);
@@ -208,7 +208,7 @@ final class AIController
                 'model' => $response->model,
                 'confidence' => $response->confidence,
             ]);
-        } catch (\Velora\AI\Exceptions\AIException $e) {
+        } catch (\Tiralta\AI\Exceptions\AIException $e) {
             Response::error($e->getMessage(), $e->httpStatus(), $e->errorCode(), $e->details(), $e->messageKey(), $e->params());
         } catch (\Throwable $e) {
             error_log('[VELORA_AI_REPORT] failed user=' . $userId);
@@ -256,7 +256,7 @@ final class AIController
                 'stored' => true,
                 'messageKey' => 'ai.feedbackStored',
             ], 201);
-        } catch (\Velora\AI\Exceptions\AIException $e) {
+        } catch (\Tiralta\AI\Exceptions\AIException $e) {
             Response::error($e->getMessage(), $e->httpStatus(), $e->errorCode(), $e->details(), $e->messageKey(), $e->params());
         } catch (\Throwable $e) {
             error_log('[VELORA_AI_FEEDBACK] failed user=' . $userId);

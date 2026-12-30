@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Velora\Trades;
+namespace Tiralta\Trades;
 
 /**
  * Phase 3 — timezone/calendar-aware DISPLAY layer for canonical trade times.

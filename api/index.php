@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /**
- * VELORA API — front controller.
+ * TIRALTA API — front controller.
  * All /api/v1/* requests are rewritten here by .htaccess.
  *
  * Run locally:  php -S 0.0.0.0:8080 -t public public/index.php
@@ -15,23 +15,23 @@ declare(strict_types=1);
 
 require __DIR__ . '/src/bootstrap.php';
 
-use Velora\Accounts\AccountController;
-use Velora\Auth\AuthController;
-use Velora\Auth\AuthMiddleware;
-use Velora\Core\Exceptions\ApiException;
-use Velora\Core\Exceptions\NotFoundException;
-use Velora\Core\Exceptions\ServiceUnavailableException;
-use Velora\Core\Locale\ContentTranslationController;
-use Velora\Core\Request;
-use Velora\Core\RateLimiter;
-use Velora\Core\Response;
-use Velora\Core\Router;
-use Velora\Dashboard\DashboardController;
-use Velora\Trades\ScreenshotExtractController;
-use Velora\Trades\TradeController;
-use Velora\Trades\TradeExitController;
-use Velora\Webhooks\MetaApiWebhookController;
-use Velora\AI\Controllers\AIController;
+use Tiralta\Accounts\AccountController;
+use Tiralta\Auth\AuthController;
+use Tiralta\Auth\AuthMiddleware;
+use Tiralta\Core\Exceptions\ApiException;
+use Tiralta\Core\Exceptions\NotFoundException;
+use Tiralta\Core\Exceptions\ServiceUnavailableException;
+use Tiralta\Core\Locale\ContentTranslationController;
+use Tiralta\Core\Request;
+use Tiralta\Core\RateLimiter;
+use Tiralta\Core\Response;
+use Tiralta\Core\Router;
+use Tiralta\Dashboard\DashboardController;
+use Tiralta\Trades\ScreenshotExtractController;
+use Tiralta\Trades\TradeController;
+use Tiralta\Trades\TradeExitController;
+use Tiralta\Webhooks\MetaApiWebhookController;
+use Tiralta\AI\Controllers\AIController;
 
 try {
     $request = Request::fromGlobals();
@@ -106,149 +106,149 @@ $router->post('/api/v1/ai/weekly-report', [AIController::class, 'weeklyReport'],
 $router->post('/api/v1/ai/feedback', [AIController::class, 'feedback'], $auth);
 
 // ---- Admin (RBAC) ----------------------------------------------------
-$router->get('/api/v1/admin/users', [\Velora\Admin\AdminController::class, 'users'], [...$admin, AuthMiddleware::requirePermission(\Velora\Auth\Role::P_USERS_VIEW)]);
+$router->get('/api/v1/admin/users', [\Tiralta\Admin\AdminController::class, 'users'], [...$admin, AuthMiddleware::requirePermission(\Tiralta\Auth\Role::P_USERS_VIEW)]);
 
 // ---- Admin AI configuration (RBAC; real persisted state only) ---------
-$router->get('/api/v1/admin/ai/overview', [\Velora\Admin\AIConfigController::class, 'overview'], $admin);
-$router->post('/api/v1/admin/ai/feature-providers', [\Velora\Admin\AIConfigController::class, 'create'], $admin);
-$router->post('/api/v1/admin/ai/feature-providers/reorder', [\Velora\Admin\AIConfigController::class, 'reorder'], $admin);
-$router->add('PATCH', '/api/v1/admin/ai/feature-providers/{id}', [\Velora\Admin\AIConfigController::class, 'update'], $admin);
-$router->delete('/api/v1/admin/ai/feature-providers/{id}', [\Velora\Admin\AIConfigController::class, 'delete'], $admin);
-$router->post('/api/v1/admin/ai/credentials/{provider}', [\Velora\Admin\AIConfigController::class, 'replaceCredential'], $admin);
-$router->delete('/api/v1/admin/ai/credentials/{provider}', [\Velora\Admin\AIConfigController::class, 'deleteCredential'], $admin);
+$router->get('/api/v1/admin/ai/overview', [\Tiralta\Admin\AIConfigController::class, 'overview'], $admin);
+$router->post('/api/v1/admin/ai/feature-providers', [\Tiralta\Admin\AIConfigController::class, 'create'], $admin);
+$router->post('/api/v1/admin/ai/feature-providers/reorder', [\Tiralta\Admin\AIConfigController::class, 'reorder'], $admin);
+$router->add('PATCH', '/api/v1/admin/ai/feature-providers/{id}', [\Tiralta\Admin\AIConfigController::class, 'update'], $admin);
+$router->delete('/api/v1/admin/ai/feature-providers/{id}', [\Tiralta\Admin\AIConfigController::class, 'delete'], $admin);
+$router->post('/api/v1/admin/ai/credentials/{provider}', [\Tiralta\Admin\AIConfigController::class, 'replaceCredential'], $admin);
+$router->delete('/api/v1/admin/ai/credentials/{provider}', [\Tiralta\Admin\AIConfigController::class, 'deleteCredential'], $admin);
 
 // ---- Phase B: Admin-managed GLOBAL AI route (view=admin; write=super_admin only) ----
-$router->get('/api/v1/admin/ai/route', [\Velora\Admin\AiGlobalRouteController::class, 'show'], [...$admin, AuthMiddleware::requirePermission(\Velora\Auth\Role::P_AI_MANAGE)]);
-$router->put('/api/v1/admin/ai/route', [\Velora\Admin\AiGlobalRouteController::class, 'update'], [...$admin, AuthMiddleware::requirePermission(\Velora\Auth\Role::P_AI_ROUTE_MANAGE)]);
-$router->delete('/api/v1/admin/ai/route', [\Velora\Admin\AiGlobalRouteController::class, 'clear'], [...$admin, AuthMiddleware::requirePermission(\Velora\Auth\Role::P_AI_ROUTE_MANAGE)]);
+$router->get('/api/v1/admin/ai/route', [\Tiralta\Admin\AiGlobalRouteController::class, 'show'], [...$admin, AuthMiddleware::requirePermission(\Tiralta\Auth\Role::P_AI_MANAGE)]);
+$router->put('/api/v1/admin/ai/route', [\Tiralta\Admin\AiGlobalRouteController::class, 'update'], [...$admin, AuthMiddleware::requirePermission(\Tiralta\Auth\Role::P_AI_ROUTE_MANAGE)]);
+$router->delete('/api/v1/admin/ai/route', [\Tiralta\Admin\AiGlobalRouteController::class, 'clear'], [...$admin, AuthMiddleware::requirePermission(\Tiralta\Auth\Role::P_AI_ROUTE_MANAGE)]);
 
 // ---- Phase 5: AI usage per-request drilldown (read-only; frozen #/ai-usage page; aiManage = frozen frontend gate) ----
-$router->get('/api/v1/admin/ai-usage', [\Velora\Admin\AiUsageController::class, 'usage'], [...$admin, AuthMiddleware::requirePermission(\Velora\Auth\Role::P_AI_MANAGE)]);
+$router->get('/api/v1/admin/ai-usage', [\Tiralta\Admin\AiUsageController::class, 'usage'], [...$admin, AuthMiddleware::requirePermission(\Tiralta\Auth\Role::P_AI_MANAGE)]);
 
 // ---- Admin: Phase 1 + Phase 2 (effective config + provider credential verification) ----
-$router->get('/api/v1/admin/config/effective', [\Velora\Admin\EffectiveConfigController::class, 'show'], $admin);
-$router->post('/api/v1/admin/providers/{provider}/verify', [\Velora\Admin\AIConfigController::class, 'verifyCredential'], $admin);
-$router->post('/api/v1/admin/providers/{provider}/test-connection', [\Velora\Admin\AIConfigController::class, 'testConnection'], $admin);
+$router->get('/api/v1/admin/config/effective', [\Tiralta\Admin\EffectiveConfigController::class, 'show'], $admin);
+$router->post('/api/v1/admin/providers/{provider}/verify', [\Tiralta\Admin\AIConfigController::class, 'verifyCredential'], $admin);
+$router->post('/api/v1/admin/providers/{provider}/test-connection', [\Tiralta\Admin\AIConfigController::class, 'testConnection'], $admin);
 
 // ---- Phase A: Admin-managed n8n Gemini Relay config ----
 // Read = view permission (admin + super_admin); write/clear = integrations.manage
 // (super_admin only, per Role::permissionMap). Token values are never returned.
-$router->get('/api/v1/admin/integrations/relay/config', [\Velora\Admin\RelayConfigController::class, 'show'], [...$admin, AuthMiddleware::requirePermission(\Velora\Auth\Role::P_INTEGRATIONS_VIEW)]);
-$router->put('/api/v1/admin/integrations/relay/config', [\Velora\Admin\RelayConfigController::class, 'update'], [...$admin, AuthMiddleware::requirePermission(\Velora\Auth\Role::P_INTEGRATIONS_MANAGE)]);
-$router->delete('/api/v1/admin/integrations/relay/config', [\Velora\Admin\RelayConfigController::class, 'clear'], [...$admin, AuthMiddleware::requirePermission(\Velora\Auth\Role::P_INTEGRATIONS_MANAGE)]);
+$router->get('/api/v1/admin/integrations/relay/config', [\Tiralta\Admin\RelayConfigController::class, 'show'], [...$admin, AuthMiddleware::requirePermission(\Tiralta\Auth\Role::P_INTEGRATIONS_VIEW)]);
+$router->put('/api/v1/admin/integrations/relay/config', [\Tiralta\Admin\RelayConfigController::class, 'update'], [...$admin, AuthMiddleware::requirePermission(\Tiralta\Auth\Role::P_INTEGRATIONS_MANAGE)]);
+$router->delete('/api/v1/admin/integrations/relay/config', [\Tiralta\Admin\RelayConfigController::class, 'clear'], [...$admin, AuthMiddleware::requirePermission(\Tiralta\Auth\Role::P_INTEGRATIONS_MANAGE)]);
 
 // ---- Phase C: Admin-managed external integrations (MetaAPI, Email) ----
 // Read/status = view (admin + super_admin); write/clear/test = manage (super_admin
 // only). Secrets never returned; connectivity only from a real probe.
-$router->get('/api/v1/admin/integrations', [\Velora\Admin\IntegrationsController::class, 'inventory'], [...$admin, AuthMiddleware::requirePermission(\Velora\Auth\Role::P_INTEGRATIONS_VIEW)]);
-$router->get('/api/v1/admin/integrations/metaapi', [\Velora\Admin\IntegrationsController::class, 'metaApi'], [...$admin, AuthMiddleware::requirePermission(\Velora\Auth\Role::P_INTEGRATIONS_VIEW)]);
-$router->put('/api/v1/admin/integrations/metaapi', [\Velora\Admin\IntegrationsController::class, 'updateMetaApi'], [...$admin, AuthMiddleware::requirePermission(\Velora\Auth\Role::P_INTEGRATIONS_MANAGE)]);
-$router->delete('/api/v1/admin/integrations/metaapi', [\Velora\Admin\IntegrationsController::class, 'clearMetaApi'], [...$admin, AuthMiddleware::requirePermission(\Velora\Auth\Role::P_INTEGRATIONS_MANAGE)]);
-$router->post('/api/v1/admin/integrations/metaapi/test', [\Velora\Admin\IntegrationsController::class, 'testMetaApi'], [...$admin, AuthMiddleware::requirePermission(\Velora\Auth\Role::P_INTEGRATIONS_MANAGE)]);
-$router->get('/api/v1/admin/integrations/email', [\Velora\Admin\IntegrationsController::class, 'email'], [...$admin, AuthMiddleware::requirePermission(\Velora\Auth\Role::P_INTEGRATIONS_VIEW)]);
-$router->put('/api/v1/admin/integrations/email', [\Velora\Admin\IntegrationsController::class, 'updateEmail'], [...$admin, AuthMiddleware::requirePermission(\Velora\Auth\Role::P_INTEGRATIONS_MANAGE)]);
-$router->delete('/api/v1/admin/integrations/email', [\Velora\Admin\IntegrationsController::class, 'clearEmail'], [...$admin, AuthMiddleware::requirePermission(\Velora\Auth\Role::P_INTEGRATIONS_MANAGE)]);
-$router->post('/api/v1/admin/integrations/email/test', [\Velora\Admin\IntegrationsController::class, 'testEmail'], [...$admin, AuthMiddleware::requirePermission(\Velora\Auth\Role::P_INTEGRATIONS_MANAGE)]);
+$router->get('/api/v1/admin/integrations', [\Tiralta\Admin\IntegrationsController::class, 'inventory'], [...$admin, AuthMiddleware::requirePermission(\Tiralta\Auth\Role::P_INTEGRATIONS_VIEW)]);
+$router->get('/api/v1/admin/integrations/metaapi', [\Tiralta\Admin\IntegrationsController::class, 'metaApi'], [...$admin, AuthMiddleware::requirePermission(\Tiralta\Auth\Role::P_INTEGRATIONS_VIEW)]);
+$router->put('/api/v1/admin/integrations/metaapi', [\Tiralta\Admin\IntegrationsController::class, 'updateMetaApi'], [...$admin, AuthMiddleware::requirePermission(\Tiralta\Auth\Role::P_INTEGRATIONS_MANAGE)]);
+$router->delete('/api/v1/admin/integrations/metaapi', [\Tiralta\Admin\IntegrationsController::class, 'clearMetaApi'], [...$admin, AuthMiddleware::requirePermission(\Tiralta\Auth\Role::P_INTEGRATIONS_MANAGE)]);
+$router->post('/api/v1/admin/integrations/metaapi/test', [\Tiralta\Admin\IntegrationsController::class, 'testMetaApi'], [...$admin, AuthMiddleware::requirePermission(\Tiralta\Auth\Role::P_INTEGRATIONS_MANAGE)]);
+$router->get('/api/v1/admin/integrations/email', [\Tiralta\Admin\IntegrationsController::class, 'email'], [...$admin, AuthMiddleware::requirePermission(\Tiralta\Auth\Role::P_INTEGRATIONS_VIEW)]);
+$router->put('/api/v1/admin/integrations/email', [\Tiralta\Admin\IntegrationsController::class, 'updateEmail'], [...$admin, AuthMiddleware::requirePermission(\Tiralta\Auth\Role::P_INTEGRATIONS_MANAGE)]);
+$router->delete('/api/v1/admin/integrations/email', [\Tiralta\Admin\IntegrationsController::class, 'clearEmail'], [...$admin, AuthMiddleware::requirePermission(\Tiralta\Auth\Role::P_INTEGRATIONS_MANAGE)]);
+$router->post('/api/v1/admin/integrations/email/test', [\Tiralta\Admin\IntegrationsController::class, 'testEmail'], [...$admin, AuthMiddleware::requirePermission(\Tiralta\Auth\Role::P_INTEGRATIONS_MANAGE)]);
 
 // ---- Phase G: Billing + Subscription (read-only observability) ----
 // Read-only; subscription mutation is NOT duplicated here — it lives on the
 // audited POST /api/v1/admin/users/{id}/subscription (P_USERS_MANAGE_SUBSCRIPTION).
-$router->get('/api/v1/admin/billing', [\Velora\Admin\BillingController::class, 'overview'], [...$admin, AuthMiddleware::requirePermission(\Velora\Auth\Role::P_BILLING_VIEW)]);
-$router->get('/api/v1/admin/billing/users/{id}', [\Velora\Admin\BillingController::class, 'user'], [...$admin, AuthMiddleware::requirePermission(\Velora\Auth\Role::P_USERS_VIEW)]);
+$router->get('/api/v1/admin/billing', [\Tiralta\Admin\BillingController::class, 'overview'], [...$admin, AuthMiddleware::requirePermission(\Tiralta\Auth\Role::P_BILLING_VIEW)]);
+$router->get('/api/v1/admin/billing/users/{id}', [\Tiralta\Admin\BillingController::class, 'user'], [...$admin, AuthMiddleware::requirePermission(\Tiralta\Auth\Role::P_USERS_VIEW)]);
 
 // ---- Phase H: Analytics + Revenue Intelligence (read-only, admin-only) ----
 // Every endpoint requires P_ANALYTICS_VIEW (admin + super_admin). Financial
 // analytics are deliberately ALWAYS unavailable (available:false,
 // reason:NO_BILLING_SOURCE) — the repository has no authoritative billing source.
-$router->get('/api/v1/admin/analytics/overview', [\Velora\Admin\AnalyticsController::class, 'overview'], [...$admin, AuthMiddleware::requirePermission(\Velora\Auth\Role::P_ANALYTICS_VIEW)]);
-$router->get('/api/v1/admin/analytics/users', [\Velora\Admin\AnalyticsController::class, 'users'], [...$admin, AuthMiddleware::requirePermission(\Velora\Auth\Role::P_ANALYTICS_VIEW)]);
-$router->get('/api/v1/admin/analytics/trading', [\Velora\Admin\AnalyticsController::class, 'trading'], [...$admin, AuthMiddleware::requirePermission(\Velora\Auth\Role::P_ANALYTICS_VIEW)]);
-$router->get('/api/v1/admin/analytics/ai', [\Velora\Admin\AnalyticsController::class, 'ai'], [...$admin, AuthMiddleware::requirePermission(\Velora\Auth\Role::P_ANALYTICS_VIEW)]);
-$router->get('/api/v1/admin/analytics/operations', [\Velora\Admin\AnalyticsController::class, 'operations'], [...$admin, AuthMiddleware::requirePermission(\Velora\Auth\Role::P_ANALYTICS_VIEW)]);
-$router->get('/api/v1/admin/analytics/revenue', [\Velora\Admin\AnalyticsController::class, 'revenue'], [...$admin, AuthMiddleware::requirePermission(\Velora\Auth\Role::P_ANALYTICS_VIEW)]);
+$router->get('/api/v1/admin/analytics/overview', [\Tiralta\Admin\AnalyticsController::class, 'overview'], [...$admin, AuthMiddleware::requirePermission(\Tiralta\Auth\Role::P_ANALYTICS_VIEW)]);
+$router->get('/api/v1/admin/analytics/users', [\Tiralta\Admin\AnalyticsController::class, 'users'], [...$admin, AuthMiddleware::requirePermission(\Tiralta\Auth\Role::P_ANALYTICS_VIEW)]);
+$router->get('/api/v1/admin/analytics/trading', [\Tiralta\Admin\AnalyticsController::class, 'trading'], [...$admin, AuthMiddleware::requirePermission(\Tiralta\Auth\Role::P_ANALYTICS_VIEW)]);
+$router->get('/api/v1/admin/analytics/ai', [\Tiralta\Admin\AnalyticsController::class, 'ai'], [...$admin, AuthMiddleware::requirePermission(\Tiralta\Auth\Role::P_ANALYTICS_VIEW)]);
+$router->get('/api/v1/admin/analytics/operations', [\Tiralta\Admin\AnalyticsController::class, 'operations'], [...$admin, AuthMiddleware::requirePermission(\Tiralta\Auth\Role::P_ANALYTICS_VIEW)]);
+$router->get('/api/v1/admin/analytics/revenue', [\Tiralta\Admin\AnalyticsController::class, 'revenue'], [...$admin, AuthMiddleware::requirePermission(\Tiralta\Auth\Role::P_ANALYTICS_VIEW)]);
 
 // ---- Phase F: centralized Feature Flag control plane ----
 // Read = feature_flags.view (admin + super_admin); write = feature_flags.edit
 // (super_admin only, per Role::permissionMap). Flags are server-authoritative
 // runtime switches for ALL users => privileged write. No secrets involved.
-$router->get('/api/v1/admin/feature-flags', [\Velora\Admin\FeatureFlagController::class, 'index'], [...$admin, AuthMiddleware::requirePermission(\Velora\Auth\Role::P_FEATURE_FLAGS_VIEW)]);
-$router->add('PATCH', '/api/v1/admin/feature-flags/{feature}', [\Velora\Admin\FeatureFlagController::class, 'update'], [...$admin, AuthMiddleware::requirePermission(\Velora\Auth\Role::P_FEATURE_FLAGS_EDIT)]);
+$router->get('/api/v1/admin/feature-flags', [\Tiralta\Admin\FeatureFlagController::class, 'index'], [...$admin, AuthMiddleware::requirePermission(\Tiralta\Auth\Role::P_FEATURE_FLAGS_VIEW)]);
+$router->add('PATCH', '/api/v1/admin/feature-flags/{feature}', [\Tiralta\Admin\FeatureFlagController::class, 'update'], [...$admin, AuthMiddleware::requirePermission(\Tiralta\Auth\Role::P_FEATURE_FLAGS_EDIT)]);
 
 // ---- Admin panel (Professional Admin Panel, v1.3): RBAC-gated server-side ----
-$router->get('/api/v1/admin/overview', [\Velora\Admin\OverviewController::class, 'overview'], [...$admin, AuthMiddleware::requirePermission(\Velora\Auth\Role::P_OVERVIEW_VIEW)]);
-$router->get('/api/v1/admin/system/health', [\Velora\Admin\OverviewController::class, 'health'], [...$admin, AuthMiddleware::requirePermission(\Velora\Auth\Role::P_SYSTEM_HEALTH_VIEW)]);
+$router->get('/api/v1/admin/overview', [\Tiralta\Admin\OverviewController::class, 'overview'], [...$admin, AuthMiddleware::requirePermission(\Tiralta\Auth\Role::P_OVERVIEW_VIEW)]);
+$router->get('/api/v1/admin/system/health', [\Tiralta\Admin\OverviewController::class, 'health'], [...$admin, AuthMiddleware::requirePermission(\Tiralta\Auth\Role::P_SYSTEM_HEALTH_VIEW)]);
 // ---- Phase D: System + Integration health (diagnostics) & System logs ----
-$router->get('/api/v1/admin/system/diagnostics', [\Velora\Admin\SystemHealthController::class, 'diagnostics'], [...$admin, AuthMiddleware::requirePermission(\Velora\Auth\Role::P_SYSTEM_HEALTH_VIEW)]);
-$router->post('/api/v1/admin/system/diagnostics/refresh', [\Velora\Admin\SystemHealthController::class, 'refresh'], [...$admin, AuthMiddleware::requirePermission(\Velora\Auth\Role::P_SYSTEM_HEALTH_VIEW)]);
-$router->get('/api/v1/admin/logs/system', [\Velora\Admin\SystemLogController::class, 'index'], [...$admin, AuthMiddleware::requirePermission(\Velora\Auth\Role::P_SYSTEM_LOGS_VIEW)]);
-$router->get('/api/v1/admin/logs/audit', [\Velora\Admin\AuditLogController::class, 'index'], [...$admin, AuthMiddleware::requirePermission(\Velora\Auth\Role::P_AUDIT_VIEW)]);
-$router->get('/api/v1/admin/me', [\Velora\Admin\SecurityController::class, 'me'], $admin);
+$router->get('/api/v1/admin/system/diagnostics', [\Tiralta\Admin\SystemHealthController::class, 'diagnostics'], [...$admin, AuthMiddleware::requirePermission(\Tiralta\Auth\Role::P_SYSTEM_HEALTH_VIEW)]);
+$router->post('/api/v1/admin/system/diagnostics/refresh', [\Tiralta\Admin\SystemHealthController::class, 'refresh'], [...$admin, AuthMiddleware::requirePermission(\Tiralta\Auth\Role::P_SYSTEM_HEALTH_VIEW)]);
+$router->get('/api/v1/admin/logs/system', [\Tiralta\Admin\SystemLogController::class, 'index'], [...$admin, AuthMiddleware::requirePermission(\Tiralta\Auth\Role::P_SYSTEM_LOGS_VIEW)]);
+$router->get('/api/v1/admin/logs/audit', [\Tiralta\Admin\AuditLogController::class, 'index'], [...$admin, AuthMiddleware::requirePermission(\Tiralta\Auth\Role::P_AUDIT_VIEW)]);
+$router->get('/api/v1/admin/me', [\Tiralta\Admin\SecurityController::class, 'me'], $admin);
 // Phase 7 (A1): the permission-matrix method existed unrouted (frozen spec §7/§25
 // "route registration needed"). Read-only introspection of Role::permissionMap()
 // — the single server-side source of truth. No secrets; settings.view gated.
-$router->get('/api/v1/admin/permissions', [\Velora\Admin\SecurityController::class, 'permissions'], [...$admin, AuthMiddleware::requirePermission(\Velora\Auth\Role::P_SETTINGS_VIEW)]);
+$router->get('/api/v1/admin/permissions', [\Tiralta\Admin\SecurityController::class, 'permissions'], [...$admin, AuthMiddleware::requirePermission(\Tiralta\Auth\Role::P_SETTINGS_VIEW)]);
 // Phase 8 (8a): Settings Write — strict-allowlist operational settings over the
 // existing generic settings table. Read = settings.view; write/reset = the
 // reserved system.settings.manage (super_admin only, audited, rate-limited).
-$router->get('/api/v1/admin/settings', [\Velora\Admin\SettingsController::class, 'index'], [...$admin, AuthMiddleware::requirePermission(\Velora\Auth\Role::P_SETTINGS_VIEW)]);
-$router->put('/api/v1/admin/settings/{key}', [\Velora\Admin\SettingsController::class, 'update'], [...$admin, AuthMiddleware::requirePermission(\Velora\Auth\Role::P_SETTINGS_MANAGE)]);
-$router->delete('/api/v1/admin/settings/{key}', [\Velora\Admin\SettingsController::class, 'reset'], [...$admin, AuthMiddleware::requirePermission(\Velora\Auth\Role::P_SETTINGS_MANAGE)]);
+$router->get('/api/v1/admin/settings', [\Tiralta\Admin\SettingsController::class, 'index'], [...$admin, AuthMiddleware::requirePermission(\Tiralta\Auth\Role::P_SETTINGS_VIEW)]);
+$router->put('/api/v1/admin/settings/{key}', [\Tiralta\Admin\SettingsController::class, 'update'], [...$admin, AuthMiddleware::requirePermission(\Tiralta\Auth\Role::P_SETTINGS_MANAGE)]);
+$router->delete('/api/v1/admin/settings/{key}', [\Tiralta\Admin\SettingsController::class, 'reset'], [...$admin, AuthMiddleware::requirePermission(\Tiralta\Auth\Role::P_SETTINGS_MANAGE)]);
 
 // Phase 9 (9A): Support Inbox — user-side own-ticket routes (session auth; ownership server-enforced).
-$router->post('/api/v1/support/tickets', [\Velora\Support\SupportController::class, 'createTicket'], $auth);
-$router->get('/api/v1/support/tickets', [\Velora\Support\SupportController::class, 'listMyTickets'], $auth);
-$router->get('/api/v1/support/tickets/{id}', [\Velora\Support\SupportController::class, 'myTicket'], $auth);
-$router->post('/api/v1/support/tickets/{id}/messages', [\Velora\Support\SupportController::class, 'myReply'], $auth);
-$router->post('/api/v1/support/tickets/{id}/read', [\Velora\Support\SupportController::class, 'markRead'], $auth);
-$router->post('/api/v1/support/tickets/{id}/reopen', [\Velora\Support\SupportController::class, 'reopen'], $auth);
+$router->post('/api/v1/support/tickets', [\Tiralta\Support\SupportController::class, 'createTicket'], $auth);
+$router->get('/api/v1/support/tickets', [\Tiralta\Support\SupportController::class, 'listMyTickets'], $auth);
+$router->get('/api/v1/support/tickets/{id}', [\Tiralta\Support\SupportController::class, 'myTicket'], $auth);
+$router->post('/api/v1/support/tickets/{id}/messages', [\Tiralta\Support\SupportController::class, 'myReply'], $auth);
+$router->post('/api/v1/support/tickets/{id}/read', [\Tiralta\Support\SupportController::class, 'markRead'], $auth);
+$router->post('/api/v1/support/tickets/{id}/reopen', [\Tiralta\Support\SupportController::class, 'reopen'], $auth);
 
 // Phase 9 (9A): Admin Communication Center — communication.view / communication.reply (server-side).
-$router->get('/api/v1/admin/communications/tickets', [\Velora\Support\SupportController::class, 'adminList'], [...$admin, AuthMiddleware::requirePermission(\Velora\Auth\Role::P_COMM_VIEW)]);
-$router->get('/api/v1/admin/communications/tickets/{id}', [\Velora\Support\SupportController::class, 'adminTicket'], [...$admin, AuthMiddleware::requirePermission(\Velora\Auth\Role::P_COMM_VIEW)]);
-$router->post('/api/v1/admin/communications/tickets/{id}/messages', [\Velora\Support\SupportController::class, 'adminReply'], [...$admin, AuthMiddleware::requirePermission(\Velora\Auth\Role::P_COMM_REPLY)]);
-$router->post('/api/v1/admin/communications/tickets/{id}/status', [\Velora\Support\SupportController::class, 'adminStatus'], [...$admin, AuthMiddleware::requirePermission(\Velora\Auth\Role::P_COMM_REPLY)]);
-$router->post('/api/v1/admin/communications/tickets/{id}/translate', [\Velora\Support\SupportController::class, 'translate'], [...$admin, AuthMiddleware::requirePermission(\Velora\Auth\Role::P_COMM_REPLY)]);
-$router->post('/api/v1/admin/communications/tickets/{id}/copilot', [\Velora\Support\SupportController::class, 'copilot'], [...$admin, AuthMiddleware::requirePermission(\Velora\Auth\Role::P_COMM_REPLY)]);
-$router->post('/api/v1/admin/communications/tickets/{id}/copilot/draft', [\Velora\Support\SupportController::class, 'copilotDraft'], [...$admin, AuthMiddleware::requirePermission(\Velora\Auth\Role::P_COMM_REPLY)]);
+$router->get('/api/v1/admin/communications/tickets', [\Tiralta\Support\SupportController::class, 'adminList'], [...$admin, AuthMiddleware::requirePermission(\Tiralta\Auth\Role::P_COMM_VIEW)]);
+$router->get('/api/v1/admin/communications/tickets/{id}', [\Tiralta\Support\SupportController::class, 'adminTicket'], [...$admin, AuthMiddleware::requirePermission(\Tiralta\Auth\Role::P_COMM_VIEW)]);
+$router->post('/api/v1/admin/communications/tickets/{id}/messages', [\Tiralta\Support\SupportController::class, 'adminReply'], [...$admin, AuthMiddleware::requirePermission(\Tiralta\Auth\Role::P_COMM_REPLY)]);
+$router->post('/api/v1/admin/communications/tickets/{id}/status', [\Tiralta\Support\SupportController::class, 'adminStatus'], [...$admin, AuthMiddleware::requirePermission(\Tiralta\Auth\Role::P_COMM_REPLY)]);
+$router->post('/api/v1/admin/communications/tickets/{id}/translate', [\Tiralta\Support\SupportController::class, 'translate'], [...$admin, AuthMiddleware::requirePermission(\Tiralta\Auth\Role::P_COMM_REPLY)]);
+$router->post('/api/v1/admin/communications/tickets/{id}/copilot', [\Tiralta\Support\SupportController::class, 'copilot'], [...$admin, AuthMiddleware::requirePermission(\Tiralta\Auth\Role::P_COMM_REPLY)]);
+$router->post('/api/v1/admin/communications/tickets/{id}/copilot/draft', [\Tiralta\Support\SupportController::class, 'copilotDraft'], [...$admin, AuthMiddleware::requirePermission(\Tiralta\Auth\Role::P_COMM_REPLY)]);
 
 // Admin Create User (RBAC: users.create = admin + super_admin; privileged-role
 // creation additionally requires users.change_role, enforced in the service).
-$router->post('/api/v1/admin/users', [\Velora\Admin\UserManagementController::class, 'store'], [...$admin, AuthMiddleware::requirePermission(\Velora\Auth\Role::P_USERS_CREATE)]);
-$router->post('/api/v1/admin/users/invitations', [\Velora\Admin\UserManagementController::class, 'invite'], [...$admin, AuthMiddleware::requirePermission(\Velora\Auth\Role::P_USERS_CREATE)]);
+$router->post('/api/v1/admin/users', [\Tiralta\Admin\UserManagementController::class, 'store'], [...$admin, AuthMiddleware::requirePermission(\Tiralta\Auth\Role::P_USERS_CREATE)]);
+$router->post('/api/v1/admin/users/invitations', [\Tiralta\Admin\UserManagementController::class, 'invite'], [...$admin, AuthMiddleware::requirePermission(\Tiralta\Auth\Role::P_USERS_CREATE)]);
 
 // Users list is defined above (Controller::users) under $admin; detail + actions below.
-$router->get('/api/v1/admin/users/{id}', [\Velora\Admin\UserManagementController::class, 'show'], [...$admin, AuthMiddleware::requirePermission(\Velora\Auth\Role::P_USERS_VIEW)]);
-$router->post('/api/v1/admin/users/{id}/status', [\Velora\Admin\UserManagementController::class, 'setStatus'], [...$admin, AuthMiddleware::requirePermission(\Velora\Auth\Role::P_USERS_SUSPEND)]);
+$router->get('/api/v1/admin/users/{id}', [\Tiralta\Admin\UserManagementController::class, 'show'], [...$admin, AuthMiddleware::requirePermission(\Tiralta\Auth\Role::P_USERS_VIEW)]);
+$router->post('/api/v1/admin/users/{id}/status', [\Tiralta\Admin\UserManagementController::class, 'setStatus'], [...$admin, AuthMiddleware::requirePermission(\Tiralta\Auth\Role::P_USERS_SUSPEND)]);
 // Role assignment (authorization) is Super-Admin-only — subscription (plan) is a separate, RBAC-neutral concept.
-$router->post('/api/v1/admin/users/{id}/role', [\Velora\Admin\UserManagementController::class, 'setRole'], [...$admin, AuthMiddleware::requirePermission(\Velora\Auth\Role::P_USERS_CHANGE_ROLE)]);
-$router->post('/api/v1/admin/users/{id}/subscription', [\Velora\Admin\UserManagementController::class, 'setSubscription'], [...$admin, AuthMiddleware::requirePermission(\Velora\Auth\Role::P_USERS_MANAGE_SUBSCRIPTION)]);
+$router->post('/api/v1/admin/users/{id}/role', [\Tiralta\Admin\UserManagementController::class, 'setRole'], [...$admin, AuthMiddleware::requirePermission(\Tiralta\Auth\Role::P_USERS_CHANGE_ROLE)]);
+$router->post('/api/v1/admin/users/{id}/subscription', [\Tiralta\Admin\UserManagementController::class, 'setSubscription'], [...$admin, AuthMiddleware::requirePermission(\Tiralta\Auth\Role::P_USERS_MANAGE_SUBSCRIPTION)]);
 // ---- Phase E: User 360 detail endpoints (read = P_USERS_VIEW; action = its own perm) ----
-$router->get('/api/v1/admin/users/{id}/accounts', [\Velora\Admin\UserManagementController::class, 'accounts'], [...$admin, AuthMiddleware::requirePermission(\Velora\Auth\Role::P_USERS_VIEW)]);
-$router->get('/api/v1/admin/users/{id}/trades', [\Velora\Admin\UserManagementController::class, 'trades'], [...$admin, AuthMiddleware::requirePermission(\Velora\Auth\Role::P_USERS_VIEW)]);
+$router->get('/api/v1/admin/users/{id}/accounts', [\Tiralta\Admin\UserManagementController::class, 'accounts'], [...$admin, AuthMiddleware::requirePermission(\Tiralta\Auth\Role::P_USERS_VIEW)]);
+$router->get('/api/v1/admin/users/{id}/trades', [\Tiralta\Admin\UserManagementController::class, 'trades'], [...$admin, AuthMiddleware::requirePermission(\Tiralta\Auth\Role::P_USERS_VIEW)]);
 // Phase 4: platform-wide trading data for the frozen Admin v2.2 Trading
 // Accounts / Trades pages. Read-only; users.view at the route (the permission
 // the frozen frontend already assigns to these routes). Whitelisted
 // filters/sorts, bounded pagination, projections exclude credential material.
-$router->get('/api/v1/admin/trading-accounts', [\Velora\Admin\GlobalTradingController::class, 'accounts'], [...$admin, AuthMiddleware::requirePermission(\Velora\Auth\Role::P_USERS_VIEW)]);
-$router->get('/api/v1/admin/trades', [\Velora\Admin\GlobalTradingController::class, 'trades'], [...$admin, AuthMiddleware::requirePermission(\Velora\Auth\Role::P_USERS_VIEW)]);
-$router->get('/api/v1/admin/users/{id}/activity', [\Velora\Admin\UserManagementController::class, 'activity'], [...$admin, AuthMiddleware::requirePermission(\Velora\Auth\Role::P_USERS_VIEW)]);
-$router->get('/api/v1/admin/users/{id}/audit', [\Velora\Admin\UserManagementController::class, 'audit'], [...$admin, AuthMiddleware::requirePermission(\Velora\Auth\Role::P_AUDIT_VIEW)]);
-$router->post('/api/v1/admin/users/{id}/revoke-sessions', [\Velora\Admin\UserManagementController::class, 'revokeSessions'], [...$admin, AuthMiddleware::requirePermission(\Velora\Auth\Role::P_USERS_SUSPEND)]);
+$router->get('/api/v1/admin/trading-accounts', [\Tiralta\Admin\GlobalTradingController::class, 'accounts'], [...$admin, AuthMiddleware::requirePermission(\Tiralta\Auth\Role::P_USERS_VIEW)]);
+$router->get('/api/v1/admin/trades', [\Tiralta\Admin\GlobalTradingController::class, 'trades'], [...$admin, AuthMiddleware::requirePermission(\Tiralta\Auth\Role::P_USERS_VIEW)]);
+$router->get('/api/v1/admin/users/{id}/activity', [\Tiralta\Admin\UserManagementController::class, 'activity'], [...$admin, AuthMiddleware::requirePermission(\Tiralta\Auth\Role::P_USERS_VIEW)]);
+$router->get('/api/v1/admin/users/{id}/audit', [\Tiralta\Admin\UserManagementController::class, 'audit'], [...$admin, AuthMiddleware::requirePermission(\Tiralta\Auth\Role::P_AUDIT_VIEW)]);
+$router->post('/api/v1/admin/users/{id}/revoke-sessions', [\Tiralta\Admin\UserManagementController::class, 'revokeSessions'], [...$admin, AuthMiddleware::requirePermission(\Tiralta\Auth\Role::P_USERS_SUSPEND)]);
 // Phase 3: real session/device/login-history visibility for User360.
 // Reads = users.view (same perm as the user detail itself); per-session
 // revocation = users.suspend (same authority as revoke-all above).
-$router->get('/api/v1/admin/users/{id}/sessions', [\Velora\Admin\UserManagementController::class, 'sessions'], [...$admin, AuthMiddleware::requirePermission(\Velora\Auth\Role::P_USERS_VIEW)]);
-$router->post('/api/v1/admin/users/{id}/sessions/{sessionId}/revoke', [\Velora\Admin\UserManagementController::class, 'revokeSession'], [...$admin, AuthMiddleware::requirePermission(\Velora\Auth\Role::P_USERS_SUSPEND)]);
-$router->get('/api/v1/admin/users/{id}/devices', [\Velora\Admin\UserManagementController::class, 'devices'], [...$admin, AuthMiddleware::requirePermission(\Velora\Auth\Role::P_USERS_VIEW)]);
-$router->get('/api/v1/admin/users/{id}/login-history', [\Velora\Admin\UserManagementController::class, 'loginHistory'], [...$admin, AuthMiddleware::requirePermission(\Velora\Auth\Role::P_USERS_VIEW)]);
+$router->get('/api/v1/admin/users/{id}/sessions', [\Tiralta\Admin\UserManagementController::class, 'sessions'], [...$admin, AuthMiddleware::requirePermission(\Tiralta\Auth\Role::P_USERS_VIEW)]);
+$router->post('/api/v1/admin/users/{id}/sessions/{sessionId}/revoke', [\Tiralta\Admin\UserManagementController::class, 'revokeSession'], [...$admin, AuthMiddleware::requirePermission(\Tiralta\Auth\Role::P_USERS_SUSPEND)]);
+$router->get('/api/v1/admin/users/{id}/devices', [\Tiralta\Admin\UserManagementController::class, 'devices'], [...$admin, AuthMiddleware::requirePermission(\Tiralta\Auth\Role::P_USERS_VIEW)]);
+$router->get('/api/v1/admin/users/{id}/login-history', [\Tiralta\Admin\UserManagementController::class, 'loginHistory'], [...$admin, AuthMiddleware::requirePermission(\Tiralta\Auth\Role::P_USERS_VIEW)]);
 // Phase 3 B-1: admin-triggered email verification (idempotent; audited user.verify_email).
-$router->post('/api/v1/admin/users/{id}/verify-email', [\Velora\Admin\UserManagementController::class, 'verifyEmail'], [...$admin, AuthMiddleware::requirePermission(\Velora\Auth\Role::P_USERS_VERIFY_EMAIL)]);
+$router->post('/api/v1/admin/users/{id}/verify-email', [\Tiralta\Admin\UserManagementController::class, 'verifyEmail'], [...$admin, AuthMiddleware::requirePermission(\Tiralta\Auth\Role::P_USERS_VERIFY_EMAIL)]);
 // Phase 6: global signup history/clusters (#/security-signups) + global login
 // history (#/security-logins) — read-only listings over existing tables.
 // Gate = audit.view (frozen frontend VIEW_PERM). D3: raw ip/user_agent only
 // for P_AUDIT_SENSITIVE_VIEW holders; the API itself omits them otherwise.
-$router->get('/api/v1/admin/security/signups', [\Velora\Admin\SecurityAccessController::class, 'signups'], [...$admin, AuthMiddleware::requirePermission(\Velora\Auth\Role::P_AUDIT_VIEW)]);
-$router->get('/api/v1/admin/security/logins', [\Velora\Admin\SecurityAccessController::class, 'logins'], [...$admin, AuthMiddleware::requirePermission(\Velora\Auth\Role::P_AUDIT_VIEW)]);
+$router->get('/api/v1/admin/security/signups', [\Tiralta\Admin\SecurityAccessController::class, 'signups'], [...$admin, AuthMiddleware::requirePermission(\Tiralta\Auth\Role::P_AUDIT_VIEW)]);
+$router->get('/api/v1/admin/security/logins', [\Tiralta\Admin\SecurityAccessController::class, 'logins'], [...$admin, AuthMiddleware::requirePermission(\Tiralta\Auth\Role::P_AUDIT_VIEW)]);
 
 
 // Dispatch
@@ -327,7 +327,7 @@ try {
         basename($e->getFile()),
         $e->getLine(),
     ));
-    $debug = \Velora\Core\Config::get('app_debug', false);
+    $debug = \Tiralta\Core\Config::get('app_debug', false);
     Response::error(
         $debug ? $e->getMessage() : 'Internal server error.',
         500,

@@ -129,10 +129,10 @@ jobs:
     # این job ⇒ deploy اجرا نمی‌شود.
     if: ${{ !inputs.dry_run }}
     needs: [gate, guard]
-    uses: ./.github/workflows/velora-db-backup.yml
+    uses: ./.github/workflows/tiralta-db-backup.yml
     secrets: inherit
     # NOTE: the called reusable workflow's outputs are exposed automatically as
-    # needs.prod_db_backup.outputs.<name> (defined in velora-db-backup.yml's
+    # needs.prod_db_backup.outputs.<name> (defined in tiralta-db-backup.yml's
     # on.workflow_call.outputs). The caller MUST NOT re-map them via `outputs:`.
 
   # ── ۴٫۶ گارد اتصال بکاپ تأییدشده به همین استقرار (binding gate) ──
@@ -171,7 +171,7 @@ jobs:
           TAG="${{ needs.prod_db_backup.outputs.release_tag }}"
           SHA="${{ needs.prod_db_backup.outputs.sha256 }}"
           CMT="${{ needs.prod_db_backup.outputs.source_commit_sha }}"
-          python3 ops/velora-mgmt/velora_prod_backup_gate.py \
+          python3 ops/tiralta-mgmt/tiralta_prod_backup_gate.py \
             --backup-id "$BID" --release-tag "$TAG" --sha256 "$SHA" \
             --source-commit "$CMT" --expected-commit "$GITHUB_SHA"
           # The gate above exits 0 only after independently re-reading the private
@@ -558,7 +558,7 @@ jobs:
     name: راستی‌آزمایی DATABASE پس از استقرار Production
     needs: [deploy, prod_backup_gate]
     if: ${{ !inputs.dry_run }}
-    uses: ./.github/workflows/velora-db-verify.yml
+    uses: ./.github/workflows/tiralta-db-verify.yml
     with:
       environment_name: production
       base_url: https://veloratrade.ir
@@ -590,7 +590,7 @@ jobs:
           set -euo pipefail
           # هر دو گیت موفقیت از وضعیت jobهای بالادست می‌آیند؛ این job فقط زمانی
           # اجرا می‌شود که deploy و prod_db_verify و healthcheck موفق بوده‌اند.
-          python3 ops/velora-mgmt/velora_prod_retention.py \
+          python3 ops/tiralta-mgmt/velora_prod_retention.py \
             --mutation-succeeded --post-verify-passed
 
   # ── گزارش نهایی استقرار (شامل backup_id متصل) ────────────────────────────

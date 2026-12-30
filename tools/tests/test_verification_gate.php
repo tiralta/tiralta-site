@@ -34,10 +34,10 @@ if (!is_file($ROOT . '/config/velora.env')) {
 }
 require dirname(__DIR__, 2) . '/api/src/bootstrap.php';
 
-use Velora\AI\Repositories\AICredentialMetadataRepository;
-use Velora\AI\Services\AIManager;
-use Velora\AI\Services\FeatureRouter;
-use Velora\Core\Database;
+use Tiralta\AI\Repositories\AICredentialMetadataRepository;
+use Tiralta\AI\Services\AIManager;
+use Tiralta\AI\Services\FeatureRouter;
+use Tiralta\Core\Database;
 
 $failures = 0; $checks = 0;
 function check(bool $c, string $l): void { global $failures, $checks; $checks++; echo ($c ? '  PASS: ' : '  FAIL: ') . $l . "\n"; if (!$c) { $failures++; } }

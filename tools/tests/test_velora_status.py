@@ -26,10 +26,10 @@ def run(*args: str, check: bool = True) -> subprocess.CompletedProcess[str]:
     )
 
 
-class VeloraStatusContractTest(unittest.TestCase):
+class TiraltaStatusContractTest(unittest.TestCase):
     def test_help_is_concise(self) -> None:
         result = run("--help")
-        self.assertIn("VELORA live session bootstrap", result.stdout)
+        self.assertIn("TIRALTA live session bootstrap", result.stdout)
         self.assertIn("--context", result.stdout)
         self.assertLess(len(result.stdout.splitlines()), 20)
 
@@ -62,7 +62,7 @@ class VeloraStatusContractTest(unittest.TestCase):
         result = run("--offline")
         self.assertIn("۷. مأموریت فعال", result.stdout)
         self.assertIn("B-11", result.stdout)
-        self.assertIn("VELORA-RUN-", result.stdout)
+        self.assertIn("TIRALTA-RUN-", result.stdout)
         self.assertIn("هیچ درخواست شبکه‌ای انجام نمی‌شود", result.stdout)
 
     def test_workspace_footprint_guard_is_wired(self) -> None:
@@ -71,7 +71,7 @@ class VeloraStatusContractTest(unittest.TestCase):
         Full/deep clones and credential leaks must be detectable INDEPENDENTLY of
         the sparse flag (you cannot satisfy the guard by sparse-checking a full
         clone). A HARD violation must still increment context_errors (so --check
-        turns red) AND suppress the VELORA-RUN proof code. The guard stays silent
+        turns red) AND suppress the TIRALTA-RUN proof code. The guard stays silent
         in CI where a full checkout is legitimate.
         """
         source = SCRIPT.read_text(encoding="utf-8")
@@ -85,7 +85,7 @@ class VeloraStatusContractTest(unittest.TestCase):
         self.assertIn("context_errors", guard_block)
         # proof code is gated on a clean self-check (cannot be printed in violation)
         self.assertIn("_fp_hard", source)
-        self.assertIn("VELORA-RUN suppressed", source)
+        self.assertIn("TIRALTA-RUN suppressed", source)
 
     def test_worktree_footprint_guard_is_hard_and_shallow_independent(self) -> None:
         """AGENTS.md §13.1/§13.5 — working-tree size guard.
@@ -93,7 +93,7 @@ class VeloraStatusContractTest(unittest.TestCase):
         Regression guard for the 2026-08-25 incident: `git sparse-checkout disable`
         on a SHALLOW clone expands the working tree without changing shallowness, so
         the two shallow-based FULL-CLONE checks never fire and a 54 MB checkout only
-        earned a WARN while still printing the VELORA-RUN proof code.
+        earned a WARN while still printing the TIRALTA-RUN proof code.
 
         The working-tree guard must therefore be HARD (suppresses the proof code and
         turns --check red) and must NOT be conditioned on the shallow flag.

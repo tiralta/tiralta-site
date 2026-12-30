@@ -31,10 +31,10 @@ if (!is_file($ROOT . '/config/velora.env')) {
 
 require dirname(__DIR__, 2) . '/api/src/bootstrap.php';
 
-use Velora\AI\Providers\CredentialStatus;
-use Velora\AI\Providers\GeminiCredentialVerifier;
-use Velora\AI\Providers\VerificationResult;
-use Velora\AI\Security\CredentialFingerprint;
+use Tiralta\AI\Providers\CredentialStatus;
+use Tiralta\AI\Providers\GeminiCredentialVerifier;
+use Tiralta\AI\Providers\VerificationResult;
+use Tiralta\AI\Security\CredentialFingerprint;
 
 $failures = 0;
 $checks = 0;
@@ -152,7 +152,7 @@ check($res->verified() === false, 'verified=false');
 
 echo "== Relay: verifyCredential must NOT claim VALID ==\n";
 $res = verifier(fakeHttp(['GET ' => ['http' => 200, 'body' => '{}']]), 'n8n_relay')->verifyCredential();
-check($res->status() === CredentialStatus::UNKNOWN, 'status=UNKNOWN (relay upstream key not verifiable from Velora)');
+check($res->status() === CredentialStatus::UNKNOWN, 'status=UNKNOWN (relay upstream key not verifiable from Tiralta)');
 check($res->verified() === false, 'verified=false');
 check($res->source() === 'relay', 'source=relay');
 check(!$res->isEligibleForActivation(), 'NOT eligible (relay does not prove Gemini credential validity)');

@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-use Velora\Admin\UserManagementController;
-use Velora\Admin\UserManagementService;
-use Velora\Auth\AuthMiddleware;
-use Velora\Auth\Role;
-use Velora\Core\Request;
+use Tiralta\Admin\UserManagementController;
+use Tiralta\Admin\UserManagementService;
+use Tiralta\Auth\AuthMiddleware;
+use Tiralta\Auth\Role;
+use Tiralta\Core\Request;
 
 /**
  * Phase 1 — Admin Create User: backend + authorization + security tests.
@@ -156,7 +156,7 @@ if (!is_file($ROOTC . '/config/velora.env')) {
 ini_set('error_log', $ROOTC . '/logs/php-error.log');
 require dirname(__DIR__, 2) . '/api/src/bootstrap.php';
 
-$pdo = \Velora\Core\Database::connection();
+$pdo = \Tiralta\Core\Database::connection();
 
 if ($case === 'setup') {
     $pdo->exec('CREATE TABLE IF NOT EXISTS users (id INTEGER PRIMARY KEY AUTOINCREMENT, email TEXT NOT NULL UNIQUE, password_hash TEXT DEFAULT \'\', full_name TEXT DEFAULT \'\', role TEXT NOT NULL DEFAULT \'user\', status TEXT NOT NULL DEFAULT \'active\', email_verified_at DATETIME NULL, locale TEXT DEFAULT \'fa\', locale_source TEXT DEFAULT \'auto\', timezone TEXT DEFAULT \'UTC\', plan TEXT NOT NULL DEFAULT \'free\', subscription_status TEXT NOT NULL DEFAULT \'none\', plan_started_at DATETIME NULL, plan_expires_at DATETIME NULL, plan_updated_at DATETIME NULL, created_at DATETIME DEFAULT CURRENT_TIMESTAMP, updated_at DATETIME DEFAULT CURRENT_TIMESTAMP)');
@@ -191,11 +191,11 @@ function deny(callable $fn): void
         $fn();
         echo json_encode(['ok' => true]);
     } catch (\Throwable $e) {
-        http_response_code($e instanceof \Velora\Core\Exceptions\ApiException ? $e->httpStatus() : 500);
+        http_response_code($e instanceof \Tiralta\Core\Exceptions\ApiException ? $e->httpStatus() : 500);
         echo json_encode(['error' => [
-            'code' => $e instanceof \Velora\Core\Exceptions\ApiException ? $e->errorCode() : 'X',
+            'code' => $e instanceof \Tiralta\Core\Exceptions\ApiException ? $e->errorCode() : 'X',
             'class' => get_class($e),
-            'msg' => $e instanceof \Velora\Core\Exceptions\ApiException ? null : $e->getMessage(),
+            'msg' => $e instanceof \Tiralta\Core\Exceptions\ApiException ? null : $e->getMessage(),
             'fields' => method_exists($e, 'details') ? $e->details() : [],
         ]]);
     }
@@ -253,9 +253,9 @@ switch ($case) {
         freshRate($pdo);
         try {
             for ($i = 0; $i < 10; $i++) {
-                \Velora\Core\RateLimiter::hit('admin-user-create', 10, 3600);
+                \Tiralta\Core\RateLimiter::hit('admin-user-create', 10, 3600);
             }
-            \Velora\Core\RateLimiter::hit('admin-user-create', 10, 3600);
+            \Tiralta\Core\RateLimiter::hit('admin-user-create', 10, 3600);
             echo json_encode(['ok' => true]);
         } catch (\Throwable $e) {
             http_response_code(429);
@@ -272,7 +272,7 @@ switch ($case) {
             echo json_encode(['ok' => true]);
         } catch (\Throwable $e) {
             http_response_code(401);
-            echo json_encode(['error' => ['code' => $e instanceof \Velora\Core\Exceptions\ApiException ? $e->errorCode() : 'UNAUTHORIZED']]);
+            echo json_encode(['error' => ['code' => $e instanceof \Tiralta\Core\Exceptions\ApiException ? $e->errorCode() : 'UNAUTHORIZED']]);
         }
         break;
     }

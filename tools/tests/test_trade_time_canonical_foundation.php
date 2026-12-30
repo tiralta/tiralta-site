@@ -50,9 +50,9 @@ file_put_contents($root . '/config/velora.env', implode("\n", [
 
 require dirname(__DIR__, 2) . '/api/src/bootstrap.php';
 
-use Velora\Accounts\AccountRepository;
-use Velora\Core\Database;
-use Velora\Trades\TimezoneResolver;
+use Tiralta\Accounts\AccountRepository;
+use Tiralta\Core\Database;
+use Tiralta\Trades\TimezoneResolver;
 
 $pdo = Database::connection();
 
@@ -177,7 +177,7 @@ $row = [
 ];
 // Invoke the serializer to confirm additive keys exist and legacy
 // openTime/closeTime are unchanged.
-$svc = new \Velora\Trades\TradeService();
+$svc = new \Tiralta\Trades\TradeService();
 $out = $svc->serialize($row);
 if (true) {
     check('legacy openTime still present and unchanged', ($out['openTime'] ?? null) === '2026-08-31 14:30:00', json_encode($out['openTime'] ?? null));

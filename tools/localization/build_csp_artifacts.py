@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Deterministically build or verify VELORA's localized CSP artifacts.
+"""Deterministically build or verify TIRALTA's localized CSP artifacts.
 
 The default CLI mode is read-only ``--check``. Writing requires both the
 explicit ``--write`` flag and an explicit release identifier. The builder never

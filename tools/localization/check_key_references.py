@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""VELORA — frontend translation reference-completeness gate (G1) + runtime
+"""TIRALTA — frontend translation reference-completeness gate (G1) + runtime
 feature-chunk consistency gate (G2).
 
 Why this exists (incident 2026-08-30): a deployed profile page referenced

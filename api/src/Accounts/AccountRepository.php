@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Velora\Accounts;
+namespace Tiralta\Accounts;
 
 use PDO;
-use Velora\Core\Database;
+use Tiralta\Core\Database;
 
 /**
  * Data access for trading_accounts and MetaApi bridge state.

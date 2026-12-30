@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Velora\AI\Jobs;
+namespace Tiralta\AI\Jobs;
 
-use Velora\AI\Services\AIFeatureGuard;
+use Tiralta\AI\Services\AIFeatureGuard;
 
 /**
  * Service for AI jobs queue — no Redis, DB lease pattern.

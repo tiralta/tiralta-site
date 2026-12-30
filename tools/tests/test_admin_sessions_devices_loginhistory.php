@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-use Velora\Admin\UserManagementController;
-use Velora\Auth\AuthMiddleware;
-use Velora\Auth\AuthService;
-use Velora\Auth\Role;
-use Velora\Core\Request;
+use Tiralta\Admin\UserManagementController;
+use Tiralta\Auth\AuthMiddleware;
+use Tiralta\Auth\AuthService;
+use Tiralta\Auth\Role;
+use Tiralta\Core\Request;
 
 /**
  * Phase 3 — Admin Sessions / Devices / Login History: backend, authorization,
@@ -199,7 +199,7 @@ putenv('DB_DRIVER=sqlite');
 putenv('DB_DATABASE=' . $ROOTC . '/data/velora.sqlite');
 require '/home/user/velora-repo/api/src/bootstrap.php';
 
-$pdo = \Velora\Core\Database::connection();
+$pdo = \Tiralta\Core\Database::connection();
 $pdo->setAttribute(\PDO::ATTR_ERRMODE, \PDO::ERRMODE_EXCEPTION);
 
 function deny(callable $fn): void
@@ -208,9 +208,9 @@ function deny(callable $fn): void
         $fn();
         echo json_encode(['ok' => true]);
     } catch (\Throwable $e) {
-        http_response_code($e instanceof \Velora\Core\Exceptions\ApiException ? $e->httpStatus() : 500);
+        http_response_code($e instanceof \Tiralta\Core\Exceptions\ApiException ? $e->httpStatus() : 500);
         echo json_encode(['error' => [
-            'code' => $e instanceof \Velora\Core\Exceptions\ApiException ? $e->errorCode() : 'X',
+            'code' => $e instanceof \Tiralta\Core\Exceptions\ApiException ? $e->errorCode() : 'X',
             'class' => get_class($e),
         ]]);
     }
@@ -298,9 +298,9 @@ switch ($case) {
     case 'revoke_rate': {
         try {
             for ($i = 0; $i < 30; $i++) {
-                \Velora\Core\RateLimiter::hit('admin-user-action', 30, 300);
+                \Tiralta\Core\RateLimiter::hit('admin-user-action', 30, 300);
             }
-            \Velora\Core\RateLimiter::hit('admin-user-action', 30, 300);
+            \Tiralta\Core\RateLimiter::hit('admin-user-action', 30, 300);
             echo json_encode(['ok' => true]);
         } catch (\Throwable $e) {
             http_response_code(429);

@@ -1,4 +1,4 @@
-/* VELORA UI Sound System — opt-in, minimal, and action-driven. */
+/* TIRALTA UI Sound System — opt-in, minimal, and action-driven. */
 (function (window, document) {
   'use strict';
   var KEY = 'velora_ui_sounds';
@@ -31,7 +31,7 @@
       window.setTimeout(function () { try { ctx.close(); } catch (_) {} }, 850);
     } catch (_) { /* Sound is enhancement only. */ }
   }
-  window.VeloraSound = { play: play, enabled: enabled, setEnabled: setEnabled };
+  window.TiraltaSound = { play: play, enabled: enabled, setEnabled: setEnabled };
   document.documentElement.dataset.veloraSounds = enabled() ? 'on' : 'off';
   document.addEventListener('click', function (event) {
     var target = event.target.closest && event.target.closest('[data-sound]');

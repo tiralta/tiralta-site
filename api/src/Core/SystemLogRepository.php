@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Velora\Core;
+namespace Tiralta\Core;
 
-use Velora\Admin\AdminAuditLogRepository;
+use Tiralta\Admin\AdminAuditLogRepository;
 
 /**
  * Append-only structured application log store (system_logs, v1.5).

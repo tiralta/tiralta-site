@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Velora\Core;
+namespace Tiralta\Core;
 
 /** Dependency-free HTTP mock contract test for Mailer::sendResend(). */
 final class Config
@@ -100,7 +100,7 @@ expect(Mailer::$lastError === null, 'success must not retain an error');
 expect(Mailer::$lastMessageId === 'mock-message-id', 'safe provider message id must be retained');
 
 $payload = json_decode((string) CurlMock::$options[CURLOPT_POSTFIELDS], true, 512, JSON_THROW_ON_ERROR);
-expect($payload['from'] === 'VELORA TRADE <no-reply@veloratrade.ir>', 'sender identity must be fixed');
+expect($payload['from'] === 'TIRALTA TRADE <no-reply@veloratrade.ir>', 'sender identity must be fixed');
 expect($payload['to'] === ['recipient@example.test'], 'recipient must be encoded as a list');
 expect($payload['subject'] === 'موضوع تست', 'UTF-8 subject must survive JSON encoding');
 expect(str_contains($payload['html'], '<p>سلام</p>'), 'HTML body must be sent');

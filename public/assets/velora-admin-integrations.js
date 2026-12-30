@@ -1,4 +1,4 @@
-/* VELORA Admin — External integration configuration module (Phase C).
+/* TIRALTA Admin — External integration configuration module (Phase C).
  *
  * Backing endpoints:
  *   GET   /api/v1/admin/integrations            (inventory; P_INTEGRATIONS_VIEW)
@@ -25,20 +25,20 @@
  */
 (function (window, document) {
   'use strict';
-  if (!window.VeloraData || !window.VeloraLocale) return;
-  if (!window.VeloraAdminIntegrationKeys) return;
+  if (!window.TiraltaData || !window.TiraltaLocale) return;
+  if (!window.TiraltaAdminIntegrationKeys) return;
 
   var BASE = '/api/v1/admin/integrations';
   var $ = function (id) { return document.getElementById(id); };
-  var KEYS = window.VeloraAdminIntegrationKeys;
+  var KEYS = window.TiraltaAdminIntegrationKeys;
   function K(stem) { return KEYS[stem] || stem; }
-  function t(key) { return window.VeloraLocale.t(key); }
+  function t(key) { return window.TiraltaLocale.t(key); }
   function esc(s) {
     return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
       return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
     });
   }
-  function request(path, opts) { return window.VeloraData.request(path, opts || {}); }
+  function request(path, opts) { return window.TiraltaData.request(path, opts || {}); }
   function txt(el, value) { if (el) el.textContent = value; }
   function showError(msg) {
     var box = $('integrationErrorBox');
@@ -50,7 +50,7 @@
   function sourceLabel(source) {
     if (source === 'admin') return t(K('sourceAdmin'));
     if (source === 'env') return t(K('sourceEnv'));
-    if (source === 'velora_env') return t(K('sourceVeloraEnv'));
+    if (source === 'velora_env') return t(K('sourceTiraltaEnv'));
     // email uses 'default' when unset, metaapi uses 'unset'
     if (source === 'unset' || source === 'default') return t(K('sourceUnset'));
     return t(K('sourceUnset'));
@@ -74,7 +74,7 @@
     txt($('metaapiHost'), t(K('host')) + ': ' + (cfg.baseUrlHost || (cfg.baseUrl ? safeHost(cfg.baseUrl) : '—')));
     if ($('metaapiLastVerified')) {
       txt($('metaapiLastVerified'), cfg.lastCheckedAt && cfg.lastCheckedAt !== 'unknown'
-        ? t(K('lastVerified')) + ': ' + window.VeloraLocale.date(cfg.lastCheckedAt)
+        ? t(K('lastVerified')) + ': ' + window.TiraltaLocale.date(cfg.lastCheckedAt)
         : '');
     }
     if ($('metaapiTokenInput')) $('metaapiTokenInput').placeholder = cfg.tokenConfigured ? t(K('tokenConfigured')) : '••••••••';
@@ -127,7 +127,7 @@
     txt($('emailSource'), t(K('source')) + ': ' + sourceLabel(cfg.source));
     if ($('emailLastVerified')) {
       txt($('emailLastVerified'), cfg.lastCheckedAt && cfg.lastCheckedAt !== 'unknown'
-        ? t(K('lastVerified')) + ': ' + window.VeloraLocale.date(cfg.lastCheckedAt) : '');
+        ? t(K('lastVerified')) + ': ' + window.TiraltaLocale.date(cfg.lastCheckedAt) : '');
     }
     var sel = $('emailDriverInput');
     if (sel) {
@@ -179,12 +179,12 @@
     });
   }
 
-  /* Phase L.2 — presentation delegates to the single-authoritative VeloraStatus
+  /* Phase L.2 — presentation delegates to the single-authoritative TiraltaStatus
      mapper (shared with the AI panel). Machine enum is never replaced; the
      localized human label is resolved via the catalog (FA/EN). Unknown enums
      fall back to the raw machine value (never a fabricated label). */
   function statusLabel(status) {
-    if (window.VeloraStatus && window.VeloraStatus.label) return window.VeloraStatus.label(status);
+    if (window.TiraltaStatus && window.TiraltaStatus.label) return window.TiraltaStatus.label(status);
     var key = 'admin.integrations.result.' + {
       SUCCESS: 'success', AUTH_FAILED: 'authFailed', TIMEOUT: 'timeout',
       NETWORK_ERROR: 'networkError', SERVICE_UNAVAILABLE: 'serviceUnavailable',
@@ -193,8 +193,8 @@
     return key ? t(key) : status;
   }
   function statusCls(status) {
-    return (window.VeloraStatus && window.VeloraStatus.cls)
-      ? window.VeloraStatus.cls(status) : 'velora-st-muted';
+    return (window.TiraltaStatus && window.TiraltaStatus.cls)
+      ? window.TiraltaStatus.cls(status) : 'velora-st-muted';
   }
   /* Render a localized, color-coded connection-status badge on a card's status
      line. A text loader is improved but a success is never claimed: the badge
@@ -286,12 +286,12 @@
     var et = $('emailTest');
     if (et) et.addEventListener('click', testEmail);
 
-    if (window.VeloraData && VeloraData.ready) {
-      VeloraData.ready().then(function (user) { if (user) load(); }).catch(function () { load(); });
+    if (window.TiraltaData && TiraltaData.ready) {
+      TiraltaData.ready().then(function (user) { if (user) load(); }).catch(function () { load(); });
     } else {
       load();
     }
   });
 
-  window.VeloraAdminIntegrations = { reload: load };
+  window.TiraltaAdminIntegrations = { reload: load };
 })(window, document);

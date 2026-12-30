@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Velora\Admin;
+namespace Tiralta\Admin;
 
-use Velora\Core\Config;
-use Velora\Core\SecureCredentialStore;
+use Tiralta\Core\Config;
+use Tiralta\Core\SecureCredentialStore;
 
 /**
  * Phase A — Runtime relay configuration resolver.
@@ -21,7 +21,7 @@ use Velora\Core\SecureCredentialStore;
  *   3. velora.env private file         (existing plaintext fallback for
  *      backward compatibility with already-deployed hosts).
  *   4. Unavailable                     (empty string; the relay reports not
- *      configured and Velora behaves exactly as today when unset).
+ *      configured and Tiralta behaves exactly as today when unset).
  *
  * Process ENV sits ABOVE velora.env (not below the encrypted store) because
  * that mirrors the existing Config::env() tenet that "real process variables

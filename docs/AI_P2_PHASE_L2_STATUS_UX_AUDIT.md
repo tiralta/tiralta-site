@@ -10,9 +10,9 @@ before modifying anything. **No deploy, no commit, no production access.**
 
 The project uses **one** i18n stack:
 
-- **Inline key map** in `admin/index.html`: `window.VeloraAdminAIKeys = { 'verify':'admin.ai.verify', ... }`
+- **Inline key map** in `admin/index.html`: `window.TiraltaAdminAIKeys = { 'verify':'admin.ai.verify', ... }`
   maps a short *stem* → full dotted key. `K(stem)` returns the stem's full key (or `''` if unlisted).
-- **`VeloraLocale.t(key)`** translates a full key at runtime; **`VeloraLocale.date(...)`** formats dates.
+- **`TiraltaLocale.t(key)`** translates a full key at runtime; **`TiraltaLocale.date(...)`** formats dates.
 - **Runtime source of truth = feature chunks** served from `/public/locales/chunks/{locale}/{feature}.json`
   (`featureCatalogBase` in `velora-locale-registry.js`). The **admin** feature chunk is
   `chunks/{locale}/admin.json`.
@@ -75,11 +75,11 @@ form field, never leak a secret, and never render a raw provider response body.
 
 ## Plan (single-source mapping, no second translation system)
 
-1. Add ONE authoritative `window.VeloraStatusPresentation` enum→`{key, cls}` map in `admin/index.html`
+1. Add ONE authoritative `window.TiraltaStatusPresentation` enum→`{key, cls}` map in `admin/index.html`
    (alongside the existing inline key maps) covering **all** provider-credential + probe statuses, each
    referencing a single full i18n key (reusing `admin.integrations.result.*` for probe semantics and adding
    `admin.ai.status.*` for provider-credential semantics — mapped explicitly, not assumed equivalent).
-2. Expose shared `veloraStatusLabel(status)` + `veloraStatusCls(status)` helpers consumed by **both** panels.
+2. Expose shared `tiraltaStatusLabel(status)` + `tiraltaStatusCls(status)` helpers consumed by **both** panels.
 3. AI panel: replace raw enum with localized badge; keep raw enum in a muted "technical" detail line; show
    latency + last-checked + safe errorCode when present; show inline "Testing…" + disable during test (reuse
    the integrations `markBusy` pattern so duplicate submissions are prevented).

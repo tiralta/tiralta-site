@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /**
- * VELORA v0.2 production preflight.
+ * TIRALTA v0.2 production preflight.
  * CLI-only safety checker; prints no secrets and makes no database changes.
  *
  * Runtime check:
@@ -36,7 +36,7 @@ $missingBcmathFunctions = array_values(array_filter(
     static fn (string $function): bool => !function_exists($function),
 ));
 if (!extension_loaded('bcmath') || $missingBcmathFunctions !== []) {
-    echo "VELORA v0.2 PREFLIGHT\n";
+    echo "TIRALTA v0.2 PREFLIGHT\n";
     echo str_repeat('=', 24) . "\n";
     echo '[FAIL] BCMath extension — ext-bcmath with bcadd, bcsub, bcmul, bcdiv, and bccomp is required; exact decimal fallback is prohibited.' . "\n";
     echo str_repeat('=', 24) . "\n";
@@ -47,8 +47,8 @@ unset($requiredBcmathFunctions, $missingBcmathFunctions);
 
 require dirname(__DIR__) . '/src/bootstrap.php';
 
-use Velora\Core\Config;
-use Velora\Core\Database;
+use Tiralta\Core\Config;
+use Tiralta\Core\Database;
 
 $checks = [];
 
@@ -517,7 +517,7 @@ if ($migrationGate && !$mysql8) {
 }
 
 $failures = 0;
-echo "VELORA v0.2 PREFLIGHT\n";
+echo "TIRALTA v0.2 PREFLIGHT\n";
 echo str_repeat('=', 24) . "\n";
 foreach ($checks as $check) {
     if (!$check['ok']) $failures++;

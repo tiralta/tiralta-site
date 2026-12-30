@@ -78,7 +78,7 @@ def make_ui_fixture() -> tuple:
                 {"id": "LIT-003", "kind": "exact", "category": "technical-identifier", "value": "DOMContentLoaded"},
                 {"id": "LIT-004", "kind": "exact", "category": "technical-identifier", "value": "Enter"},
                 {"id": "LIT-005", "kind": "exact", "category": "technical-identifier", "value": "Escape"},
-                {"id": "LIT-006", "kind": "exact", "category": "brand-name", "value": "VELORA"},
+                {"id": "LIT-006", "kind": "exact", "category": "brand-name", "value": "TIRALTA"},
                 {"id": "LIT-007", "kind": "exact", "category": "api-name", "value": "MetaApi"},
                 {"id": "LIT-008", "kind": "exact", "category": "file-path", "value": "public/assets/app.js"}
             ]
@@ -132,7 +132,7 @@ def test_ui_allowed_technical_literals_pass() -> None:
     root, al = make_ui_fixture()
     (root / 'public' / 'assets' / 'tech.js').write_text(
         "const url = 'https://veloratrade.ir';\n"
-        "const brand = 'VELORA';\n"
+        "const brand = 'TIRALTA';\n"
         "const api = 'MetaApi';\n"
         "const evt = 'DOMContentLoaded';\n"
         "const key = 'Enter';\n"

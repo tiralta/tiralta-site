@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Velora\AI\Reports;
+namespace Tiralta\AI\Reports;
 
-use Velora\AI\Repositories\AIRepository;
+use Tiralta\AI\Repositories\AIRepository;
 
 /**
  * Repository for ai_reports — stores weekly/monthly reports.

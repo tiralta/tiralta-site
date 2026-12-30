@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Velora\AI\Jobs;
+namespace Tiralta\AI\Jobs;
 
-use Velora\AI\Repositories\AIRepository;
+use Tiralta\AI\Repositories\AIRepository;
 
 /**
  * Repository for ai_jobs — async AI jobs queue.

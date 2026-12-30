@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Velora\Accounts;
+namespace Tiralta\Accounts;
 
 use PDOException;
-use Velora\Core\Config;
-use Velora\Core\Database;
+use Tiralta\Core\Config;
+use Tiralta\Core\Database;
 
 /**
  * Fenced MetaApi queue with atomic claims, stale-lease recovery, bounded

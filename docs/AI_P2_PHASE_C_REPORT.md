@@ -177,8 +177,8 @@ identically on pristine HEAD (`test_issue2_ai_consent` 2, `test_screenshot_ui`
     Renamed to non-catalog event identifiers (`relay_config.*`, `ai_route.*`)
     per the existing `user.suspend` convention. Matching Phase A/B test
     assertions updated.
-  - Brand-policy: catalog values must use ALL-CAPS `VELORA`; the relay subtitle
-    and my integrations `veloraEnv` label were adjusted accordingly.
+  - Brand-policy: catalog values must use ALL-CAPS `TIRALTA`; the relay subtitle
+    and my integrations `tiraltaEnv` label were adjusted accordingly.
 
 **Static/HTTP runtime proof:** with the PHP dev server, the localized admin
 HTML and the new asset serve `200` and contain the integrations panel. The API

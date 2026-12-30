@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Velora\AI\Feedback;
+namespace Tiralta\AI\Feedback;
 
-use Velora\AI\Exceptions\AIValidationException;
-use Velora\AI\Repositories\AIExtractionRepository;
+use Tiralta\AI\Exceptions\AIValidationException;
+use Tiralta\AI\Repositories\AIExtractionRepository;
 
 /**
  * Service for AI feedback — P1 implementation with whitelist + ownership validation.

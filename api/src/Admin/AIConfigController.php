@@ -2,24 +2,24 @@
 
 declare(strict_types=1);
 
-namespace Velora\Admin;
+namespace Tiralta\Admin;
 
-use Velora\AI\Repositories\AICredentialMetadataRepository;
-use Velora\AI\Repositories\AIFeatureFlagRepository;
-use Velora\AI\Repositories\AIFeatureProviderRepository;
-use Velora\AI\Repositories\AIProviderQuotaRepository;
-use Velora\AI\Providers\CredentialStatus;
-use Velora\AI\Providers\VerificationResult;
-use Velora\AI\Services\FeatureRouter;
-use Velora\AI\Services\ProviderCatalog;
-use Velora\AI\Security\CredentialFingerprint;
-use Velora\AI\Services\ProviderVerifierRegistry;
-use Velora\Admin\AdminAuditLogRepository;
-use Velora\Core\Config;
-use Velora\Core\RateLimiter;
-use Velora\Core\Request;
-use Velora\Core\Response;
-use Velora\Core\SecureCredentialStore;
+use Tiralta\AI\Repositories\AICredentialMetadataRepository;
+use Tiralta\AI\Repositories\AIFeatureFlagRepository;
+use Tiralta\AI\Repositories\AIFeatureProviderRepository;
+use Tiralta\AI\Repositories\AIProviderQuotaRepository;
+use Tiralta\AI\Providers\CredentialStatus;
+use Tiralta\AI\Providers\VerificationResult;
+use Tiralta\AI\Services\FeatureRouter;
+use Tiralta\AI\Services\ProviderCatalog;
+use Tiralta\AI\Security\CredentialFingerprint;
+use Tiralta\AI\Services\ProviderVerifierRegistry;
+use Tiralta\Admin\AdminAuditLogRepository;
+use Tiralta\Core\Config;
+use Tiralta\Core\RateLimiter;
+use Tiralta\Core\Request;
+use Tiralta\Core\Response;
+use Tiralta\Core\SecureCredentialStore;
 
 /**
  * Admin AI configuration API — REAL persisted state only.
@@ -105,7 +105,7 @@ final class AIConfigController
                     'tokenConfigured' => SecureCredentialStore::status('GEMINI_RELAY_TOKEN'),
                 ];
                 try {
-                    $instance = new \Velora\AI\Providers\GeminiProvider();
+                    $instance = new \Tiralta\AI\Providers\GeminiProvider();
                     $entry['effectiveRoute'] = $instance->getRoute();
                 } catch (\Throwable $e) {
                     $entry['effectiveRoute'] = null;
@@ -169,7 +169,7 @@ final class AIConfigController
                 'dailyUsed' => (int) ($q['daily_used'] ?? 0),
                 'quotaLimit' => (int) ($q['quota_limit'] ?? 0),
                 'resetAt' => $q['reset_at'] ?? null,
-                // Velora internal budget limit — NEVER presented as provider-reported.
+                // Tiralta internal budget limit — NEVER presented as provider-reported.
                 'source' => 'internal',
             ];
         } catch (\Throwable $e) {
@@ -236,7 +236,7 @@ final class AIConfigController
                 'enabled' => $enabled,
                 'route' => $route,
             ]);
-        } catch (\Velora\Core\Exceptions\ApiException $e) {
+        } catch (\Tiralta\Core\Exceptions\ApiException $e) {
             throw $e;
         } catch (\Throwable $e) {
             error_log('[VELORA_ADMIN_AI] create failed: ' . $e->getMessage());
@@ -291,7 +291,7 @@ final class AIConfigController
                 'enabled' => $enabled,
                 'route' => $route,
             ]);
-        } catch (\Velora\Core\Exceptions\ApiException $e) {
+        } catch (\Tiralta\Core\Exceptions\ApiException $e) {
             throw $e;
         } catch (\Throwable $e) {
             error_log('[VELORA_ADMIN_AI] update failed: ' . $e->getMessage());

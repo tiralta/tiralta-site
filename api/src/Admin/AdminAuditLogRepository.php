@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Velora\Admin;
+namespace Tiralta\Admin;
 
-use Velora\Core\Database;
+use Tiralta\Core\Database;
 
 /**
  * Immutable-from-UI admin audit trail (admin_audit_logs, v1.3).

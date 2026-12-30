@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Velora\Admin;
+namespace Tiralta\Admin;
 
-use Velora\AI\Services\EffectiveConfigService;
-use Velora\Core\Request;
-use Velora\Core\Response;
+use Tiralta\AI\Services\EffectiveConfigService;
+use Tiralta\Core\Request;
+use Tiralta\Core\Response;
 
 /**
  * Phase 1 — effective configuration (read-only, admin-only).

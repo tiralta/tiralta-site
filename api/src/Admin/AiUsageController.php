@@ -2,15 +2,15 @@
 
 declare(strict_types=1);
 
-namespace Velora\Admin;
+namespace Tiralta\Admin;
 
-use Velora\AI\Repositories\AIProviderQuotaRepository;
-use Velora\AI\Repositories\AIRequestRepository;
-use Velora\AI\Services\ProviderCatalog;
-use Velora\Core\Database;
-use Velora\Core\Exceptions\ValidationException;
-use Velora\Core\Request;
-use Velora\Core\Response;
+use Tiralta\AI\Repositories\AIProviderQuotaRepository;
+use Tiralta\AI\Repositories\AIRequestRepository;
+use Tiralta\AI\Services\ProviderCatalog;
+use Tiralta\Core\Database;
+use Tiralta\Core\Exceptions\ValidationException;
+use Tiralta\Core\Request;
+use Tiralta\Core\Response;
 
 /**
  * Phase 5 — per-request AI usage drill-down for the frozen Admin v2.2

@@ -2,22 +2,22 @@
 
 declare(strict_types=1);
 
-namespace Velora\AI\Transports;
+namespace Tiralta\AI\Transports;
 
-use Velora\AI\Exceptions\AIProviderException;
-use Velora\AI\Exceptions\AIQuotaExhaustedException;
-use Velora\AI\Exceptions\AITimeoutException;
-use Velora\AI\Exceptions\AIValidationException;
-use Velora\Core\Config;
+use Tiralta\AI\Exceptions\AIProviderException;
+use Tiralta\AI\Exceptions\AIQuotaExhaustedException;
+use Tiralta\AI\Exceptions\AITimeoutException;
+use Tiralta\AI\Exceptions\AIValidationException;
+use Tiralta\Core\Config;
 
 /**
  * n8n Cloud relay transport for Gemini (temporary, region-block workaround).
  *
- * Velora staging cannot reach generativelanguage.googleapis.com directly
+ * Tiralta staging cannot reach generativelanguage.googleapis.com directly
  * (Google frontend returns 403 for the host's network). The active n8n
- * workflow "VELORA — Gemini Vision Extraction Relay" forwards requests to
+ * workflow "TIRALTA — Gemini Vision Extraction Relay" forwards requests to
  * Gemini from n8n Cloud. This transport keeps that hop swappable: set
- * GEMINI_ROUTE=direct (or remove the route) and Velora talks to Gemini
+ * GEMINI_ROUTE=direct (or remove the route) and Tiralta talks to Gemini
  * directly again — no code change, no deploy.
  *
  * Relay contract (POST {GEMINI_RELAY_URL}):
@@ -39,8 +39,8 @@ final class N8nGeminiRelayTransport implements GeminiTransportInterface
         // private velora.env > unavailable (RelayConfigResolver). This is what
         // makes a relay config saved from the Admin Panel effective without a
         // file edit, while preserving env fallback for existing deployments.
-        $this->url = trim($url ?? \Velora\Admin\RelayConfigResolver::url());
-        $this->token = trim($token ?? \Velora\Admin\RelayConfigResolver::token());
+        $this->url = trim($url ?? \Tiralta\Admin\RelayConfigResolver::url());
+        $this->token = trim($token ?? \Tiralta\Admin\RelayConfigResolver::token());
     }
 
     private string $url;
@@ -75,7 +75,7 @@ final class N8nGeminiRelayTransport implements GeminiTransportInterface
     }
 
     /**
-     * Map a normalized relay error object onto Velora's AI exception model
+     * Map a normalized relay error object onto Tiralta's AI exception model
      * (public for tests). Only the normalized code is used — never upstream
      * message bodies, never secrets.
      */
@@ -197,7 +197,7 @@ final class N8nGeminiRelayTransport implements GeminiTransportInterface
             ];
         }
 
-        // Normalized relay failure — map onto Velora's error model.
+        // Normalized relay failure — map onto Tiralta's error model.
         $err = is_array($decoded['error'] ?? null) ? $decoded['error'] : [];
         throw self::mapRelayError($err);
     }

@@ -3,14 +3,14 @@
 declare(strict_types=1);
 
 /**
- * VELORA — application configuration.
+ * TIRALTA — application configuration.
  *
  * مقادیر از طریق Config::env() خوانده می‌شوند که اول متغیر محیطی واقعی،
  * بعد فایل .env (پارس مستقیم) و بعد مقدار پیش‌فرض را برمی‌گرداند.
  * این روش روی همه هاست‌های اشتراکی (حتی بدون putenv) کار می‌کند.
  */
 
-use Velora\Core\Config;
+use Tiralta\Core\Config;
 
 // Fail safe when host-side environment configuration is missing. Development
 // mode must be explicitly requested with APP_ENV=dev.

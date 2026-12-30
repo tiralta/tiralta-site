@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Velora\AI\Services;
+namespace Tiralta\AI\Services;
 
-use Velora\AI\Repositories\AIGlobalSettingRepository;
-use Velora\AI\Repositories\AIFeatureFlagRepository;
-use Velora\Core\Config;
+use Tiralta\AI\Repositories\AIGlobalSettingRepository;
+use Tiralta\AI\Repositories\AIFeatureFlagRepository;
+use Tiralta\Core\Config;
 
 /**
  * Phase B — Single authoritative runtime resolver for the GLOBAL AI route.

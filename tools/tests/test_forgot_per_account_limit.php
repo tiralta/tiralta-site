@@ -73,7 +73,7 @@ try {
     for ($i = 1; $i <= $attempts; $i++) {
         $_SERVER['REMOTE_ADDR'] = "203.0.113.{$i}";
         try {
-            (new Velora\Auth\PasswordService())->forgotPassword($email);
+            (new Tiralta\Auth\PasswordService())->forgotPassword($email);
         } catch (Throwable) {
             $errors++;
         }

@@ -1,4 +1,4 @@
-# VELORA — Smoke Suite استیجینگ (wrapper نازک)
+# TIRALTA — Smoke Suite استیجینگ (wrapper نازک)
 #
 # منطق بررسی اینجا نیست: تنها محل منطق مشترک `healthcheck-suite.yml`
 # است. این فایل فقط دامنه و پرچم‌ها را تعیین می‌کند تا بین محیط‌ها

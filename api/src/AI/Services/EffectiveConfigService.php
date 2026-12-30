@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace Velora\AI\Services;
+namespace Tiralta\AI\Services;
 
-use Velora\AI\Repositories\AICredentialMetadataRepository;
-use Velora\AI\Repositories\AIFeatureFlagRepository;
-use Velora\AI\Repositories\AIFeatureProviderRepository;
-use Velora\AI\Repositories\AIProviderQuotaRepository;
-use Velora\Core\SecureCredentialStore;
+use Tiralta\AI\Repositories\AICredentialMetadataRepository;
+use Tiralta\AI\Repositories\AIFeatureFlagRepository;
+use Tiralta\AI\Repositories\AIFeatureProviderRepository;
+use Tiralta\AI\Repositories\AIProviderQuotaRepository;
+use Tiralta\Core\SecureCredentialStore;
 
 /**
  * Phase 1 — effective / source-of-truth configuration.
@@ -92,7 +92,7 @@ final class EffectiveConfigService
         if ($name === 'gemini') {
             $route = null;
             try {
-                $route = (new \Velora\AI\Providers\GeminiProvider())->getRoute();
+                $route = (new \Tiralta\AI\Providers\GeminiProvider())->getRoute();
             } catch (\Throwable $e) {
                 // unknown
             }
@@ -211,7 +211,7 @@ final class EffectiveConfigService
                 'dailyUsed' => (int) ($q['daily_used'] ?? 0),
                 'quotaLimit' => (int) ($q['quota_limit'] ?? 0),
                 'resetAt' => $q['reset_at'] ?? null,
-                'source' => 'internal', // Velora internal budget, NOT provider-reported
+                'source' => 'internal', // Tiralta internal budget, NOT provider-reported
             ];
         } catch (\Throwable $e) {
             return null;
@@ -240,7 +240,7 @@ final class EffectiveConfigService
             'model' => 'chain row model > provider env model (e.g. GEMINI_MODEL) > ProviderCatalog default.',
             'route' => 'chain row route override > Admin global AI route (ai_global_settings) > GEMINI_ROUTE env > ai_gemini_relay_route(DB flag) > direct.',
             'credential' => 'private {VELORA_PRIVATE_ROOT}/config/velora.env (outside docroot); process env overrides it (Config::env). Presence-only, NOT validity.',
-            'quota' => 'ai_provider_quotas (Velora internal budget; quota_limit seeded default 1500). Not provider-reported.',
+            'quota' => 'ai_provider_quotas (Tiralta internal budget; quota_limit seeded default 1500). Not provider-reported.',
         ];
     }
 }

@@ -2,16 +2,16 @@
 
 declare(strict_types=1);
 
-namespace Velora\AI\Providers;
+namespace Tiralta\AI\Providers;
 
-use Velora\AI\DTOs\AIResponseDTO;
-use Velora\AI\Exceptions\AIProviderException;
-use Velora\AI\Exceptions\AIQuotaExhaustedException;
-use Velora\AI\Exceptions\AITimeoutException;
-use Velora\AI\Exceptions\AIValidationException;
-use Velora\AI\Extraction\ExtractedTradeData;
-use Velora\AI\Prompts\PromptManager;
-use Velora\Core\Config;
+use Tiralta\AI\DTOs\AIResponseDTO;
+use Tiralta\AI\Exceptions\AIProviderException;
+use Tiralta\AI\Exceptions\AIQuotaExhaustedException;
+use Tiralta\AI\Exceptions\AITimeoutException;
+use Tiralta\AI\Exceptions\AIValidationException;
+use Tiralta\AI\Extraction\ExtractedTradeData;
+use Tiralta\AI\Prompts\PromptManager;
+use Tiralta\Core\Config;
 
 /**
  * OpenAI provider adapter (Chat Completions, vision via image_url data URLs).
@@ -93,7 +93,7 @@ final class OpenAIProvider implements AIProviderInterface
      * Map an HTTP status + decoded error shape onto the typed exception model
      * (public for tests; never carries secrets).
      */
-    public static function mapError(int $httpCode, ?string $upstreamCode): \Velora\AI\Exceptions\AIException
+    public static function mapError(int $httpCode, ?string $upstreamCode): \Tiralta\AI\Exceptions\AIException
     {
         return match (true) {
             $httpCode === 401 || $httpCode === 403 => new AIProviderException('OpenAI authentication failed.', 'openai'),

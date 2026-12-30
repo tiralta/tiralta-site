@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Velora\Auth;
+namespace Tiralta\Auth;
 
-use Velora\Core\Database;
+use Tiralta\Core\Database;
 
 final class EmailVerificationRepository
 {

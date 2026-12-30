@@ -44,7 +44,7 @@ Real-browser testing surfaced genuine defects that unit/harness tests could not:
    `velora-admin-security.js`, `velora-admin-integrations.js` and the users-overview
    inline script issued their authenticated requests on `DOMContentLoaded`, before
    the memory session (access token) was ready → transient 401s logged as console
-   errors. All now gate initial loads on `VeloraData.ready()`.
+   errors. All now gate initial loads on `TiraltaData.ready()`.
 4. **Dev DB schema gap → `/api/v1/admin/users` 500.** The dev seed
    (`tools/dev/serve_db.php`) had `plan`/`subscription_status` but not the
    `plan_started_at`/`plan_expires_at`/`plan_updated_at` columns that
@@ -133,7 +133,7 @@ LOCALIZED_BUILD_OK templates=29 html=61 feature_chunks=36 csp_routes=61
 | `POST /api/v1/admin/system/diagnostics/refresh` | `HEALTH_BASE + '/refresh'` | `{ health, probe }`; rate-limited (`admin-system-health-refresh`, 5/120s) |
 | `GET /api/v1/admin/logs/system?...` | `LOGS_BASE` | `{ items, total }` |
 
-`VeloraData.request` unwraps `data`, and the module accepts both
+`TiraltaData.request` unwraps `data`, and the module accepts both
 `d.data.health` and `d.health` (and `d.data.items`/`d.items`) for robustness.
 
 ## 7. Standing pre-existing failures (NOT this phase)

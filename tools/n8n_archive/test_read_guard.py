@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Offline tests for the Velora Archive Read Guard. No live n8n, no network."""
+"""Offline tests for the Tiralta Archive Read Guard. No live n8n, no network."""
 
 from __future__ import annotations
 

@@ -2,20 +2,20 @@
 
 declare(strict_types=1);
 
-namespace Velora\AI\Providers;
+namespace Tiralta\AI\Providers;
 
-use Velora\AI\DTOs\AIResponseDTO;
-use Velora\AI\Exceptions\AIException;
-use Velora\AI\Exceptions\AIProviderException;
-use Velora\AI\Exceptions\AIQuotaExhaustedException;
-use Velora\AI\Exceptions\AITimeoutException;
-use Velora\AI\Exceptions\AIValidationException;
-use Velora\AI\Extraction\ExtractedTradeData;
-use Velora\AI\Prompts\PromptManager;
-use Velora\AI\Transports\DirectGeminiTransport;
-use Velora\AI\Transports\GeminiTransportInterface;
-use Velora\AI\Transports\N8nGeminiRelayTransport;
-use Velora\Core\Config;
+use Tiralta\AI\DTOs\AIResponseDTO;
+use Tiralta\AI\Exceptions\AIException;
+use Tiralta\AI\Exceptions\AIProviderException;
+use Tiralta\AI\Exceptions\AIQuotaExhaustedException;
+use Tiralta\AI\Exceptions\AITimeoutException;
+use Tiralta\AI\Exceptions\AIValidationException;
+use Tiralta\AI\Extraction\ExtractedTradeData;
+use Tiralta\AI\Prompts\PromptManager;
+use Tiralta\AI\Transports\DirectGeminiTransport;
+use Tiralta\AI\Transports\GeminiTransportInterface;
+use Tiralta\AI\Transports\N8nGeminiRelayTransport;
+use Tiralta\Core\Config;
 
 /**
  * Gemini Vision provider — generic + extraction.
@@ -86,7 +86,7 @@ final class GeminiProvider implements AIProviderInterface
      */
     public function getRoute(?bool $extractionCall = null): string
     {
-        return (new \Velora\AI\Services\AiRouteResolver())->resolve();
+        return (new \Tiralta\AI\Services\AiRouteResolver())->resolve();
     }
 
     private function transport(string $route): GeminiTransportInterface

@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Velora\Admin;
+namespace Tiralta\Admin;
 
-use Velora\Core\Database;
-use Velora\Core\Config;
+use Tiralta\Core\Database;
+use Tiralta\Core\Config;
 
 /**
  * Admin Overview dashboard (Module A) — computes metrics from the REAL schema
@@ -125,16 +125,16 @@ final class AdminOverviewService
             'api' => ['status' => 'ok', 'uptimeNote' => 'API responding'],
             'database' => ['status' => $dbLatency !== null ? 'ok' : 'error', 'latencyMs' => $dbLatency, 'lastCheck' => gmdate('c')],
             'metaapi' => [
-                'configured' => \Velora\Core\IntegrationConfigResolver::metaApiConfigured(),
-                'source' => \Velora\Core\IntegrationConfigResolver::metaApiSource(),
+                'configured' => \Tiralta\Core\IntegrationConfigResolver::metaApiConfigured(),
+                'source' => \Tiralta\Core\IntegrationConfigResolver::metaApiSource(),
                 'status' => 'configured_only',   // no live probe performed in the overview; reachability is separate
                 'note' => 'live connectivity is probed only via the Test Connection action',
             ],
             'aiProviders' => $this->tryQuery($pdo, 'SELECT provider, status, last_checked_at, error_code FROM ai_provider_credentials'),
             'email' => [
-                'driver' => \Velora\Core\IntegrationConfigResolver::mailDriver(),
-                'configured' => \Velora\Core\IntegrationConfigResolver::mailSecretConfigured(),
-                'source' => \Velora\Core\IntegrationConfigResolver::mailDriverSource(),
+                'driver' => \Tiralta\Core\IntegrationConfigResolver::mailDriver(),
+                'configured' => \Tiralta\Core\IntegrationConfigResolver::mailSecretConfigured(),
+                'source' => \Tiralta\Core\IntegrationConfigResolver::mailDriverSource(),
                 'sentLast24h' => $this->tryRowBound($pdo, "SELECT COUNT(*) AS n FROM email_notifications WHERE sent_at >= :cutoff", ['cutoff' => gmdate('Y-m-d H:i:s', time() - 86400)]),
                 'failedLast24h' => $this->tryRowBound($pdo, "SELECT COUNT(*) AS n FROM email_notifications WHERE failed_at >= :cutoff", ['cutoff' => gmdate('Y-m-d H:i:s', time() - 86400)]),
             ],

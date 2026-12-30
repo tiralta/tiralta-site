@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Velora\Core\Locale;
+namespace Tiralta\Core\Locale;
 
-use Velora\Core\Exceptions\ValidationException;
-use Velora\Core\Request;
-use Velora\Core\Response;
+use Tiralta\Core\Exceptions\ValidationException;
+use Tiralta\Core\Request;
+use Tiralta\Core\Response;
 
 /**
  * Cache-only dynamic-content localization API.

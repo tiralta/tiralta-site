@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """PR-01 (V-4) — Frozen hash-key validator.
 
-Velora's catalog keys historically carry a content-hash suffix (8 hex chars),
+Tiralta's catalog keys historically carry a content-hash suffix (8 hex chars),
 e.g. `common.30.days.6ff5e162`. New work must use semantic keys only. This
 checker freezes the current set of hashed keys and fails the gate when a NEW
 hashed key appears in either catalog.

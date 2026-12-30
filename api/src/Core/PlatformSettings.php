@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Velora\Core;
+namespace Tiralta\Core;
 
 /**
  * Phase 8 — Platform-level operational settings (non-secret).

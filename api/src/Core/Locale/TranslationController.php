@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-namespace Velora\Core\Locale;
+namespace Tiralta\Core\Locale;
 
-use Velora\Core\Request;
-use Velora\Core\Response;
-use Velora\Core\LocalizedResponse;
+use Tiralta\Core\Request;
+use Tiralta\Core\Response;
+use Tiralta\Core\LocalizedResponse;
 
 /**
- * VELORA — Translation Controller
+ * TIRALTA — Translation Controller
  * 
  * API endpoints for managing translations
  */

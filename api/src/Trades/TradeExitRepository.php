@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Velora\Trades;
+namespace Tiralta\Trades;
 
 use PDO;
-use Velora\Core\Database;
-use Velora\Core\Exceptions\NotFoundException;
+use Tiralta\Core\Database;
+use Tiralta\Core\Exceptions\NotFoundException;
 
 /**
  * Data access for trade_exits (partial exits: TP / SL / manual / partial).
@@ -50,7 +50,7 @@ final class TradeExitRepository
 
             if ($data['exitedAt'] < $trade['open_time']
                 || ($trade['close_time'] !== null && $data['exitedAt'] > $trade['close_time'])) {
-                throw new \Velora\Core\Exceptions\ValidationException(
+                throw new \Tiralta\Core\Exceptions\ValidationException(
                     'Exit time must be within the trade lifetime.',
                     ['exitedAt' => ['code' => 'INVALID_CHRONOLOGY', 'messageKey' => 'errors.validation.datetime', 'params' => []]],
                 );
@@ -60,7 +60,7 @@ final class TradeExitRepository
             $sum->execute(['tid' => $tradeId]);
             $newTotal = bcadd((string) $sum->fetchColumn(), $data['volume'], 8);
             if (bccomp($newTotal, (string) $trade['volume'], 8) > 0) {
-                throw new \Velora\Core\Exceptions\ValidationException(
+                throw new \Tiralta\Core\Exceptions\ValidationException(
                     'Cumulative exit volume exceeds the trade volume.',
                     ['volume' => ['code' => 'EXIT_VOLUME_EXCEEDED', 'messageKey' => 'errors.validation.range', 'params' => []]],
                 );

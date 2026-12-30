@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Velora\Admin;
+namespace Tiralta\Admin;
 
-use Velora\Core\Config;
-use Velora\Core\Database;
-use Velora\Core\Exceptions\NotFoundException;
+use Tiralta\Core\Config;
+use Tiralta\Core\Database;
+use Tiralta\Core\Exceptions\NotFoundException;
 
 /**
  * Phase G — Billing + Subscription observability (read-only, evidence-first).

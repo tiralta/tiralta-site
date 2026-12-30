@@ -69,8 +69,8 @@ try {
 
     $rejected = false;
     try {
-        (new Velora\Auth\PasswordService())->resetPassword(['token' => $token, 'newPassword' => 'NewPassword456!']);
-    } catch (Velora\Core\Exceptions\ValidationException) {
+        (new Tiralta\Auth\PasswordService())->resetPassword(['token' => $token, 'newPassword' => 'NewPassword456!']);
+    } catch (Tiralta\Core\Exceptions\ValidationException) {
         $rejected = true;
     }
     $expect($rejected, 'expired reset token must be rejected');

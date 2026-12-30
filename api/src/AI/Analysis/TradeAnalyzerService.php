@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Velora\AI\Analysis;
+namespace Tiralta\AI\Analysis;
 
-use Velora\AI\Exceptions\AIValidationException;
-use Velora\AI\Prompts\PromptManager;
-use Velora\AI\Services\AIFeatureGuard;
-use Velora\AI\Services\AIManager;
+use Tiralta\AI\Exceptions\AIValidationException;
+use Tiralta\AI\Prompts\PromptManager;
+use Tiralta\AI\Services\AIFeatureGuard;
+use Tiralta\AI\Services\AIManager;
 
 /**
  * Trade Analyzer Service — P1 implementation.
@@ -30,7 +30,7 @@ final class TradeAnalyzerService implements TradeAnalyzerInterface
         $this->featureGuard = $featureGuard ?? new AIFeatureGuard();
     }
 
-    public function analyze(int $userId, array $trades, array $options = []): \Velora\AI\DTOs\AIResponseDTO
+    public function analyze(int $userId, array $trades, array $options = []): \Tiralta\AI\DTOs\AIResponseDTO
     {
         $this->featureGuard->requireEnabled('ai_trade_analysis', $userId);
 

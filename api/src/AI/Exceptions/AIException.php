@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Velora\AI\Exceptions;
+namespace Tiralta\AI\Exceptions;
 
-use Velora\Core\Exceptions\ApiException;
+use Tiralta\Core\Exceptions\ApiException;
 
 /**
  * Base AI exception — all AI errors extend this.

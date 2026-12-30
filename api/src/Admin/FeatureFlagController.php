@@ -2,15 +2,15 @@
 
 declare(strict_types=1);
 
-namespace Velora\Admin;
+namespace Tiralta\Admin;
 
-use Velora\AI\Repositories\AIFeatureFlagRepository;
-use Velora\AI\Services\AIFeatureGuard;
-use Velora\Core\Config;
-use Velora\Core\RateLimiter;
-use Velora\Core\Request;
-use Velora\Core\Response;
-use Velora\Core\Exceptions\ValidationException;
+use Tiralta\AI\Repositories\AIFeatureFlagRepository;
+use Tiralta\AI\Services\AIFeatureGuard;
+use Tiralta\Core\Config;
+use Tiralta\Core\RateLimiter;
+use Tiralta\Core\Request;
+use Tiralta\Core\Response;
+use Tiralta\Core\Exceptions\ValidationException;
 
 /**
  * Phase F — centralized Feature Flag control plane.

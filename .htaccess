@@ -1,4 +1,4 @@
-# VELORA production rules for cPanel / LiteSpeed (Apache-compatible)
+# TIRALTA production rules for cPanel / LiteSpeed (Apache-compatible)
 # Private runtime state and secrets must live outside public_html. This host-specific
 # path is intentionally not a credential and is required before PHP loads config.
 SetEnv VELORA_PRIVATE_ROOT /home/piknet/velora_private

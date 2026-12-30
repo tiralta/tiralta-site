@@ -10,7 +10,7 @@ declare(strict_types=1);
 
 require dirname(__DIR__) . '/src/bootstrap.php';
 
-use Velora\Accounts\MetaApiService;
+use Tiralta\Accounts\MetaApiService;
 
 $workerId = 'metaapi-' . gethostname() . '-' . getmypid();
 $service = new MetaApiService();

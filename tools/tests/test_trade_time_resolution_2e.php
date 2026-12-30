@@ -50,12 +50,12 @@ file_put_contents($root . '/config/velora.env', implode("\n", [
 
 require dirname(__DIR__, 2) . '/api/src/bootstrap.php';
 
-use Velora\Accounts\AccountRepository;
-use Velora\Core\Exceptions\ValidationException;
-use Velora\Core\Database;
-use Velora\Trades\TradeService;
-use Velora\Trades\TradeTimeResolutionService;
-use Velora\Trades\TimezoneResolver;
+use Tiralta\Accounts\AccountRepository;
+use Tiralta\Core\Exceptions\ValidationException;
+use Tiralta\Core\Database;
+use Tiralta\Trades\TradeService;
+use Tiralta\Trades\TradeTimeResolutionService;
+use Tiralta\Trades\TimezoneResolver;
 
 $pdo = Database::connection();
 $pdo->exec("CREATE TABLE users (id INTEGER PRIMARY KEY, email TEXT, timezone TEXT DEFAULT 'UTC', locale TEXT DEFAULT 'fa')");

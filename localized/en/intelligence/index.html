@@ -5,8 +5,8 @@
 <script data-velora-early="1">
 (function(){
   document.addEventListener('DOMContentLoaded', function () {
-    if (!window.VeloraData) { window.location.replace('/login'); return; }
-    VeloraData.requireSession('/login').catch(function () { window.location.replace('/login'); });
+    if (!window.TiraltaData) { window.location.replace('/login'); return; }
+    TiraltaData.requireSession('/login').catch(function () { window.location.replace('/login'); });
   });
 })();
 </script>
@@ -14,7 +14,7 @@
 (function(){
   function hideAdmin() {
     try {
-      var u = window.VeloraData ? VeloraData.getUser() : null;
+      var u = window.TiraltaData ? TiraltaData.getUser() : null;
       var isAdmin = u && u.role === 'admin';
       var nodes = document.querySelectorAll('[data-velora-adminhide-target="1"], #adminLinkSide, #adminLinkNav');
       for (var i = 0; i < nodes.length; i++) {
@@ -36,7 +36,7 @@
 <script src="/public/assets/velora-latin-digits.js?v=2026.08.30.8"></script><script src="/public/assets/velora-locale-bootstrap.js?v=2026.08.30.2"></script><link href="/public/assets/velora-localization.css?v=2026.08.30.2" rel="stylesheet"/><script src="/public/assets/velora-localization.js?v=2026.08.30.2"></script><script src="/public/assets/velora-data.js?v=2026.08.30.2"></script><script defer="" src="/public/assets/velora-dynamic-content.js?v=2026.08.30.2"></script>
 <meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0" name="viewport"/>
 <meta content="#060A14" name="theme-color"/>
-<title data-i18n="common.dashboard.velora.smart.trading.journal.782a8df6">Dashboard | VELORA — Smart Trading Journal</title>
+<title data-i18n="common.dashboard.velora.smart.trading.journal.782a8df6">Dashboard | TIRALTA — Smart Trading Journal</title>
 <link href="/favicon-32.png" rel="icon" sizes="32x32" type="image/png"/>
 <style>
   
@@ -612,8 +612,8 @@ body:before{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;opac
 </style>
 <script>
 function toggleMobileSidebar() {
-  var s = document.getElementById('veloraSidebar');
-  var o = document.getElementById('veloraSidebarOverlay');
+  var s = document.getElementById('tiraltaSidebar');
+  var o = document.getElementById('tiraltaSidebarOverlay');
   if (!s || !o) return;
   s.classList.toggle('drawer-open');
   o.classList.toggle('open');
@@ -621,14 +621,14 @@ function toggleMobileSidebar() {
 </script>
 <script data-velora-user-sync="1">
 (function(){
-  function syncVeloraUser() {
+  function syncTiraltaUser() {
     try {
-      var u = window.VeloraData ? VeloraData.getUser() : null;
+      var u = window.TiraltaData ? TiraltaData.getUser() : null;
       if (!u || !u.fullName || u.email === 'ali.rezaei@velora.app') {
         
         u = null;
       }
-      var name = (u && u.fullName) ? u.fullName : VeloraLocale.t('common.user');
+      var name = (u && u.fullName) ? u.fullName : TiraltaLocale.t('common.user');
       var email = (u && u.email) ? u.email : '';
       var av = name.trim().charAt(0) || 'V';
 
@@ -645,7 +645,7 @@ function toggleMobileSidebar() {
       if (elEmail) elEmail.textContent = email;
 
       var elGreet = document.getElementById('greetName');
-      if (elGreet) elGreet.textContent = name.split(' ')[0] || VeloraLocale.t('common.trader');
+      if (elGreet) elGreet.textContent = name.split(' ')[0] || TiraltaLocale.t('common.trader');
 
       var elPName = document.getElementById('pName');
       if (elPName) elPName.textContent = name;
@@ -654,10 +654,10 @@ function toggleMobileSidebar() {
       if (elPMail) elPMail.textContent = email;
     } catch(e) {}
   }
-  if (window.VeloraLocale && VeloraLocale.ready) {
-    VeloraLocale.ready.then(syncVeloraUser).catch(function () {});
-    document.addEventListener('velora:locale-change', syncVeloraUser);
-    window.addEventListener('velora:session', syncVeloraUser);
+  if (window.TiraltaLocale && TiraltaLocale.ready) {
+    TiraltaLocale.ready.then(syncTiraltaUser).catch(function () {});
+    document.addEventListener('velora:locale-change', syncTiraltaUser);
+    window.addEventListener('velora:session', syncTiraltaUser);
   }
 })();
 </script>
@@ -816,8 +816,8 @@ function toggleMobileSidebar() {
 <meta content="en" name="content-language"/><link href="https://veloratrade.ir/en/intelligence/" rel="canonical"/><meta content="https://veloratrade.ir/en/intelligence/" property="og:url"/><link href="https://veloratrade.ir/fa/intelligence/" hreflang="fa" rel="alternate"/><link href="https://veloratrade.ir/en/intelligence/" hreflang="en" rel="alternate"/><link href="https://veloratrade.ir/en/intelligence/" hreflang="x-default" rel="alternate"/></head>
 <body>
 <div class="shell">
-<aside class="sidebar" id="veloraSidebar">
-<div class="sb-logo"><img alt="V" src="/velora-logo.svg"/><span data-i18n="common.velora.2e043621">VELORA</span></div>
+<aside class="sidebar" id="tiraltaSidebar">
+<div class="sb-logo"><img alt="V" src="/velora-logo.svg"/><span data-i18n="common.velora.2e043621">TIRALTA</span></div>
 <nav class="sb-nav">
 <a class="sb-item" href="/dashboard/index.html"><i class="ico">⌂</i><span data-i18n="common.dashboard.2aea7aaf">Dashboard</span></a>
 <a class="sb-item" href="/markets/index.html"><i class="ico">⌁</i><span data-i18n="common.markets.9f1cdf65">Markets</span></a>
@@ -844,7 +844,7 @@ function toggleMobileSidebar() {
 </button>
 </div>
 </aside>
-<div class="sidebar-overlay" id="veloraSidebarOverlay" onclick="toggleMobileSidebar()"></div>
+<div class="sidebar-overlay" id="tiraltaSidebarOverlay" onclick="toggleMobileSidebar()"></div>
 <main class="main">
 <div class="velora-top-nav-bar">
 <div class="velora-nav-left">
@@ -858,7 +858,7 @@ function toggleMobileSidebar() {
 </div>
 <header class="topbar" style="margin-bottom:18px;">
 <div>
-<div class="h1"><span data-i18n="common.ai.834c1d93">AI</span> <span class="grad" data-i18n="common.velora.ai.9017596d">VELORA AI</span> ✦</div>
+<div class="h1"><span data-i18n="common.ai.834c1d93">AI</span> <span class="grad" data-i18n="common.velora.ai.9017596d">TIRALTA AI</span> ✦</div>
 <div class="sub" data-i18n="pages.intelligence.automatic.trade.and.emotional.behaviour.analysis.with.a328e039">Automatic trade and emotional-behaviour analysis, with questions for your trading journal</div>
 </div>
 </header>
@@ -886,7 +886,7 @@ function toggleMobileSidebar() {
 <b data-i18n="common.why.did.i.lose.this.month.eedf2355" style="color:#fce38a;display:block;margin-bottom:4px;">Why did I lose this month?</b>
 </div>
 <div style="align-self:flex-end;background:rgba(14,26,51,0.9);border:1px solid rgba(255,255,255,0.15);color:#ffffff;padding:14px 18px;border-radius:14px;max-width:90%;">
-<b data-i18n="pages.intelligence.velora.ai.analysis.fc20477c" style="color:#4CD39A;display:block;margin-bottom:8px;">✦ VELORA AI analysis:</b>
+<b data-i18n="pages.intelligence.velora.ai.analysis.fc20477c" style="color:#4CD39A;display:block;margin-bottom:8px;">✦ TIRALTA AI analysis:</b>
 <span data-i18n="pages.intelligence.the.main.causes.of.this.month.s.c7a3da5c">The main causes of this month's performance decline were entries outside your recorded trading session and breaches of the daily loss limit.</span>
 <div style="margin-top:10px;padding:12px;background:rgba(255,255,255,0.04);border-radius:10px;border-left:3px solid #FF6B6B;">
 <b data-i18n="pages.intelligence.verifiable.evidence.from.journal.11e76a00" style="color:#FF6B6B;font-size:13px;">Verifiable evidence from journal:</b>
@@ -930,7 +930,7 @@ function toggleMobileSidebar() {
 </div>
 <script>
   function ask(messageKey){
-    document.getElementById('q').value = VeloraLocale.t(messageKey);
+    document.getElementById('q').value = TiraltaLocale.t(messageKey);
     send();
   }
   function send(){
@@ -951,10 +951,10 @@ function toggleMobileSidebar() {
     var heading = document.createElement('b');
     heading.style.cssText = 'color:#4CD39A;display:block;margin-bottom:6px;';
     heading.setAttribute('data-i18n', 'pages.intelligence.velora.ai.analysis.fc20477c');
-    heading.textContent = VeloraLocale.t('pages.intelligence.velora.ai.analysis.fc20477c');
+    heading.textContent = TiraltaLocale.t('pages.intelligence.velora.ai.analysis.fc20477c');
     var answerText = document.createElement('span');
     answerText.setAttribute('data-i18n', 'pages.intelligence.simulatedAnswer');
-    answerText.textContent = VeloraLocale.t('pages.intelligence.simulatedAnswer');
+    answerText.textContent = TiraltaLocale.t('pages.intelligence.simulatedAnswer');
     answer.appendChild(heading);
     answer.appendChild(answerText);
 

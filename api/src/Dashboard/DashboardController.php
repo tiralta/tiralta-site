@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Velora\Dashboard;
+namespace Tiralta\Dashboard;
 
-use Velora\Core\Request;
-use Velora\Core\Response;
+use Tiralta\Core\Request;
+use Tiralta\Core\Response;
 
 /**
  * HTTP layer for /api/v1/dashboard/* — summary + equity curve.

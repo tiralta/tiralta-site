@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-VELORA i18n Helper Script
+TIRALTA i18n Helper Script
 =========================
 Run this after adding new Persian content to extract untranslated texts.
 
@@ -49,7 +49,7 @@ for filepath in html_files:
 untranslated = sorted(persian_texts - existing)
 
 print(f"{'='*60}")
-print(f"VELORA i18n — Translation Status Report")
+print(f"TIRALTA i18n — Translation Status Report")
 print(f"{'='*60}")
 print(f"Total Persian texts found:  {len(persian_texts)}")
 print(f"Already translated:         {len(existing)}")

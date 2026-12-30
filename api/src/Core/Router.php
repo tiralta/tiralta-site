@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Velora\Core;
+namespace Tiralta\Core;
 
-use Velora\Core\Exceptions\ApiException;
-use Velora\Core\Exceptions\MethodNotAllowedException;
-use Velora\Core\Exceptions\NotFoundException;
+use Tiralta\Core\Exceptions\ApiException;
+use Tiralta\Core\Exceptions\MethodNotAllowedException;
+use Tiralta\Core\Exceptions\NotFoundException;
 
 /**
  * Tiny dependency-free router.

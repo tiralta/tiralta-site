@@ -13,7 +13,7 @@ declare(strict_types=1);
  * network, no secrets, no production code touched.
  */
 
-namespace Velora\Core {
+namespace Tiralta\Core {
 
 final class Config
 {
@@ -113,9 +113,9 @@ require dirname(__DIR__, 2) . '/api/src/Core/EmailTemplate.php';
 require dirname(__DIR__, 2) . '/api/src/Core/Mailer.php';
 require dirname(__DIR__, 2) . '/api/src/Core/NotificationService.php';
 
-    use Velora\Core\CurlMock;
-    use Velora\Core\Locale\LocaleManager;
-    use Velora\Core\NotificationService;
+    use Tiralta\Core\CurlMock;
+    use Tiralta\Core\Locale\LocaleManager;
+    use Tiralta\Core\NotificationService;
 
     $assertions = 0;
     $expect = static function (bool $condition, string $message) use (&$assertions): void {

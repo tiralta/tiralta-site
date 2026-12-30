@@ -6,7 +6,7 @@ Scope of this guard (static analysis only, no network, no dependencies):
   * Runner policy       — only standard Linux runners are allowed BY POLICY.
                           NOTE: Windows/macOS standard runners are FREE on public
                           repositories per official GitHub docs; they are blocked here
-                          purely as a Velora policy simplification, not because GitHub
+                          purely as a Tiralta policy simplification, not because GitHub
                           charges for them.
   * Timeouts            — every REAL job (one that declares runs-on:) must set
                           timeout-minutes so a hung job cannot burn the runner pool.
@@ -31,7 +31,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 WORKFLOWS = ROOT / ".github" / "workflows"
 
-# Standard Linux runners are the only labels allowed by Velora policy.
+# Standard Linux runners are the only labels allowed by Tiralta policy.
 ALLOWED_RUNNERS = {"ubuntu-latest", "ubuntu-24.04", "ubuntu-22.04"}
 MAX_ARTIFACT_RETENTION_DAYS = 14
 

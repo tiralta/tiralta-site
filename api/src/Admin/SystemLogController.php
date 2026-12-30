@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Velora\Admin;
+namespace Tiralta\Admin;
 
-use Velora\Core\Request;
-use Velora\Core\Response;
-use Velora\Core\SystemLogRepository;
+use Tiralta\Core\Request;
+use Tiralta\Core\Response;
+use Tiralta\Core\SystemLogRepository;
 
 /**
  * Phase D — System Log viewer.

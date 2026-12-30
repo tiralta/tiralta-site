@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Velora\Accounts;
+namespace Tiralta\Accounts;
 
 use PDO;
-use Velora\Core\Database;
+use Tiralta\Core\Database;
 
 /**
  * Phase 5 (Objective A) — durable MetaApi FILL/DEAL ledger.

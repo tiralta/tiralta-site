@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # ==============================================================================
-# VELORA — گزارش وضعیت زنده (READ-ONLY)
+# TIRALTA — گزارش وضعیت زنده (READ-ONLY)
 # ==============================================================================
 # هدف: یک agent جدید با یک اجرا، وضعیت واقعی پروژه را بفهمد — بدون اتکا به
 #       حافظهٔ جلسات قبل و بدون اینکه مالک چیزی توضیح دهد.
@@ -36,7 +36,7 @@ if [ -z "$REPO_ROOT" ]; then
 fi
 cd "$REPO_ROOT" || exit 2
 
-REPO="veloratrade/veloratrade"
+REPO="tiralta/tiralta-site"
 API="https://api.github.com/repos/$REPO"
 JSON_MODE=0
 OFFLINE_MODE=0
@@ -45,7 +45,7 @@ CONTEXT_MODE=0
 
 usage() {
   cat <<'USAGE'
-VELORA live session bootstrap
+TIRALTA live session bootstrap
 
 Usage:
   bash tools/velora-status.sh              Full live session report
@@ -94,7 +94,7 @@ hr() { printf '%s\n' "───────────────────�
 if [ "$JSON_MODE" = 0 ]; then
 cat <<BANNER
 ╔════════════════════════════════════════════════════════════╗
-║  VELORA — وضعیت زنده پروژه            (READ-ONLY snapshot) ║
+║  TIRALTA — وضعیت زنده پروژه            (READ-ONLY snapshot) ║
 ╚════════════════════════════════════════════════════════════╝
 تولید: $(date -u '+%Y-%m-%d %H:%M UTC')
 BANNER
@@ -314,7 +314,7 @@ echo; hr; echo "۸. تازگی اسناد، تعارض‌ها و Drift"; hr
 snapshot_commit=$(python3 -c "import json; print(json.load(open('docs/PROJECT_STATE.json'))['_meta'].get('generated_from_commit',''))" 2>/dev/null || true)
 session_commit=$(python3 -c "import json; print(json.load(open('docs/SESSION_STATE.json'))['_meta'].get('based_on_commit',''))" 2>/dev/null || true)
 context_errors=0
-_fp_hard=0   # نقضِ سختِ ردپا (کلون کامل/عمیق یا نشت credential) ⟹ کد VELORA-RUN چاپ نمی‌شود
+_fp_hard=0   # نقضِ سختِ ردپا (کلون کامل/عمیق یا نشت credential) ⟹ کد TIRALTA-RUN چاپ نمی‌شود
 
 # یک snapshot نمی‌تواند hash کامیتی را که خودش داخل آن commit می‌شود از پیش بداند.
 # بنابراین اختلافی که فقط از فایل خود snapshot/handoff تشکیل شده، تازه محسوب می‌شود.
@@ -368,7 +368,7 @@ fi
 # گارد ردپای Workspace (AGENTS.md بند ۱۳) — فقط خارج از CI معنا دارد؛
 # checkout کامل در GitHub Actions طبیعی است و نقض محسوب نمی‌شود.
 #   HARD = کلون کامل/عمیق، نشت credential، یا working tree حجیم
-#          ⟹ کد VELORA-RUN چاپ نمی‌شود (درس OC-13)
+#          ⟹ کد TIRALTA-RUN چاپ نمی‌شود (درس OC-13)
 #   WARN = working tree غیر-sparse در حجم کوچک ⟹ فقط توصیه (clone shallowِ scoped مجاز است)
 #
 # نکتهٔ مهم (درس ۲۰۲۶-۰۸-۲۵): بررسیِ حجمِ working tree باید **مستقل از shallow**
@@ -450,10 +450,10 @@ hr
 echo "۱۰. توکن اثبات اجرا (SESSION PROOF)"
 hr
 if [ "${_fp_hard:-0}" = 1 ]; then
-  echo "  ⛔ VELORA-RUN suppressed: compliance self-check failed (کلون کامل/عمیق یا نشت credential)"
+  echo "  ⛔ TIRALTA-RUN suppressed: compliance self-check failed (کلون کامل/عمیق یا نشت credential)"
   echo "     گواهیِ اجرا در حالِ نقض چاپ نمی‌شود — ابتدا ردپای Workspace را پاک کن (AGENTS.md §13)."
 else
-  echo "  VELORA-RUN-$_sess"
+  echo "  TIRALTA-RUN-$_sess"
 fi
 echo "  Context HEAD: $head_short | branch: $branch | dirty: $dirty | errors: $context_errors"
 echo
@@ -467,13 +467,13 @@ if [ "$CONTEXT_MODE" = 1 ]; then
   context_args=(--json)
   [ "$OFFLINE_MODE" = 1 ] && context_args+=(--offline)
   bash "${BASH_SOURCE[0]}" "${context_args[@]}" > .session/SESSION_CONTEXT.json
-  SESSION_PROOF="VELORA-RUN-$_sess" python3 - <<'PY'
+  SESSION_PROOF="TIRALTA-RUN-$_sess" python3 - <<'PY'
 import datetime, json, os
 live=json.load(open('.session/SESSION_CONTEXT.json', encoding='utf-8'))
 state=json.load(open('docs/SESSION_STATE.json', encoding='utf-8'))
 r=live.get('repository',{}); task=state.get('active_task',{})
 lines=[
- '# VELORA — Live Session Context','',
+ '# TIRALTA — Live Session Context','',
  f"- Generated: `{live.get('_meta',{}).get('generated_at','?')}`",
  f"- Session proof: `{os.environ.get('SESSION_PROOF','?')}`",
  f"- Context commit: `{r.get('head','?')}`",
@@ -563,7 +563,7 @@ out={
    "contains_secrets": False
  },
  "repository":{
-   "name":"veloratrade/veloratrade","private":False,"visibility":"public",
+   "name":"tiralta/tiralta-site","private":False,"visibility":"public",
    "branch": sh('git rev-parse --abbrev-ref HEAD'),
    "head": sh('git rev-parse --short HEAD'),
    "head_full": sh('git rev-parse HEAD'),

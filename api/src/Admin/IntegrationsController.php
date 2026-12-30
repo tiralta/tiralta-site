@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-namespace Velora\Admin;
+namespace Tiralta\Admin;
 
-use Velora\Core\IntegrationConfigResolver;
-use Velora\Core\RateLimiter;
-use Velora\Core\Request;
-use Velora\Core\Response;
-use Velora\Core\SecureCredentialStore;
-use Velora\Core\Exceptions\ValidationException;
+use Tiralta\Core\IntegrationConfigResolver;
+use Tiralta\Core\RateLimiter;
+use Tiralta\Core\Request;
+use Tiralta\Core\Response;
+use Tiralta\Core\SecureCredentialStore;
+use Tiralta\Core\Exceptions\ValidationException;
 
 /**
  * Phase C — Admin-managed external integrations (MetaAPI, Email).
@@ -100,7 +100,7 @@ final class IntegrationsController
         }
         if ($baseUrl !== '') {
             $this->assertValidEndpointUrl($baseUrl);
-            (new \Velora\Core\IntegrationSettingsRepository())->set(
+            (new \Tiralta\Core\IntegrationSettingsRepository())->set(
                 IntegrationConfigResolver::SETTING_METAAPI_BASE_URL,
                 $baseUrl,
                 $actorId,
@@ -139,7 +139,7 @@ final class IntegrationsController
             SecureCredentialStore::encryptDelete(IntegrationConfigResolver::SECRET_METAAPI_WEBHOOK);
             $changed = true;
         }
-        $repo = new \Velora\Core\IntegrationSettingsRepository();
+        $repo = new \Tiralta\Core\IntegrationSettingsRepository();
         if ($repo->delete(IntegrationConfigResolver::SETTING_METAAPI_BASE_URL)) {
             $changed = true;
         }
@@ -208,7 +208,7 @@ final class IntegrationsController
         }
 
         $actorId = (int) ($request->attributes['user_id'] ?? 0);
-        $repo = new \Velora\Core\IntegrationSettingsRepository();
+        $repo = new \Tiralta\Core\IntegrationSettingsRepository();
         $meta = ['integration' => 'email'];
 
         if ($driver !== '') {
@@ -274,7 +274,7 @@ final class IntegrationsController
     public function clearEmail(Request $request): never
     {
         RateLimiter::hit('admin-email-config', 15, 300);
-        $repo = new \Velora\Core\IntegrationSettingsRepository();
+        $repo = new \Tiralta\Core\IntegrationSettingsRepository();
         $changed = false;
         foreach ([
             IntegrationConfigResolver::SETTING_MAIL_DRIVER,

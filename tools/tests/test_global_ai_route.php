@@ -163,14 +163,14 @@ ini_set('error_log', $root . '/logs/php-error.log');
 
 require dirname(__DIR__, 2) . '/api/src/bootstrap.php';
 
-use Velora\Core\Config;
-use Velora\Core\Request;
-use Velora\AI\Services\AiRouteResolver;
-use Velora\AI\Providers\GeminiProvider;
-use Velora\Admin\AiGlobalRouteController;
-use Velora\Admin\AdminAuditLogRepository;
-use Velora\Auth\AuthMiddleware;
-use Velora\Auth\Role;
+use Tiralta\Core\Config;
+use Tiralta\Core\Request;
+use Tiralta\AI\Services\AiRouteResolver;
+use Tiralta\AI\Providers\GeminiProvider;
+use Tiralta\Admin\AiGlobalRouteController;
+use Tiralta\Admin\AdminAuditLogRepository;
+use Tiralta\Auth\AuthMiddleware;
+use Tiralta\Auth\Role;
 
 Config::clearCache();
 
@@ -225,7 +225,7 @@ switch ($case) {
         try {
             AuthMiddleware::adminOnly()(mkRequest('GET', [], 'user', 5));
             echo 'NO';
-        } catch (\Velora\Core\Exceptions\ForbiddenException $e) {
+        } catch (\Tiralta\Core\Exceptions\ForbiddenException $e) {
             echo 'ADMIN_REQUIRED';
         }
         exit(0);
@@ -234,7 +234,7 @@ switch ($case) {
         try {
             AuthMiddleware::requirePermission(Role::P_AI_MANAGE)(mkRequest('GET', [], 'admin', 1));
             echo 'ROUTE_READ_ADMIN_OK';
-        } catch (\Velora\Core\Exceptions\ForbiddenException $e) {
+        } catch (\Tiralta\Core\Exceptions\ForbiddenException $e) {
             echo 'DENIED';
         }
         exit(0);
@@ -243,7 +243,7 @@ switch ($case) {
         try {
             AuthMiddleware::requirePermission(Role::P_AI_ROUTE_MANAGE)(mkRequest('PUT', ['route' => 'n8n_relay'], 'admin', 1));
             echo 'ALLOWED';
-        } catch (\Velora\Core\Exceptions\ForbiddenException $e) {
+        } catch (\Tiralta\Core\Exceptions\ForbiddenException $e) {
             echo 'PERMISSION_DENIED';
         }
         exit(0);
@@ -263,7 +263,7 @@ switch ($case) {
         try {
             (new AiGlobalRouteController())->update(mkRequest('PUT', ['route' => 'sql; DROP TABLE users'], 'super_admin', 9));
             echo 'ACCEPTED';
-        } catch (\Velora\Core\Exceptions\ValidationException $e) {
+        } catch (\Tiralta\Core\Exceptions\ValidationException $e) {
             echo 'INVALID_AI_ROUTE';
         }
         exit(0);

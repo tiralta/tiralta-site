@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""VELORA — G8 AI Locale Contract gate regression tests.
+"""TIRALTA — G8 AI Locale Contract gate regression tests.
 
 Negative fixtures prove the gate actually fails when the invariant is
 violated (PERMANENT BILINGUAL GOVERNANCE §18): a prompt without an explicit

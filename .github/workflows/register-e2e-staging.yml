@@ -1,6 +1,6 @@
 name: Register E2E (Staging)
 
-# VELORA — تست end-to-end ثبت‌نام روی استیجینگ با ایمیل موقت یک‌بارمصرف (mail.tm)
+# TIRALTA — تست end-to-end ثبت‌نام روی استیجینگ با ایمیل موقت یک‌بارمصرف (mail.tm)
 #
 # چرا ساخته شد (B-11): باگ ۵۰۰ ثبت‌نام (رفع‌شده در 08188cb) دقیقاً از شکاف پوشش
 # خودکار گام‌های ۱ تا ۴ سفر کاربر عبور کرد؛ user-journey عمداً register ندارد.
@@ -62,7 +62,7 @@ jobs:
               # Cloudflare blocks Python's default urllib user-agent on valid POSTs.
               # Use an explicit, identifiable diagnostic agent; this is not a bypass
               # of application auth and all requests still pass normal WAF/API rules.
-              req.add_header('User-Agent', 'Velora-Staging-E2E/1.0')
+              req.add_header('User-Agent', 'Tiralta-Staging-E2E/1.0')
               if data is not None: req.add_header('Content-Type', 'application/json')
               for k, v in (headers or {}).items(): req.add_header(k, v)
               try:

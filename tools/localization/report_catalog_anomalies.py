@@ -26,7 +26,7 @@ from typing import Iterable
 
 PERSIAN_RE = re.compile('[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF\uFB50-\uFDFF\uFE70-\uFEFF]')
 
-# Masked-secret display placeholder: Velora renders an obscured credential/token
+# Masked-secret display placeholder: Tiralta renders an obscured credential/token
 # value as a run of bullet characters (U+2022), e.g. "••••••••". This is a
 # redaction sentinel, not translatable text, so it must never be flagged as an
 # untranslated-English value by `fa.en.identical`. The rule is deliberately
@@ -152,7 +152,7 @@ def run(argv) -> int:
     allowlist = _load_allowlist(allowlist_path)
     g = report(root, args.limit)
 
-    print("VELORA catalog anomaly report")
+    print("TIRALTA catalog anomaly report")
 
     blocking_groups = set(args.fail_group) if args.fail_group else set(ALL_GROUPS)
     blocking_hits: list[str] = []

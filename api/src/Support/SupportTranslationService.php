@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-namespace Velora\Support;
+namespace Tiralta\Support;
 
-use Velora\Core\Locale\TranslationProviderClient;
+use Tiralta\Core\Locale\TranslationProviderClient;
 
 /**
  * Phase 9A — AI-assisted bidirectional message translation (fa ⇄ en).
  *
- * Abstraction over the EXISTING Velora AI stack (no new provider architecture):
+ * Abstraction over the EXISTING Tiralta AI stack (no new provider architecture):
  *   1. TranslationProviderClient (deployment-configured endpoint, TRANSLATION_SERVICE_*)
  *   2. AIManager::generate() via the feature-routed provider chain
  *
@@ -29,14 +29,14 @@ final class SupportTranslationService
 
     public function __construct(
         private readonly SupportRepository $repo = new SupportRepository(),
-        private readonly ?\Velora\AI\Services\AIManager $ai = null,
+        private readonly ?\Tiralta\AI\Services\AIManager $ai = null,
         private readonly ?TranslationProviderClient $client = null,
     ) {
     }
 
-    private function aiManager(): \Velora\AI\Services\AIManager
+    private function aiManager(): \Tiralta\AI\Services\AIManager
     {
-        return $this->ai ?? new \Velora\AI\Services\AIManager();
+        return $this->ai ?? new \Tiralta\AI\Services\AIManager();
     }
 
     private function providerClient(): TranslationProviderClient
@@ -66,11 +66,11 @@ final class SupportTranslationService
     {
         $target = $targetLanguage === self::FA ? self::FA : ($targetLanguage === self::EN ? self::EN : '');
         if ($target === '') {
-            throw new \Velora\Core\Exceptions\ApiException('Unsupported target language.', 422, 'SUPPORT_LANG_UNSUPPORTED');
+            throw new \Tiralta\Core\Exceptions\ApiException('Unsupported target language.', 422, 'SUPPORT_LANG_UNSUPPORTED');
         }
         $msg = $this->repo->message($messageId);
         if ($msg === null) {
-            throw new \Velora\Core\Exceptions\NotFoundException('Message not found.');
+            throw new \Tiralta\Core\Exceptions\NotFoundException('Message not found.');
         }
         $body = (string) $msg['body'];
         $from = $this->detect($body);
@@ -99,11 +99,11 @@ final class SupportTranslationService
     {
         $target = $targetLanguage === self::FA ? self::FA : ($targetLanguage === self::EN ? self::EN : '');
         if ($target === '') {
-            throw new \Velora\Core\Exceptions\ApiException('Unsupported target language.', 422, 'SUPPORT_LANG_UNSUPPORTED');
+            throw new \Tiralta\Core\Exceptions\ApiException('Unsupported target language.', 422, 'SUPPORT_LANG_UNSUPPORTED');
         }
         $text = trim($text);
         if ($text === '' || mb_strlen($text) > self::MAX_TEXT) {
-            throw new \Velora\Core\Exceptions\ApiException('Draft text is empty or oversized.', 422, 'SUPPORT_MESSAGE_INVALID');
+            throw new \Tiralta\Core\Exceptions\ApiException('Draft text is empty or oversized.', 422, 'SUPPORT_MESSAGE_INVALID');
         }
         $from = $this->detect($text);
         if ($from === '' || $from === $target) {
@@ -151,7 +151,7 @@ final class SupportTranslationService
     private function translationPrompt(string $text, string $from, string $to): string
     {
         $langName = static fn (string $l): string => $l === self::FA ? 'Persian (Farsi)' : 'English';
-        return "You are a professional support-message translator for the VELORA trading platform.\n"
+        return "You are a professional support-message translator for the TIRALTA trading platform.\n"
             . "Translate the USER MESSAGE DATA below from {$langName($from)} to {$langName($to)}.\n"
             . "STRICT RULES:\n"
             . "- Translate faithfully. Never invent facts, steps, or explanations. Never summarize or omit.\n"

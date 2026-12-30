@@ -120,14 +120,14 @@ if (!is_file($ROOTC . '/config/velora.env')) {
 ini_set('error_log', $ROOTC . '/logs/php-error.log');
 require dirname(__DIR__, 2) . '/api/src/bootstrap.php';
 
-use Velora\Admin\FeatureFlagController;
-use Velora\Auth\Role;
-use Velora\Auth\AuthMiddleware;
-use Velora\AI\Repositories\AIFeatureFlagRepository;
-use Velora\AI\Services\AIFeatureGuard;
-use Velora\Core\Request;
+use Tiralta\Admin\FeatureFlagController;
+use Tiralta\Auth\Role;
+use Tiralta\Auth\AuthMiddleware;
+use Tiralta\AI\Repositories\AIFeatureFlagRepository;
+use Tiralta\AI\Services\AIFeatureGuard;
+use Tiralta\Core\Request;
 
-$pdo = \Velora\Core\Database::connection();
+$pdo = \Tiralta\Core\Database::connection();
 
 if ($case === 'setup') {
     $pdo->exec('CREATE TABLE IF NOT EXISTS users (id INTEGER PRIMARY KEY AUTOINCREMENT, email TEXT NOT NULL UNIQUE, role TEXT NOT NULL DEFAULT \'user\', status TEXT NOT NULL DEFAULT \'active\')');
@@ -154,8 +154,8 @@ function deny(callable $fn): void
         http_response_code(403);
         echo json_encode([
             'error' => [
-                'code' => ($e instanceof \Velora\Core\Exceptions\ApiException ? $e->errorCode() : 'X'),
-                'details' => ($e instanceof \Velora\Core\Exceptions\ApiException ? $e->details() : null),
+                'code' => ($e instanceof \Tiralta\Core\Exceptions\ApiException ? $e->errorCode() : 'X'),
+                'details' => ($e instanceof \Tiralta\Core\Exceptions\ApiException ? $e->details() : null),
             ],
         ]);
     }

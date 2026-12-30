@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://velora.trade/schemas/localization-catalog.schema.json",
-  "title": "Velora localization catalog",
+  "title": "Tiralta localization catalog",
   "type": "object",
   "required": [
     "_meta",

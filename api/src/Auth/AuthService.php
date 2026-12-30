@@ -2,17 +2,17 @@
 
 declare(strict_types=1);
 
-namespace Velora\Auth;
+namespace Tiralta\Auth;
 
-use Velora\Core\Config;
-use Velora\Core\Crypto;
-use Velora\Core\Exceptions\ConflictException;
-use Velora\Core\Exceptions\UnauthorizedException;
-use Velora\Core\Exceptions\ValidationException;
-use Velora\Core\Jwt;
-use Velora\Core\Mailer;
-use Velora\Core\NotificationService;
-use Velora\Core\UserAchievementRepository;
+use Tiralta\Core\Config;
+use Tiralta\Core\Crypto;
+use Tiralta\Core\Exceptions\ConflictException;
+use Tiralta\Core\Exceptions\UnauthorizedException;
+use Tiralta\Core\Exceptions\ValidationException;
+use Tiralta\Core\Jwt;
+use Tiralta\Core\Mailer;
+use Tiralta\Core\NotificationService;
+use Tiralta\Core\UserAchievementRepository;
 
 /**
  * Auth business logic: register, login (dual-token JWT), refresh, logout.
@@ -40,7 +40,7 @@ final class AuthService
         // R4: capture the UI locale the user registered under so their saved
         // preference is correct on first login instead of defaulting to 'fa'.
         $uiLocale = trim((string) ($data['locale'] ?? '')) ?: null;
-        $i18n = \Velora\Core\Locale\LocaleManager::getInstance();
+        $i18n = \Tiralta\Core\Locale\LocaleManager::getInstance();
         if ($uiLocale !== null) {
             $uiLocale = $i18n->supports($uiLocale) ? $i18n->resolve($uiLocale) : null;
         }
@@ -100,7 +100,7 @@ final class AuthService
                 } catch (\Throwable $e) {
                     // Delivery must never break the request, but silence hides real
                     // outages: surface the reason in the server error log.
-                    error_log('[velora][auth] verification email failed (resend path): ' . $e->getMessage());
+                    error_log('[tiralta][auth] verification email failed (resend path): ' . $e->getMessage());
                 }
 
                 return [
@@ -154,13 +154,13 @@ final class AuthService
             );
             if ($emailSent === false) {
                 // The mailer reports failure by return value, not by throwing.
-                error_log('[velora][auth] verification email NOT delivered (register path) for user #'
+                error_log('[tiralta][auth] verification email NOT delivered (register path) for user #'
                     . $userId . ': ' . (Mailer::$lastError ?? 'unknown reason'));
             }
         } catch (\Throwable $e) {
             // Delivery must never break the request, but silence hides real
             // outages: surface the reason in the server error log.
-            error_log('[velora][auth] verification email failed (register path): ' . $e->getMessage());
+            error_log('[tiralta][auth] verification email failed (register path): ' . $e->getMessage());
         }
 
         return ['verificationRequired' => true, 'email' => $email];
@@ -186,7 +186,7 @@ final class AuthService
             throw new UnauthorizedException('Verification link has expired.', 'VERIFICATION_LINK_EXPIRED', 'errors.auth.verificationLinkExpired');
         }
 
-        $firstVerification = \Velora\Core\Database::transaction(function () use ($record): bool {
+        $firstVerification = \Tiralta\Core\Database::transaction(function () use ($record): bool {
             if (!$this->verifications->consume((int) $record['id'])) {
                 $freshUser = $this->users->findById((int) $record['user_id']);
                 if ($freshUser !== null && $freshUser['email_verified_at'] !== null) {
@@ -194,7 +194,7 @@ final class AuthService
                 }
                 throw new UnauthorizedException('Verification link is invalid or expired.', 'VERIFICATION_LINK_INVALID', 'errors.auth.verificationLinkInvalid');
             }
-            $stmt = \Velora\Core\Database::connection()->prepare(
+            $stmt = \Tiralta\Core\Database::connection()->prepare(
                 'UPDATE users SET email_verified_at = CURRENT_TIMESTAMP WHERE id = :id AND email_verified_at IS NULL'
             );
             $stmt->execute(['id' => (int) $record['user_id']]);
@@ -327,7 +327,7 @@ final class AuthService
         } catch (\Throwable $e) {
             // Delivery must never break the request, but silence hides real
             // outages: surface the reason in the server error log.
-            error_log('[velora][auth] password reset email failed: ' . $e->getMessage());
+            error_log('[tiralta][auth] password reset email failed: ' . $e->getMessage());
         }
 
         return [
@@ -468,7 +468,7 @@ final class AuthService
         $consentAt = $user['ai_consent_at'] ?? null;
         if (!array_key_exists('ai_consent_at', $user)) {
             try {
-                $consentAt = (new \Velora\AI\Repositories\UserAIConsentRepository())->getConsentAt((int) $user['id']);
+                $consentAt = (new \Tiralta\AI\Repositories\UserAIConsentRepository())->getConsentAt((int) $user['id']);
             } catch (\Throwable $e) {
                 $consentAt = null; // fail-closed: consent unknown => reported disabled
             }

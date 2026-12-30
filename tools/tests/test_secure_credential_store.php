@@ -34,8 +34,8 @@ ini_set('error_log', $logFile);
 
 require dirname(__DIR__, 2) . '/api/src/bootstrap.php';
 
-use Velora\Core\Config;
-use Velora\Core\SecureCredentialStore;
+use Tiralta\Core\Config;
+use Tiralta\Core\SecureCredentialStore;
 
 $failures = 0;
 $checks = 0;

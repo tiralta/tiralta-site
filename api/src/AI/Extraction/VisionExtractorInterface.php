@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Velora\AI\Extraction;
+namespace Tiralta\AI\Extraction;
 
-use Velora\AI\DTOs\AIRequestDTO;
-use Velora\AI\DTOs\AIResponseDTO;
+use Tiralta\AI\DTOs\AIRequestDTO;
+use Tiralta\AI\DTOs\AIResponseDTO;
 
 /**
  * Vision extractor interface — adapter for image extraction.

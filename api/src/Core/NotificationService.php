@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Velora\Core;
+namespace Tiralta\Core;
 
 /**
- * سرویس جامع ارسال اعلان‌ها و ایمیل‌های VELORA.
+ * سرویس جامع ارسال اعلان‌ها و ایمیل‌های TIRALTA.
  * طراحی‌شده به‌صورت کاملاً سبک، خوانا و سریع بدون هیچ‌گونه تصویر یا لوگوی خارجی در ایمیل‌ها (مناسب برای تمامی کلاینت‌ها).
  *
  * PR-05: تمام ایمیل‌های تراکنشی از catalog موجود (public/locales/{fa,en}.json)
@@ -66,7 +66,7 @@ final class NotificationService
      */
     public static function resolveEmailLocale(?string $savedLocale, ?string $clientLocale): ?string
     {
-        $i18n = \Velora\Core\Locale\LocaleManager::getInstance();
+        $i18n = \Tiralta\Core\Locale\LocaleManager::getInstance();
         foreach ([$savedLocale, $clientLocale] as $candidate) {
             $candidate = trim((string) $candidate);
             if ($candidate !== '' && $i18n->supports($candidate)) {
@@ -84,7 +84,7 @@ final class NotificationService
     {
         $name = trim($fullName);
         if ($name === '' || mb_strtolower($name) === mb_strtolower(trim($email))) {
-            return \Velora\Core\Locale\LocaleManager::getInstance()->translateFor($locale, 'email.common.recipient');
+            return \Tiralta\Core\Locale\LocaleManager::getInstance()->translateFor($locale, 'email.common.recipient');
         }
         return $name;
     }
@@ -94,7 +94,7 @@ final class NotificationService
      */
     public static function sendVerificationEmail(string $email, string $fullName, string $verifyUrl, ?int $userId = null, ?string $notificationLocale = null): bool
     {
-        $i18n = \Velora\Core\Locale\LocaleManager::getInstance();
+        $i18n = \Tiralta\Core\Locale\LocaleManager::getInstance();
         $lang = $notificationLocale ?? $i18n->getLanguage();
         $t = static fn (string $key, array $params = []): string => $i18n->translateFor($lang, $key, $params);
 
@@ -135,7 +135,7 @@ final class NotificationService
             return false;
         }
 
-        $i18n = \Velora\Core\Locale\LocaleManager::getInstance();
+        $i18n = \Tiralta\Core\Locale\LocaleManager::getInstance();
         $lang = $notificationLocale ?? $i18n->getLanguage();
         $t = static fn (string $key, array $params = []): string => $i18n->translateFor($lang, $key, $params);
 
@@ -169,7 +169,7 @@ final class NotificationService
      */
     public static function sendPasswordResetTokenEmail(string $email, string $fullName, string $resetUrl, ?int $userId = null, ?string $notificationLocale = null): bool
     {
-        $i18n = \Velora\Core\Locale\LocaleManager::getInstance();
+        $i18n = \Tiralta\Core\Locale\LocaleManager::getInstance();
         $lang = $notificationLocale ?? $i18n->getLanguage();
         $t = static fn (string $key, array $params = []): string => $i18n->translateFor($lang, $key, $params);
 
@@ -205,7 +205,7 @@ final class NotificationService
      */
     public static function sendAdminInviteEmail(string $email, string $fullName, string $inviteUrl, ?int $userId = null, ?string $notificationLocale = null): bool
     {
-        $i18n = \Velora\Core\Locale\LocaleManager::getInstance();
+        $i18n = \Tiralta\Core\Locale\LocaleManager::getInstance();
         $lang = $notificationLocale ?? $i18n->getLanguage();
         $t = static fn (string $key, array $params = []): string => $i18n->translateFor($lang, $key, $params);
 
@@ -239,7 +239,7 @@ final class NotificationService
      */
     public static function sendPasswordChangedEmail(string $email, string $fullName, ?int $userId = null, ?string $notificationLocale = null): bool
     {
-        $i18n = \Velora\Core\Locale\LocaleManager::getInstance();
+        $i18n = \Tiralta\Core\Locale\LocaleManager::getInstance();
         $lang = $notificationLocale ?? $i18n->getLanguage();
         $t = static fn (string $key, array $params = []): string => $i18n->translateFor($lang, $key, $params);
 
@@ -284,7 +284,7 @@ final class NotificationService
             return false;
         }
 
-        $i18n = \Velora\Core\Locale\LocaleManager::getInstance();
+        $i18n = \Tiralta\Core\Locale\LocaleManager::getInstance();
         $lang = $notificationLocale ?? $i18n->getLanguage();
         $t = static fn (string $key, array $params = []): string => $i18n->translateFor($lang, $key, $params);
 
@@ -336,7 +336,7 @@ final class NotificationService
             return false;
         }
 
-        $i18n = \Velora\Core\Locale\LocaleManager::getInstance();
+        $i18n = \Tiralta\Core\Locale\LocaleManager::getInstance();
         $lang = $notificationLocale ?? $i18n->getLanguage();
         $t = static fn (string $key, array $params = []): string => $i18n->translateFor($lang, $key, $params);
 
@@ -385,7 +385,7 @@ final class NotificationService
             return false;
         }
 
-        $i18n = \Velora\Core\Locale\LocaleManager::getInstance();
+        $i18n = \Tiralta\Core\Locale\LocaleManager::getInstance();
         $lang = $notificationLocale ?? $i18n->getLanguage();
         $t = static fn (string $key, array $params = []): string => $i18n->translateFor($lang, $key, $params);
 
@@ -431,7 +431,7 @@ final class NotificationService
             return $value;
         }
 
-        $i18n = \Velora\Core\Locale\LocaleManager::getInstance();
+        $i18n = \Tiralta\Core\Locale\LocaleManager::getInstance();
         $lang = $locale ?? $i18n->getLanguage();
 
         $translated = $i18n->translateFor($lang, $value);
@@ -457,13 +457,13 @@ final class NotificationService
         ?string $userLocale = null,
         string $preview = ''
     ): bool {
-        $i18n = \Velora\Core\Locale\LocaleManager::getInstance();
+        $i18n = \Tiralta\Core\Locale\LocaleManager::getInstance();
         $lang = self::resolveEmailLocale('en', $userLocale) ?? $i18n->getLanguage();
         $t = static fn (string $key, array $params = []): string => $i18n->translateFor($lang, $key, $params);
         $subjectSafe = htmlspecialchars(mb_substr($subject, 0, 160), ENT_QUOTES, 'UTF-8');
         $userSafe = htmlspecialchars(mb_substr($userLabel, 0, 120), ENT_QUOTES, 'UTF-8');
         $previewSafe = htmlspecialchars(mb_substr(trim($preview), 0, 200), ENT_QUOTES, 'UTF-8');
-        $adminUrl = rtrim((string) (\Velora\Core\Config::env('FRONTEND_URL', '') ?: ''), '/') . '/admin/v2/index.html#/comm-inbox?ticket=' . (int) $ticketId;
+        $adminUrl = rtrim((string) (\Tiralta\Core\Config::env('FRONTEND_URL', '') ?: ''), '/') . '/admin/v2/index.html#/comm-inbox?ticket=' . (int) $ticketId;
 
         $htmlSubject = $t('email.support.newTicket.subject', ['id' => (string) $ticketId]);
         $html = EmailTemplate::render(
@@ -483,7 +483,7 @@ final class NotificationService
             'support',
             $t('email.support.badge')
         );
-        $desk = trim((string) \Velora\Core\Config::env('SUPPORT_NOTIFY_EMAIL', 'support@veloratrade.ir')) ?: 'support@veloratrade.ir';
+        $desk = trim((string) \Tiralta\Core\Config::env('SUPPORT_NOTIFY_EMAIL', 'support@veloratrade.ir')) ?: 'support@veloratrade.ir';
         return self::sendWithIcon($desk, $htmlSubject, $html, 'security', 'SUPPORT_NEW_TICKET', $ownerUserId);
     }
 
@@ -500,12 +500,12 @@ final class NotificationService
         ?string $userLocale = null,
         string $preview = ''
     ): bool {
-        $i18n = \Velora\Core\Locale\LocaleManager::getInstance();
+        $i18n = \Tiralta\Core\Locale\LocaleManager::getInstance();
         $lang = self::resolveEmailLocale('fa', $userLocale) ?? $i18n->getLanguage();
         $t = static fn (string $key, array $params = []): string => $i18n->translateFor($lang, $key, $params);
         $subjectSafe = htmlspecialchars(mb_substr($subject, 0, 160), ENT_QUOTES, 'UTF-8');
         $previewSafe = htmlspecialchars(mb_substr(trim($preview), 0, 200), ENT_QUOTES, 'UTF-8');
-        $supportUrl = rtrim((string) (\Velora\Core\Config::env('FRONTEND_URL', '') ?: ''), '/') . '/support/index.html?ticket=' . (int) $ticketId;
+        $supportUrl = rtrim((string) (\Tiralta\Core\Config::env('FRONTEND_URL', '') ?: ''), '/') . '/support/index.html?ticket=' . (int) $ticketId;
 
         $htmlSubject = $t('email.support.reply.subject', ['id' => (string) $ticketId]);
         $html = EmailTemplate::render(

@@ -5,8 +5,8 @@
 <script data-velora-early="1">
 (function(){
   document.addEventListener('DOMContentLoaded', function () {
-    if (!window.VeloraData) { window.location.replace('/login'); return; }
-    VeloraData.requireSession('/login').catch(function () { window.location.replace('/login'); });
+    if (!window.TiraltaData) { window.location.replace('/login'); return; }
+    TiraltaData.requireSession('/login').catch(function () { window.location.replace('/login'); });
   });
 })();
 </script>
@@ -14,7 +14,7 @@
 (function(){
   function hideAdmin() {
     try {
-      var u = window.VeloraData ? VeloraData.getUser() : null;
+      var u = window.TiraltaData ? TiraltaData.getUser() : null;
       var isAdmin = u && u.role === 'admin';
       var nodes = document.querySelectorAll('[data-velora-adminhide-target="1"], #adminLinkSide, #adminLinkNav');
       for (var i = 0; i < nodes.length; i++) {
@@ -36,11 +36,11 @@
 <script src="/public/assets/velora-latin-digits.js?v=2026.08.30.8"></script><script src="/public/assets/velora-locale-bootstrap.js?v=2026.08.30.2"></script><link href="/public/assets/velora-localization.css?v=2026.08.30.2" rel="stylesheet"/><script src="/public/assets/velora-localization.js?v=2026.08.30.2"></script><script src="/public/assets/velora-data.js?v=2026.08.30.2"></script><script defer="" src="/public/assets/velora-dynamic-content.js?v=2026.08.30.2"></script>
 <meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0" name="viewport"/>
 <meta content="#060A14" name="theme-color"/>
-<title data-i18n="common.dashboard.velora.smart.trading.journal.782a8df6">داشبورد | VELORA — ژورنال هوشمند معاملات</title>
+<title data-i18n="common.dashboard.velora.smart.trading.journal.782a8df6">داشبورد | TIRALTA — ژورنال هوشمند معاملات</title>
 <link href="/favicon-32.png" rel="icon" sizes="32x32" type="image/png"/>
 <style>
   /* ============================================================
-     VELORA DASHBOARD — طراحی سطح جهانی
+     TIRALTA DASHBOARD — طراحی سطح جهانی
      الهام: Linear · Vercel (سایدبار و تایپوگرافی)
             TradingView · Bloomberg (کارت‌های KPI و نمودار)
             Binance (جدول معاملات) · Revolut (کارت حساب)
@@ -371,7 +371,7 @@
   }
 </style>
 <style id="nebula-grid-skin">
-/* VELORA Nebula Grid — visual layer, functions and IDs remain untouched */
+/* TIRALTA Nebula Grid — visual layer, functions and IDs remain untouched */
 :root{--bg:#070707;--bg2:#0a0a0c;--card:rgba(12,12,15,.45);--card2:rgba(27,25,22,.42);--border:rgba(255,255,255,.20);--gold:#c99c45;--gold-l:#f5ead0;--gold-d:#a77a18;--txt:#f9f7f2;--muted:#b3b6bd;--faint:#8790a0;--green:#65e2a6;--red:#ff8e98}
 body{background:radial-gradient(circle at 9% 28%,#3a352c55,transparent 33%),radial-gradient(circle at 82% 21%,#4e352555,transparent 31%),radial-gradient(circle at 60% 88%,#c28d1d66,transparent 35%),#070707;color:var(--txt)}
 body:before{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.5;background-image:radial-gradient(#fff 1px,transparent 1px),radial-gradient(#f5d46a 1px,transparent 1.3px);background-size:84px 84px,137px 137px;background-position:10px 8px,48px 60px}.bgfx{display:none}.shell{z-index:1;gap:18px;padding:22px;direction:rtl}.sidebar,.panel,.kpi,.topbar{background:linear-gradient(135deg,rgba(255,255,255,.105),rgba(8,8,10,.27) 55%,rgba(211,174,65,.10));border:1px solid rgba(255,255,255,.30);border-top-color:rgba(255,255,255,.62);box-shadow:0 28px 78px #000b,inset 0 1px rgba(255,255,255,.40),inset -16px -12px 42px rgba(214,174,67,.07);backdrop-filter:blur(42px) saturate(120%)}
@@ -393,7 +393,7 @@ body:before{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;opac
 </style>
 <style id="velora-unified-luxury-sidebar-css">
 /* ============================================================
-   VELORA UNIFIED LUXURY SIDEBAR (DESKTOP & MOBILE DRAWER)
+   TIRALTA UNIFIED LUXURY SIDEBAR (DESKTOP & MOBILE DRAWER)
    Saturated Royal Gold Icons & Text on Rich Dark Navy Background
    ============================================================ */
 .sidebar {
@@ -623,8 +623,8 @@ body:before{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;opac
 </style>
 <script>
 function toggleMobileSidebar() {
-  var s = document.getElementById('veloraSidebar');
-  var o = document.getElementById('veloraSidebarOverlay');
+  var s = document.getElementById('tiraltaSidebar');
+  var o = document.getElementById('tiraltaSidebarOverlay');
   if (!s || !o) return;
   s.classList.toggle('drawer-open');
   o.classList.toggle('open');
@@ -632,14 +632,14 @@ function toggleMobileSidebar() {
 </script>
 <script data-velora-user-sync="1">
 (function(){
-  function syncVeloraUser() {
+  function syncTiraltaUser() {
     try {
-      var u = window.VeloraData ? VeloraData.getUser() : null;
+      var u = window.TiraltaData ? TiraltaData.getUser() : null;
       if (!u || !u.fullName || u.email === 'ali.rezaei@velora.app') {
         // No fake user injection: show neutral placeholders until the memory session is ready.
         u = null;
       }
-      var name = (u && u.fullName) ? u.fullName : VeloraLocale.t('common.user');
+      var name = (u && u.fullName) ? u.fullName : TiraltaLocale.t('common.user');
       var email = (u && u.email) ? u.email : '';
       var av = name.trim().charAt(0) || 'V';
 
@@ -656,7 +656,7 @@ function toggleMobileSidebar() {
       if (elEmail) elEmail.textContent = email;
 
       var elGreet = document.getElementById('greetName');
-      if (elGreet) elGreet.textContent = name.split(' ')[0] || VeloraLocale.t('common.trader');
+      if (elGreet) elGreet.textContent = name.split(' ')[0] || TiraltaLocale.t('common.trader');
 
       var elPName = document.getElementById('pName');
       if (elPName) elPName.textContent = name;
@@ -665,16 +665,16 @@ function toggleMobileSidebar() {
       if (elPMail) elPMail.textContent = email;
     } catch(e) {}
   }
-  if (window.VeloraLocale && VeloraLocale.ready) {
-    VeloraLocale.ready.then(syncVeloraUser).catch(function () {});
-    document.addEventListener('velora:locale-change', syncVeloraUser);
-    window.addEventListener('velora:session', syncVeloraUser);
+  if (window.TiraltaLocale && TiraltaLocale.ready) {
+    TiraltaLocale.ready.then(syncTiraltaUser).catch(function () {});
+    document.addEventListener('velora:locale-change', syncTiraltaUser);
+    window.addEventListener('velora:session', syncTiraltaUser);
   }
 })();
 </script>
 <style id="velora-modern-topbar-css">
 /* ============================================================
-   VELORA LUXURY TOP NAVIGATION & BACK-BAR (DESKTOP & MOBILE)
+   TIRALTA LUXURY TOP NAVIGATION & BACK-BAR (DESKTOP & MOBILE)
    Frosted Glass · Saturated Royal Gold · Interactive Breadcrumbs
    ============================================================ */
 .velora-top-nav-bar {
@@ -830,8 +830,8 @@ function toggleMobileSidebar() {
 </head>
 <body>
 <div class="shell">
-<aside class="sidebar" id="veloraSidebar">
-<div class="sb-logo"><img alt="V" src="/velora-logo.svg"/><span data-i18n="common.velora.2e043621">VELORA</span></div>
+<aside class="sidebar" id="tiraltaSidebar">
+<div class="sb-logo"><img alt="V" src="/velora-logo.svg"/><span data-i18n="common.velora.2e043621">TIRALTA</span></div>
 <nav class="sb-nav">
 <a class="sb-item" href="/dashboard/index.html"><i class="ico">⌂</i><span data-i18n="common.dashboard.2aea7aaf">داشبورد</span></a>
 <a class="sb-item" href="/markets/index.html"><i class="ico">⌁</i><span data-i18n="common.markets.9f1cdf65">بازارها</span></a>
@@ -858,7 +858,7 @@ function toggleMobileSidebar() {
 </button>
 </div>
 </aside>
-<div class="sidebar-overlay" id="veloraSidebarOverlay" onclick="toggleMobileSidebar()"></div>
+<div class="sidebar-overlay" id="tiraltaSidebarOverlay" onclick="toggleMobileSidebar()"></div>
 <main class="main">
 <div class="velora-top-nav-bar">
 <div class="velora-nav-left">
@@ -872,7 +872,7 @@ function toggleMobileSidebar() {
 </div>
 <header class="topbar" style="margin-bottom:18px;">
 <div>
-<div class="h1"><span data-i18n="common.ai.834c1d93">هوش مصنوعی</span> <span class="grad" data-i18n="common.velora.ai.9017596d">VELORA AI</span> ✦</div>
+<div class="h1"><span data-i18n="common.ai.834c1d93">هوش مصنوعی</span> <span class="grad" data-i18n="common.velora.ai.9017596d">TIRALTA AI</span> ✦</div>
 <div class="sub" data-i18n="pages.intelligence.automatic.trade.and.emotional.behaviour.analysis.with.a328e039">تحلیل خودکار معاملات، رفتار احساسی و پرسش از ژورنال ترید</div>
 </div>
 </header>
@@ -900,7 +900,7 @@ function toggleMobileSidebar() {
 <b data-i18n="common.why.did.i.lose.this.month.eedf2355" style="color:#fce38a;display:block;margin-bottom:4px;">چرا این ماه ضرر کردم؟</b>
 </div>
 <div style="align-self:flex-end;background:rgba(14,26,51,0.9);border:1px solid rgba(255,255,255,0.15);color:#ffffff;padding:14px 18px;border-radius:14px;max-width:90%;">
-<b data-i18n="pages.intelligence.velora.ai.analysis.fc20477c" style="color:#4CD39A;display:block;margin-bottom:8px;">✦ تحلیل هوش مصنوعی VELORA AI:</b>
+<b data-i18n="pages.intelligence.velora.ai.analysis.fc20477c" style="color:#4CD39A;display:block;margin-bottom:8px;">✦ تحلیل هوش مصنوعی TIRALTA AI:</b>
 <span data-i18n="pages.intelligence.the.main.causes.of.this.month.s.c7a3da5c">عامل اصلی افت عملکرد شما در این ماه، ورود خارج از سشن معاملاتی ثبت‌شده و نقض حد ضرر روزانه است.</span>
 <div style="margin-top:10px;padding:12px;background:rgba(255,255,255,0.04);border-radius:10px;border-left:3px solid #FF6B6B;">
 <b data-i18n="pages.intelligence.verifiable.evidence.from.journal.11e76a00" style="color:#FF6B6B;font-size:13px;">شواهد قابل بررسی از ژورنال:</b>
@@ -944,7 +944,7 @@ function toggleMobileSidebar() {
 </div>
 <script>
   function ask(messageKey){
-    document.getElementById('q').value = VeloraLocale.t(messageKey);
+    document.getElementById('q').value = TiraltaLocale.t(messageKey);
     send();
   }
   function send(){
@@ -965,10 +965,10 @@ function toggleMobileSidebar() {
     var heading = document.createElement('b');
     heading.style.cssText = 'color:#4CD39A;display:block;margin-bottom:6px;';
     heading.setAttribute('data-i18n', 'pages.intelligence.velora.ai.analysis.fc20477c');
-    heading.textContent = VeloraLocale.t('pages.intelligence.velora.ai.analysis.fc20477c');
+    heading.textContent = TiraltaLocale.t('pages.intelligence.velora.ai.analysis.fc20477c');
     var answerText = document.createElement('span');
     answerText.setAttribute('data-i18n', 'pages.intelligence.simulatedAnswer');
-    answerText.textContent = VeloraLocale.t('pages.intelligence.simulatedAnswer');
+    answerText.textContent = TiraltaLocale.t('pages.intelligence.simulatedAnswer');
     answer.appendChild(heading);
     answer.appendChild(answerText);
 

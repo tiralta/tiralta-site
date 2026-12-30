@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Velora\Support;
+namespace Tiralta\Support;
 
 use PDO;
-use Velora\Core\Database;
+use Tiralta\Core\Database;
 
 /**
  * Phase 9A — Support Inbox repository (PDO, prepared statements only).

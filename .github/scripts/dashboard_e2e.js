@@ -1,5 +1,5 @@
 /**
- * Velora dashboard end-to-end check.
+ * Tiralta dashboard end-to-end check.
  *
  * Reproduces the two reported production symptoms in a real browser:
  *   1. the sign-in button spinning forever,

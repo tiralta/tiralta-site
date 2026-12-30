@@ -48,7 +48,7 @@ jobs:
           }
           @unlink(__FILE__);
           require dirname(__DIR__) . '/api/src/bootstrap.php';
-          use Velora\Core\Database;
+          use Tiralta\Core\Database;
           $pdo = Database::connection();
           $pdo->exec("UPDATE ai_feature_flags SET enabled=1, rollout_percentage=100 WHERE feature_name IN ('ai_screenshot_extraction','ai_trade_analysis','ai_weekly_report')");
           $pdo->exec("UPDATE ai_feature_flags SET enabled=0, rollout_percentage=0 WHERE feature_name='ai_assistant'");

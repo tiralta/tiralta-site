@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace Velora\Admin;
+namespace Tiralta\Admin;
 
-use Velora\Core\RateLimiter;
-use Velora\Core\Request;
-use Velora\Core\Response;
-use Velora\Core\SecureCredentialStore;
-use Velora\Core\Exceptions\ValidationException;
+use Tiralta\Core\RateLimiter;
+use Tiralta\Core\Request;
+use Tiralta\Core\Response;
+use Tiralta\Core\SecureCredentialStore;
+use Tiralta\Core\Exceptions\ValidationException;
 
 /**
  * Phase A — Admin-managed n8n Gemini Relay configuration.

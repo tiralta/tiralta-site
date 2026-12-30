@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Velora\AI\Repositories;
+namespace Tiralta\AI\Repositories;
 
 /**
  * Persistence for per-feature ordered provider chains (ai_feature_providers).

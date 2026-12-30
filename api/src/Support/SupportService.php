@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Velora\Support;
+namespace Tiralta\Support;
 
-use Velora\Admin\AdminAuditLogRepository;
-use Velora\Core\Exceptions\ApiException;
+use Tiralta\Admin\AdminAuditLogRepository;
+use Tiralta\Core\Exceptions\ApiException;
 
 /**
  * Phase 9A — Support ticket domain service.
@@ -90,7 +90,7 @@ final class SupportService
     {
         $conv = $this->repo->conversationForUser($conversationId, $userId);
         if ($conv === null) {
-            throw new \Velora\Core\Exceptions\NotFoundException('Ticket not found.');
+            throw new \Tiralta\Core\Exceptions\NotFoundException('Ticket not found.');
         }
         $messages = $this->repo->messages($conversationId, 200, 0, false); // system notes are never user-visible
         if ($markRead) {
@@ -107,7 +107,7 @@ final class SupportService
         }
         $conv = $this->repo->conversationForUser($conversationId, $userId);
         if ($conv === null) {
-            throw new \Velora\Core\Exceptions\NotFoundException('Ticket not found.');
+            throw new \Tiralta\Core\Exceptions\NotFoundException('Ticket not found.');
         }
         if ($conv['status'] === self::CLOSED || $conv['status'] === self::ARCHIVED) {
             throw new ApiException('Ticket is closed; reopen it first.', 422, 'SUPPORT_TICKET_CLOSED', null, 'errors.support.ticketClosed');
@@ -120,7 +120,7 @@ final class SupportService
     {
         $conv = $this->repo->conversationForUser($conversationId, $userId);
         if ($conv === null) {
-            throw new \Velora\Core\Exceptions\NotFoundException('Ticket not found.');
+            throw new \Tiralta\Core\Exceptions\NotFoundException('Ticket not found.');
         }
         return $this->doReopen($conv, 'user', $userId);
     }
@@ -143,7 +143,7 @@ final class SupportService
     {
         $conv = $this->repo->conversation($conversationId);
         if ($conv === null) {
-            throw new \Velora\Core\Exceptions\NotFoundException('Ticket not found.');
+            throw new \Tiralta\Core\Exceptions\NotFoundException('Ticket not found.');
         }
         $messages = $this->repo->messages($conversationId, 200);
         if ($markRead) {
@@ -161,7 +161,7 @@ final class SupportService
         }
         $conv = $this->repo->conversation($conversationId);
         if ($conv === null) {
-            throw new \Velora\Core\Exceptions\NotFoundException('Ticket not found.');
+            throw new \Tiralta\Core\Exceptions\NotFoundException('Ticket not found.');
         }
         $text = self::sanitizeText($text);
         $type = $isInternalNote ? 'system_note' : 'text';
@@ -174,7 +174,7 @@ final class SupportService
     {
         $conv = $this->repo->conversation($conversationId);
         if ($conv === null) {
-            throw new \Velora\Core\Exceptions\NotFoundException('Ticket not found.');
+            throw new \Tiralta\Core\Exceptions\NotFoundException('Ticket not found.');
         }
         $from = (string) $conv['status'];
         switch ($action) {
@@ -200,7 +200,7 @@ final class SupportService
                 throw new ApiException('Unknown status action.', 422, 'SUPPORT_INVALID_ACTION', null, 'errors.support.invalidAction');
         }
         if (!$ok) {
-            throw new \Velora\Core\Exceptions\ConflictException('Ticket state changed concurrently; reload and retry.');
+            throw new \Tiralta\Core\Exceptions\ConflictException('Ticket state changed concurrently; reload and retry.');
         }
         $this->audit->record($actorId, $actorRole, $event, 'conversation', $conversationId, 'success', null, null, null, null, ['conversationId' => $conversationId, 'from' => $from, 'to' => $action === 'close' ? self::CLOSED : ($action === 'archive' ? self::ARCHIVED : self::OPEN)]);
         return ['status' => $action === 'close' ? self::CLOSED : ($action === 'archive' ? self::ARCHIVED : self::OPEN)];
@@ -241,7 +241,7 @@ final class SupportService
         $newWaiting = $actor === 'admin' ? self::WF_USER : self::WF_ADMIN;
         $ok = $this->repo->transition((int) $conv['id'], $newStatus, $newWaiting);
         if (!$ok) {
-            throw new \Velora\Core\Exceptions\ConflictException('Ticket state changed concurrently; reload and retry.');
+            throw new \Tiralta\Core\Exceptions\ConflictException('Ticket state changed concurrently; reload and retry.');
         }
         $this->audit->record($actorId, $actorRole, 'support.reopened', 'conversation', (int) $conv['id'], 'success', null, null, null, null, ['conversationId' => (int) $conv['id'], 'from' => $from, 'to' => $newStatus, 'waitingFor' => $newWaiting]);
         return ['status' => $newStatus, 'waiting_for' => $newWaiting];
@@ -296,7 +296,7 @@ final class SupportService
                 return;
             }
             $preview = mb_substr((string) ($this->repo->messages($conversationId, 1)[0]['body'] ?? ''), 0, 220);
-            \Velora\Core\NotificationService::sendSupportNewTicketEmail(
+            \Tiralta\Core\NotificationService::sendSupportNewTicketEmail(
                 (int) $conv['user_id'],
                 $conversationId,
                 (string) $conv['subject'],
@@ -325,7 +325,7 @@ final class SupportService
                 }
             }
             $preview = mb_substr((string) ($lastAdmin['body'] ?? ''), 0, 220);
-            \Velora\Core\NotificationService::sendSupportReplyEmail(
+            \Tiralta\Core\NotificationService::sendSupportReplyEmail(
                 (int) $conv['user_id'],
                 $conversationId,
                 (string) $conv['subject'],

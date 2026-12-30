@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """PR-01 (V-3 / V-0) — Hardcoded UI freeze checker.
 
-Guards the i18n freeze baseline for Velora: no NEW hardcoded user-facing copy
+Guards the i18n freeze baseline for Tiralta: no NEW hardcoded user-facing copy
 may be introduced outside the central translation catalog, and the allowlist
 that encodes today's known violations must stay in sync with the tree.
 
@@ -56,7 +56,7 @@ CSSISH_RE = re.compile(
 )
 CODE_FRAGMENT_RE = re.compile(
     r'(?:\b(?:function|return|classList|textContent|innerHTML|setAttribute|getAttribute|'
-    r'encodeURIComponent|escapeHtml|VeloraLocale|addEventListener|querySelector|appendChild|removeChild|'
+    r'encodeURIComponent|escapeHtml|TiraltaLocale|addEventListener|querySelector|appendChild|removeChild|'
     r'createElement|document|window|forEach|replace|trim|closest|matchMedia|fetch|dataset|localStorage|'
     r'sessionStorage)\b|[+={}]|\.style|=>)'
 )

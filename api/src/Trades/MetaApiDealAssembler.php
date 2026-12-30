@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-namespace Velora\Trades;
+namespace Tiralta\Trades;
 
 /**
  * Phase 4 — assemble MetaApi HISTORY DEALS into closed-position trades.
  *
  * MetaApi history-deals are individual FILLS. A position is opened by one or
  * more DEAL_ENTRY_IN fills and closed by one or more DEAL_ENTRY_OUT fills, all
- * sharing a positionId. Velora's `trades` table models one CLOSED round-trip
+ * sharing a positionId. Tiralta's `trades` table models one CLOSED round-trip
  * (entry price/time + exit price/time). This assembler reconstructs that model
  * WITHOUT fabricating timestamps or prices:
  *
@@ -19,7 +19,7 @@ namespace Velora\Trades;
  *                             the LATEST OUT fill (when the position finished).
  *
  * Close = LATEST OUT (Phase 4A audit): a closed position fully closes on its
- * final exit. This is anchored by Velora's OWN shipped invariant — TradeService/
+ * final exit. This is anchored by Tiralta's OWN shipped invariant — TradeService/
  * TradeRepository validate "trade times must contain every recorded exit",
  * i.e. close_time >= MAX(trade_exits.exited_at) (see TradeRepository::update).
  * Using the EARLIEST partial exit as close_time would place the trade's close

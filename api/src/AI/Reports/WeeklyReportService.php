@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace Velora\AI\Reports;
+namespace Tiralta\AI\Reports;
 
-use Velora\AI\Analysis\TradeAnalyzerService;
-use Velora\AI\Exceptions\AIValidationException;
-use Velora\AI\Prompts\PromptManager;
-use Velora\AI\Services\AIFeatureGuard;
-use Velora\AI\Services\AIManager;
+use Tiralta\AI\Analysis\TradeAnalyzerService;
+use Tiralta\AI\Exceptions\AIValidationException;
+use Tiralta\AI\Prompts\PromptManager;
+use Tiralta\AI\Services\AIFeatureGuard;
+use Tiralta\AI\Services\AIManager;
 
 /**
  * Weekly Report Service — P1 implementation.
@@ -33,7 +33,7 @@ final class WeeklyReportService implements ReportGeneratorInterface
         $this->featureGuard = $featureGuard ?? new AIFeatureGuard();
     }
 
-    public function generateWeekly(int $userId, string $weekStart, array $options = []): \Velora\AI\DTOs\AIResponseDTO
+    public function generateWeekly(int $userId, string $weekStart, array $options = []): \Tiralta\AI\DTOs\AIResponseDTO
     {
         $this->featureGuard->requireEnabled('ai_weekly_report', $userId);
 
@@ -80,7 +80,7 @@ final class WeeklyReportService implements ReportGeneratorInterface
             }
             // For backward compat, if content is string, keep as is
             $contentStr = is_array($content) ? json_encode($content) : (string) $content;
-            return new \Velora\AI\DTOs\AIResponseDTO(
+            return new \Tiralta\AI\DTOs\AIResponseDTO(
                 content: $contentStr,
                 provider: 'cache',
                 model: 'cache',
@@ -182,7 +182,7 @@ final class WeeklyReportService implements ReportGeneratorInterface
         return $response;
     }
 
-    public function generateMonthly(int $userId, string $monthStart, array $options = []): \Velora\AI\DTOs\AIResponseDTO
+    public function generateMonthly(int $userId, string $monthStart, array $options = []): \Tiralta\AI\DTOs\AIResponseDTO
     {
         $this->featureGuard->requireEnabled('ai_weekly_report', $userId);
         $options['period_end'] = date('Y-m-t', strtotime($monthStart));

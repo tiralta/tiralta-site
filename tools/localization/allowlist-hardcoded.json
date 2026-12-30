@@ -49,7 +49,7 @@
           "For example, ICMarkets-Demo or Exness-Real.",
           "MT4, MT5 and MetaApi Cloud.",
           "New trades are recorded in seconds.",
-          "The VELORA dashboard does more than show results: it turns behavioural patterns into practical next steps.",
+          "The TIRALTA dashboard does more than show results: it turns behavioural patterns into practical next steps.",
           "The account identifier whose performance you want to analyse."
         ],
         "match_count": 26
@@ -101,7 +101,7 @@
         "id": "LIT-105",
         "kind": "exact",
         "category": "brand-name",
-        "value": "VELORA",
+        "value": "TIRALTA",
         "reason": "approved product brand token",
         "sources": [
           "localized/en/blog/forex-trading-journal/index.html",
@@ -390,7 +390,7 @@
         "id": "LIT-124",
         "kind": "exact",
         "category": "technical-identifier",
-        "value": "VELORA locale registry must load before bootstrap.",
+        "value": "TIRALTA locale registry must load before bootstrap.",
         "reason": "developer-facing runtime dependency error",
         "sources": [
           "public/assets/velora-locale-bootstrap.js"
@@ -401,7 +401,7 @@
         "id": "LIT-125",
         "kind": "exact",
         "category": "technical-identifier",
-        "value": "VELORA locale registry must load before velora-localization.js",
+        "value": "TIRALTA locale registry must load before velora-localization.js",
         "reason": "developer-facing runtime dependency error",
         "sources": [
           "public/assets/velora-localization.js"

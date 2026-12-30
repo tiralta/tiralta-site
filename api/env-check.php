@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 /**
- * VELORA — بررسی فایل .env
+ * TIRALTA — بررسی فایل .env
  * این فایل را در پوشه api/ آپلود کنید و در مرورگر باز کنید تا ببینید
  * بک‌اند دقیقاً از چه مقادیری استفاده می‌کند.
  * ⚠️ بعد از رفع مشکل، حذفش کنید.
@@ -35,19 +35,19 @@ echo "\n";
 
 // 3) مقادیری که Config واقعاً استفاده می‌کند
 require __DIR__ . '/src/bootstrap.php';
-$cfg = \Velora\Core\Config::get('db', []);
+$cfg = \Tiralta\Core\Config::get('db', []);
 echo "=== مقادیر دیتابیس (که بک‌اند استفاده می‌کند) ===\n";
 foreach ($cfg as $k => $v) {
     if ($k === 'pass') { $v = '********'; }
     echo "  $k = $v\n";
 }
-echo "  FRONTEND_URL = " . \Velora\Core\Config::get('frontend_url', '(خالی)') . "\n";
+echo "  FRONTEND_URL = " . \Tiralta\Core\Config::get('frontend_url', '(خالی)') . "\n";
 echo "\n";
 
 // 4) تست اتصال
 echo "=== تست اتصال به دیتابیس ===\n";
 try {
-    $pdo = \Velora\Core\Database::connection();
+    $pdo = \Tiralta\Core\Database::connection();
     echo "  ✅ اتصال برقرار شد\n";
     $tables = $pdo->query("SHOW TABLES")->fetchAll(PDO::FETCH_COLUMN);
     echo "  جدول‌ها: " . (count($tables) ? implode(', ', $tables) : "(هیچ)") . "\n";

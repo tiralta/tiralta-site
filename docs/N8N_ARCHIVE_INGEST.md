@@ -7,8 +7,8 @@ n8n is **not** connected yet. No PAT is stored in n8n.
 
 | Setting | Value |
 |---|---|
-| Name | Velora n8n Archive Ingest |
-| Repository access | **Only** `veloratrade/veloratrade` |
+| Name | Tiralta n8n Archive Ingest |
+| Repository access | **Only** `tiralta/tiralta-site` |
 | Contents | **Read and write** |
 | Pull requests | **Read and write** |
 | Metadata | Read (mandatory) |

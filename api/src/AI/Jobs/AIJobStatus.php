@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Velora\AI\Jobs;
+namespace Tiralta\AI\Jobs;
 
 /**
  * Job statuses for ai_jobs table.

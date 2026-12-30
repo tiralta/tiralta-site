@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Velora\AI\Services;
+namespace Tiralta\AI\Services;
 
-use Velora\AI\Providers\AIProviderInterface;
-use Velora\AI\Providers\GeminiProvider;
-use Velora\AI\Providers\TesseractProvider;
-use Velora\Core\Config;
+use Tiralta\AI\Providers\AIProviderInterface;
+use Tiralta\AI\Providers\GeminiProvider;
+use Tiralta\AI\Providers\TesseractProvider;
+use Tiralta\Core\Config;
 
 /**
  * Provider registry — loads enabled providers respecting priority.
@@ -19,8 +19,8 @@ final class AIProviderRegistry
     /** @var array<string,class-string<AIProviderInterface>> */
     private const PROVIDER_MAP = [
         'gemini' => GeminiProvider::class,
-        'openai' => \Velora\AI\Providers\OpenAIProvider::class,
-        'claude' => \Velora\AI\Providers\ClaudeProvider::class,
+        'openai' => \Tiralta\AI\Providers\OpenAIProvider::class,
+        'claude' => \Tiralta\AI\Providers\ClaudeProvider::class,
         'tesseract' => TesseractProvider::class,
         // Future: 'qwen' => QwenProvider::class, 'local' => LocalModelProvider::class
     ];

@@ -42,10 +42,10 @@ Each of these is a distinct axis and is kept separate in both the API and the UI
   - `GET /api/v1/admin/billing/users/{id}` — requires `P_USERS_VIEW`
 
 ### Frontend (`admin/index.html`)
-- `VeloraAdminBillingKeys` inline key map (same forward-compatible pattern as the AI / Flag / User key maps; maps catalog keys, never raw UI strings).
+- `TiraltaAdminBillingKeys` inline key map (same forward-compatible pattern as the AI / Flag / User key maps; maps catalog keys, never raw UI strings).
 - `#billingPanel` (Billing & Subscription) with `loadBilling()`, `bOverview()`, `initBilling()`, refresh, error/loading states, and honest `b-unavail` styling.
 - **User-360 Billing block** (`#u360Billing`, "Billing & Entitlements") with `loadUserBilling()` + `billingHtml()`, wired into `loadUser360()` — shows per-user plan/status/dates + real entitlements (trading accounts used/limit, AI requests/tokens). No fake provider or history.
-- Reuses existing `VeloraData` / `VeloraDialog` / escaping helpers / permission logic / localization / admin CSS. No duplicated session or RBAC logic. Server-authoritative.
+- Reuses existing `TiraltaData` / `TiraltaDialog` / escaping helpers / permission logic / localization / admin CSS. No duplicated session or RBAC logic. Server-authoritative.
 
 ### Localization
 - 35 `admin.billing.*` keys added to both `public/locales/en.json` and `public/locales/fa.json`.

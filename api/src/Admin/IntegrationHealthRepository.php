@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Velora\Admin;
+namespace Tiralta\Admin;
 
-use Velora\Core\Database;
-use Velora\Core\SecretRedactor;
+use Tiralta\Core\Database;
+use Tiralta\Core\SecretRedactor;
 
 /**
  * Persists the outcome of the last REAL integration probe (v1.5).

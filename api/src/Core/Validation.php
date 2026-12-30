@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Velora\Core;
+namespace Tiralta\Core;
 
-use Velora\Core\Exceptions\ValidationException;
+use Tiralta\Core\Exceptions\ValidationException;
 
 /**
  * Language-neutral validation helpers.

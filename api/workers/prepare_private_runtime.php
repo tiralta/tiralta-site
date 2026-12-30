@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /**
- * Controlled VELORA private-runtime migration.
+ * Controlled TIRALTA private-runtime migration.
  *
  * This CLI-only tool copies sensitive runtime material outside the document
  * root, verifies SHA-256/size/readability, and can then quarantine the original.

@@ -145,7 +145,7 @@ logins, resolved by clearing `rate_limits`; each re-ran green. The Phase I chang
   diagnostics; admin (manager) → 200 across analytics/users/health; super_admin → 200.
 - **DOM secret regex** initially false-positived on a masked `metaapiTokenInput` id (not a value); refined.
 - **Security static gates** → OK.
-- Mutations use the existing `VeloraDialog`/confirm architecture; reads are read-only (no mutation audit).
+- Mutations use the existing `TiraltaDialog`/confirm architecture; reads are read-only (no mutation audit).
 
 ## 12. Accessibility (tested scope)
 

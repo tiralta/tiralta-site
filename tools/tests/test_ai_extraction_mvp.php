@@ -8,7 +8,7 @@ declare(strict_types=1);
  */
 
 // Mock Config for AI module
-namespace Velora\Core {
+namespace Tiralta\Core {
     final class Config {
         public static array $values = [];
         public static function env(string $key, string $default = ''): string {
@@ -42,12 +42,12 @@ namespace {
     require $base . '/Extraction/ScreenshotExtractor.php';
 
     // Mock providers
-    use Velora\AI\Extraction\ExtractedTradeData;
-    use Velora\AI\Exceptions\AIQuotaExhaustedException;
-    use Velora\AI\Exceptions\AITimeoutException;
-    use Velora\AI\Exceptions\AIValidationException;
-    use Velora\AI\Exceptions\AIProviderException;
-    use Velora\AI\Providers\AIProviderInterface;
+    use Tiralta\AI\Extraction\ExtractedTradeData;
+    use Tiralta\AI\Exceptions\AIQuotaExhaustedException;
+    use Tiralta\AI\Exceptions\AITimeoutException;
+    use Tiralta\AI\Exceptions\AIValidationException;
+    use Tiralta\AI\Exceptions\AIProviderException;
+    use Tiralta\AI\Providers\AIProviderInterface;
 
     final class MockGeminiSuccess implements AIProviderInterface {
         public function getName(): string { return 'gemini'; }
@@ -153,7 +153,7 @@ namespace {
 
     // Test 1: Gemini success
     {
-        $manager = new \Velora\AI\Services\AIManager([new MockGeminiSuccess(), new MockTesseractFallback()]);
+        $manager = new \Tiralta\AI\Services\AIManager([new MockGeminiSuccess(), new MockTesseractFallback()]);
         $deadline = microtime(true) + 10;
         $result = $manager->extract('fake-image-bytes', $deadline);
         expect($result->symbol === 'XAUUSD', 'Gemini success returns XAUUSD');
@@ -163,7 +163,7 @@ namespace {
 
     // Test 2: Gemini quota failure -> fallback to Tesseract
     {
-        $manager = new \Velora\AI\Services\AIManager([new MockGeminiQuotaFail(), new MockTesseractFallback()]);
+        $manager = new \Tiralta\AI\Services\AIManager([new MockGeminiQuotaFail(), new MockTesseractFallback()]);
         $deadline = microtime(true) + 10;
         $result = $manager->extract('fake-image', $deadline);
         expect($result->provider === 'tesseract', 'Quota failure falls back to tesseract');
@@ -172,7 +172,7 @@ namespace {
 
     // Test 3: Gemini timeout -> fallback
     {
-        $manager = new \Velora\AI\Services\AIManager([new MockGeminiTimeout(), new MockTesseractFallback()]);
+        $manager = new \Tiralta\AI\Services\AIManager([new MockGeminiTimeout(), new MockTesseractFallback()]);
         $deadline = microtime(true) + 10;
         $result = $manager->extract('fake', $deadline);
         expect($result->provider === 'tesseract', 'Timeout falls back to tesseract');
@@ -180,7 +180,7 @@ namespace {
 
     // Test 4: Malformed AI response -> fallback
     {
-        $manager = new \Velora\AI\Services\AIManager([new MockGeminiMalformed(), new MockTesseractFallback()]);
+        $manager = new \Tiralta\AI\Services\AIManager([new MockGeminiMalformed(), new MockTesseractFallback()]);
         $deadline = microtime(true) + 10;
         $result = $manager->extract('fake', $deadline);
         expect($result->provider === 'tesseract', 'Malformed response falls back to tesseract');
@@ -188,12 +188,12 @@ namespace {
 
     // Test 5: All providers fail -> exception
     {
-        $manager = new \Velora\AI\Services\AIManager([new MockGeminiQuotaFail(), new MockTesseractUnavailable()]);
+        $manager = new \Tiralta\AI\Services\AIManager([new MockGeminiQuotaFail(), new MockTesseractUnavailable()]);
         $deadline = microtime(true) + 10;
         $threw = false;
         try {
             $manager->extract('fake', $deadline);
-        } catch (\Velora\AI\Exceptions\AIException $e) {
+        } catch (\Tiralta\AI\Exceptions\AIException $e) {
             $threw = true;
             expect($e->errorCode() === 'AI_QUOTA_EXHAUSTED' || $e->errorCode() === 'AI_PROVIDER_ERROR', 'All fail throws AI exception');
         }
@@ -203,14 +203,14 @@ namespace {
     // Test 6: Validation failures
     {
         $validData = new ExtractedTradeData(symbol: 'XAUUSD', side: 'buy', entry: '2000.5', confidence: 0.9, provider: 'gemini');
-        $validated = \Velora\AI\Extraction\ExtractionValidator::validate($validData);
+        $validated = \Tiralta\AI\Extraction\ExtractionValidator::validate($validData);
         expect($validated->symbol === 'XAUUSD', 'Valid data passes validation');
 
         $invalidSymbol = new ExtractedTradeData(symbol: '!!!', side: 'buy', confidence: 0.9, provider: 'gemini');
         $threw = false;
         try {
-            \Velora\AI\Extraction\ExtractionValidator::validate($invalidSymbol);
-        } catch (\Velora\AI\Exceptions\AIValidationException $e) {
+            \Tiralta\AI\Extraction\ExtractionValidator::validate($invalidSymbol);
+        } catch (\Tiralta\AI\Exceptions\AIValidationException $e) {
             $threw = true;
         }
         expect($threw, 'Invalid symbol should throw validation exception');
@@ -218,8 +218,8 @@ namespace {
         $invalidSide = new ExtractedTradeData(symbol: 'XAUUSD', side: 'invalid', confidence: 0.9, provider: 'gemini');
         $threw = false;
         try {
-            \Velora\AI\Extraction\ExtractionValidator::validate($invalidSide);
-        } catch (\Velora\AI\Exceptions\AIValidationException $e) {
+            \Tiralta\AI\Extraction\ExtractionValidator::validate($invalidSide);
+        } catch (\Tiralta\AI\Exceptions\AIValidationException $e) {
             $threw = true;
         }
         expect($threw, 'Invalid side should throw validation exception');
@@ -241,8 +241,8 @@ namespace {
 
     // Test 8: ScreenshotExtractor with manager
     {
-        $manager = new \Velora\AI\Services\AIManager([new MockGeminiSuccess()]);
-        $extractor = new \Velora\AI\Extraction\ScreenshotExtractor($manager);
+        $manager = new \Tiralta\AI\Services\AIManager([new MockGeminiSuccess()]);
+        $extractor = new \Tiralta\AI\Extraction\ScreenshotExtractor($manager);
         $deadline = microtime(true) + 10;
         $result = $extractor->extractSingle('fake', $deadline);
         expect($result->symbol === 'XAUUSD', 'ScreenshotExtractor returns validated data');
@@ -250,14 +250,14 @@ namespace {
 
     // Test 9: Config env handling — API key must come from Config::env()
     {
-        \Velora\Core\Config::$values = ['GEMINI_API_KEY' => 'test-key-123'];
+        \Tiralta\Core\Config::$values = ['GEMINI_API_KEY' => 'test-key-123'];
         // We can't fully test GeminiProvider without cURL mock, but check isAvailable
         // Need to load GeminiProvider with mocked Config
         require dirname(__DIR__, 2) . '/api/src/AI/Providers/GeminiProvider.php';
-        $provider = new \Velora\AI\Providers\GeminiProvider();
+        $provider = new \Tiralta\AI\Providers\GeminiProvider();
         expect($provider->isAvailable() === true, 'GeminiProvider isAvailable when key set');
-        \Velora\Core\Config::$values = ['GEMINI_API_KEY' => ''];
-        $provider2 = new \Velora\AI\Providers\GeminiProvider();
+        \Tiralta\Core\Config::$values = ['GEMINI_API_KEY' => ''];
+        $provider2 = new \Tiralta\AI\Providers\GeminiProvider();
         expect($provider2->isAvailable() === false, 'GeminiProvider not available when key empty');
     }
 

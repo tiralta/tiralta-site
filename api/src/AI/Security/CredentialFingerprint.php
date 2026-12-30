@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Velora\AI\Security;
+namespace Tiralta\AI\Security;
 
-use Velora\Core\Config;
+use Tiralta\Core\Config;
 
 /**
  * Non-reversible credential fingerprint.

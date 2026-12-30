@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Velora\Core\Exceptions;
+namespace Tiralta\Core\Exceptions;
 
 /** Validation error whose field details contain codes/message keys, not UI copy. */
 class ValidationException extends ApiException

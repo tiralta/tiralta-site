@@ -23,7 +23,7 @@ returned from the backend can never be flagged):
   4. elements under the documented skip marker (data-l10n-skip) are ignored
 
 Legitimate non-localizable values (brand / API / technical identifiers such
-as Velora, MetaAPI, Resend, n8n, S3, Free/Pro tier names, FA/EN, ⌘K) are
+as Tiralta, MetaAPI, Resend, n8n, S3, Free/Pro tier names, FA/EN, ⌘K) are
 precisely allowlisted in ``allowlist-runtime-locale.json`` — every entry
 carries a category and a reason. No broad bypasses exist.
 

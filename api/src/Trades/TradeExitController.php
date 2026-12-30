@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace Velora\Trades;
+namespace Tiralta\Trades;
 
-use Velora\Core\Exceptions\NotFoundException;
-use Velora\Core\Exceptions\ValidationException;
-use Velora\Core\Request;
-use Velora\Core\Response;
-use Velora\Core\Validation;
+use Tiralta\Core\Exceptions\NotFoundException;
+use Tiralta\Core\Exceptions\ValidationException;
+use Tiralta\Core\Request;
+use Tiralta\Core\Response;
+use Tiralta\Core\Validation;
 
 /**
  * خروجی‌های جزئی معامله (TP / SL / manual / partial) — v0.1 trade_exits

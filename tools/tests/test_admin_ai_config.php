@@ -209,9 +209,9 @@ ini_set('error_log', $ROOT . '/logs/php-error.log');
 
 require dirname(__DIR__, 2) . '/api/src/bootstrap.php';
 
-use Velora\Admin\AIConfigController;
-use Velora\Auth\AuthMiddleware;
-use Velora\Core\Request;
+use Tiralta\Admin\AIConfigController;
+use Tiralta\Auth\AuthMiddleware;
+use Tiralta\Core\Request;
 
 $pdo = new PDO('sqlite:' . $ROOT . '/data/velora.sqlite');
 $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
@@ -257,7 +257,7 @@ switch ($case) {
         try {
             (AuthMiddleware::adminOnly())($request);
             echo json_encode(['error' => ['code' => 'MUST_HAVE_FAILED']]);
-        } catch (\Velora\Core\Exceptions\ForbiddenException $e) {
+        } catch (\Tiralta\Core\Exceptions\ForbiddenException $e) {
             http_response_code(403);
             echo json_encode(['status' => 'error', 'data' => null, 'error' => [
                 'code' => $e->errorCode(), 'message' => $e->getMessage(),
@@ -327,7 +327,7 @@ switch ($case) {
         $controller->deleteCredential($request, ['provider' => 'openai']);
         exit(0);
     case 'tesseract_available':
-        echo (new Velora\AI\Providers\TesseractProvider())->isAvailable() ? '1' : '0';
+        echo (new Tiralta\AI\Providers\TesseractProvider())->isAvailable() ? '1' : '0';
         exit(0);
     case 'php_error_log':
         $log = (string) @file_get_contents($ROOT . '/logs/php-error.log');

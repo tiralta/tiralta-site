@@ -106,13 +106,13 @@ if (!is_file($ROOT . '/config/velora.env')) {
 ini_set('error_log', $ROOT . '/logs/php-error.log');
 require dirname(__DIR__, 2) . '/api/src/bootstrap.php';
 
-use Velora\Admin\RelayConfigController;
-use Velora\Admin\RelayConfigResolver;
-use Velora\Admin\AdminAuditLogRepository;
-use Velora\Auth\AuthMiddleware;
-use Velora\Auth\Role;
-use Velora\Core\Request;
-use Velora\AI\Transports\N8nGeminiRelayTransport;
+use Tiralta\Admin\RelayConfigController;
+use Tiralta\Admin\RelayConfigResolver;
+use Tiralta\Admin\AdminAuditLogRepository;
+use Tiralta\Auth\AuthMiddleware;
+use Tiralta\Auth\Role;
+use Tiralta\Core\Request;
+use Tiralta\AI\Transports\N8nGeminiRelayTransport;
 
 $pdo = new PDO('sqlite:' . $ROOT . '/data/velora.sqlite');
 $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
@@ -153,8 +153,8 @@ switch ($case) {
     case 'runtime_read':
         // The REAL transport + resolver must see the persisted values.
         $t = new N8nGeminiRelayTransport();
-        $url = \Velora\Admin\RelayConfigResolver::url();
-        $tok = \Velora\Admin\RelayConfigResolver::token();
+        $url = \Tiralta\Admin\RelayConfigResolver::url();
+        $tok = \Tiralta\Admin\RelayConfigResolver::token();
         echo json_encode([
             'RUNTIME_URL_OK' => $url === $goodUrl ? '1' : '0',
             'RUNTIME_TOKEN_OK' => $tok === $fake ? '1' : '0',
@@ -169,15 +169,15 @@ switch ($case) {
         echo json_encode(['ENV_FALLBACK_OK' => (RelayConfigResolver::url() === 'https://envfallback.example.test/hook') ? '1' : '0']); break;
 
     case 'write_invalid_scheme':
-        try { (new RelayConfigController())->update(mkRequest('/api/v1/admin/integrations/relay/config', ['url' => 'http://relay.example.test/hook', 'token' => $fake], 'super_admin', 5)); } catch (\Throwable $e) { echo json_encode(['error' => ['code' => ($e instanceof \Velora\Core\Exceptions\ApiException ? $e->errorCode() : 'X')]]); }
+        try { (new RelayConfigController())->update(mkRequest('/api/v1/admin/integrations/relay/config', ['url' => 'http://relay.example.test/hook', 'token' => $fake], 'super_admin', 5)); } catch (\Throwable $e) { echo json_encode(['error' => ['code' => ($e instanceof \Tiralta\Core\Exceptions\ApiException ? $e->errorCode() : 'X')]]); }
         break;
 
     case 'write_internal_host':
-        try { (new RelayConfigController())->update(mkRequest('/api/v1/admin/integrations/relay/config', ['url' => 'https://127.0.0.1:8080/hook', 'token' => $fake], 'super_admin', 5)); } catch (\Throwable $e) { echo json_encode(['error' => ['code' => ($e instanceof \Velora\Core\Exceptions\ApiException ? $e->errorCode() : 'X')]]); }
+        try { (new RelayConfigController())->update(mkRequest('/api/v1/admin/integrations/relay/config', ['url' => 'https://127.0.0.1:8080/hook', 'token' => $fake], 'super_admin', 5)); } catch (\Throwable $e) { echo json_encode(['error' => ['code' => ($e instanceof \Tiralta\Core\Exceptions\ApiException ? $e->errorCode() : 'X')]]); }
         break;
 
     case 'write_userinfo':
-        try { (new RelayConfigController())->update(mkRequest('/api/v1/admin/integrations/relay/config', ['url' => 'https://user:pass@relay.example.test/hook', 'token' => $fake], 'super_admin', 5)); } catch (\Throwable $e) { echo json_encode(['error' => ['code' => ($e instanceof \Velora\Core\Exceptions\ApiException ? $e->errorCode() : 'X')]]); }
+        try { (new RelayConfigController())->update(mkRequest('/api/v1/admin/integrations/relay/config', ['url' => 'https://user:pass@relay.example.test/hook', 'token' => $fake], 'super_admin', 5)); } catch (\Throwable $e) { echo json_encode(['error' => ['code' => ($e instanceof \Tiralta\Core\Exceptions\ApiException ? $e->errorCode() : 'X')]]); }
         break;
 
     case 'audit_latest':

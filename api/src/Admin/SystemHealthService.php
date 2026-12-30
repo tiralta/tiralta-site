@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Velora\Admin;
+namespace Tiralta\Admin;
 
-use Velora\Core\Database;
-use Velora\Core\IntegrationConfigResolver;
-use Velora\Core\SecretRedactor;
+use Tiralta\Core\Database;
+use Tiralta\Core\IntegrationConfigResolver;
+use Tiralta\Core\SecretRedactor;
 
 /**
  * Phase D — System + Integration health.
@@ -137,7 +137,7 @@ final class SystemHealthService
 
     private function n8nState(): array
     {
-        $s = \Velora\Admin\RelayConfigResolver::safeStatus();
+        $s = \Tiralta\Admin\RelayConfigResolver::safeStatus();
         $configured = (bool) $s['configured'];
         return [
             // No live n8n probe exists; only report accurate config presence.

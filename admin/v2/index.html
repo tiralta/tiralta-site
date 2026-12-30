@@ -14,7 +14,7 @@
 }catch(e){}})();
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>VELORA ADMIN — Console</title>
+<title>TIRALTA ADMIN — Console</title>
 <style>
 /* ============================= DESIGN TOKENS ============================= */
 :root{
@@ -71,7 +71,7 @@ svg{display:block}
 .sidebar{width:var(--sb-w);flex-shrink:0;background:var(--surface);border-inline-end:1px solid var(--border);
   display:flex;flex-direction:column;position:sticky;top:0;height:100vh;overflow-y:auto;z-index:40;transition:width .18s}
 .sidebar .brand{display:flex;align-items:center;gap:12px;padding:14px 16px;border-bottom:1px solid var(--border)}
-/* Real VELORA site logo (verbatim site treatment): glass tile + wordmark + gradient tagline */
+/* Real TIRALTA site logo (verbatim site treatment): glass tile + wordmark + gradient tagline */
 .brand .logo-mark{width:40px;height:40px;flex:none;display:grid;place-items:center;border-radius:12px;
   background:linear-gradient(140deg,rgba(212,175,55,.16),rgba(212,175,55,.04));
   border:1px solid rgba(212,175,55,.34);
@@ -274,7 +274,7 @@ html[dir="ltr"] .overlay{justify-content:flex-start}
   .tbl{min-width:640px}
 }
 
-/* ===================== BRAND LAYER — VELORA site language =====================
+/* ===================== BRAND LAYER — TIRALTA site language =====================
    Source: root site palette (#04050a bg · rgba white cards · #e9c45c/#c9942b gold
    · #3ddc84 green · #ff6b6b red · Estedad/Geist/Geist Mono · r20/99 · deep shadows
    + restrained gold radial ambience). Dense + operational, not decorative. */
@@ -683,7 +683,7 @@ body.drawer-open{overflow:hidden}
 </head>
 <body>
 <a class="skip" href="#view" data-i18n="a11y.skip">پرش به محتوا</a>
-<!-- official VELORA logo gradients (verbatim from the main site's inline defs) -->
+<!-- official TIRALTA logo gradients (verbatim from the main site's inline defs) -->
 <svg aria-hidden="true" focusable="false" width="0" height="0" style="position:absolute"><defs>
 <linearGradient id="vl-gA" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#f9e6a8"/><stop offset=".55" stop-color="#e8c45a"/><stop offset="1" stop-color="#b8862a"/></linearGradient>
 <linearGradient id="vl-gD" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#9a741f"/><stop offset="1" stop-color="#5f4510"/></linearGradient>
@@ -692,9 +692,9 @@ body.drawer-open{overflow:hidden}
 <div class="app">
   <div id="sbBackdrop" aria-hidden="true"></div>
   <aside class="sidebar" id="sidebar" aria-label="ناوبری اصلی">
-    <div class="brand" aria-label="Velora — Trading OS">
+    <div class="brand" aria-label="Tiralta — Trading OS">
       <span class="logo-mark"><svg aria-hidden="true" focusable="false" viewBox="0 0 64 64"><path d="M8 10L21 10L32 52L43 10L56 10L32 58Z" fill="none" stroke="#e8c45a" stroke-width=".7"/><path d="M8 10L21 10L32 52L43 10L56 10L32 58Z" fill="url(#vl-gD)"/><path d="M21 10L32 52L32 58L8 10Z" fill="url(#vl-gD)" opacity=".55"/><path d="M43 10L32 52L32 58L56 10Z" fill="url(#vl-gA)"/><path d="M32 14V24M32 37V52" stroke="url(#vl-gC)" stroke-width="2.6"/><rect fill="url(#vl-gC)" height="13" width="7" x="28.5" y="24"/><path d="M32 6.5L33.3 9.7L36.5 11L33.3 12.3L32 15.5L30.7 12.3L27.5 11L30.7 9.7Z" fill="#f7e3a1"/></svg></span>
-      <div class="logo-txt"><b>VELORA</b><i>TRADING OS</i></div>
+      <div class="logo-txt"><b>TIRALTA</b><i>TRADING OS</i></div>
     </div>
     <button class="tbtn railbtn" id="railBtn" aria-label="حالت فشردهٔ سایدبار" title="حالت فشرده">«</button>
     <nav id="nav"></nav>
@@ -721,7 +721,7 @@ body.drawer-open{overflow:hidden}
 <div id="modal-root"></div>
 <div id="palette-root"></div>
 <div id="toasts"></div>
-<div class="watermark"><span id="wmtext">VELORA ADMIN</span><span class="devonly" id="wmBuild" style="margin-inline-start:8px"></span></div>
+<div class="watermark"><span id="wmtext">TIRALTA ADMIN</span><span class="devonly" id="wmBuild" style="margin-inline-start:8px"></span></div>
 
 <script>
 "use strict";
@@ -834,7 +834,7 @@ const SHELL_T={
       "shell.denied.title":"دسترسی لازم را ندارید","shell.denied.desc":"برای مشاهدهٔ این صفحه پرمیشن زیر لازم است:",
       "shell.boot.title":"در حال بارگذاری کنسول…","shell.boot.desc":"اعتبارسنجی نشست و دریافت سطح دسترسی",
       "shell.offline.title":"ارتباط با API برقرار نشد","shell.offline.desc":"پاسخی از سرور دریافت نشد. بعداً تلاش کنید.",
-      "shell.nolayer.title":"لایهٔ داده در دسترس نیست","shell.nolayer.desc":"این صفحه باید از طریق سرور VELORA باز شود.",
+      "shell.nolayer.title":"لایهٔ داده در دسترس نیست","shell.nolayer.desc":"این صفحه باید از طریق سرور TIRALTA باز شود.",
       "shell.403.title":"دسترسی مدیریتی لازم است","shell.403.desc":"این کنسول برای نقش‌های admin و super_admin است.",
       "shell.notfound.title":"چنین صفحه‌ای وجود ندارد","shell.notfound.desc":"مسیر درخواستی در ثبتِ مسیرهای production نیست.",
       "shell.status.title":"وضعیت پوسته","shell.status.ident":"هویت","shell.status.perms":"تعداد پرمیشن‌ها","shell.status.recent":"اقدامات اخیر شما","shell.status.recent.empty":"موردی ثبت نشده","shell.status.env":"محیط (hostname واقعی)",
@@ -843,7 +843,7 @@ const SHELL_T={
       "shell.denied.title":"Permission required","shell.denied.desc":"This page requires the following permission:",
       "shell.boot.title":"Loading console…","shell.boot.desc":"Validating session and fetching permissions",
       "shell.offline.title":"API unreachable","shell.offline.desc":"No response from the server. Try again later.",
-      "shell.nolayer.title":"Data layer unavailable","shell.nolayer.desc":"This page must be served by the VELORA server.",
+      "shell.nolayer.title":"Data layer unavailable","shell.nolayer.desc":"This page must be served by the TIRALTA server.",
       "shell.403.title":"Administrator access required","shell.403.desc":"This console is for admin and super_admin roles.",
       "shell.notfound.title":"Page not found","shell.notfound.desc":"The requested hash is not part of the production route registry.",
       "shell.status.title":"Shell status","shell.status.ident":"Identity","shell.status.perms":"Permission count","shell.status.recent":"Your recent actions","shell.status.recent.empty":"Nothing recorded","shell.status.env":"Environment (real hostname)",
@@ -1010,17 +1010,17 @@ const U36={uid:null,user:null,dst:"idle",derr:null,sess:null,sst:"idle",serr:nul
  dev:null,dvt:"idle",dverr:null,dpage:1,hist:null,hst:"idle",herr:null,hpage:1,histFilter:"",busy:{},sup:null,supSt:"idle"};
 function u360Cur(){return "users/"+U36.uid}
 async function f3Load360User(uid){U36.dst="loading";f3RenderIf(u360Cur());
- try{const d=await VeloraData.request("/api/v1/admin/users/"+uid);U36.user=d&&d.user?d.user:null;U36.dst="ok";}
+ try{const d=await TiraltaData.request("/api/v1/admin/users/"+uid);U36.user=d&&d.user?d.user:null;U36.dst="ok";}
  catch(e){U36.derr=e;U36.dst="error";} f3RenderIf(u360Cur())}
 async function f3Load360Sessions(uid){U36.sst="loading";f3RenderIf(u360Cur());
- try{const d=await VeloraData.request("/api/v1/admin/users/"+uid+"/sessions?page="+U36.spage+"&per_page=10");U36.sess=d;U36.sst="ok";}
+ try{const d=await TiraltaData.request("/api/v1/admin/users/"+uid+"/sessions?page="+U36.spage+"&per_page=10");U36.sess=d;U36.sst="ok";}
  catch(e){U36.serr=e;U36.sst="error";} f3RenderIf(u360Cur())}
 async function f3Load360Devices(uid){U36.dvt="loading";f3RenderIf(u360Cur());
- try{const d=await VeloraData.request("/api/v1/admin/users/"+uid+"/devices?page="+U36.dpage+"&per_page=10");U36.dev=d;U36.dvt="ok";}
+ try{const d=await TiraltaData.request("/api/v1/admin/users/"+uid+"/devices?page="+U36.dpage+"&per_page=10");U36.dev=d;U36.dvt="ok";}
  catch(e){U36.dverr=e;U36.dvt="error";} f3RenderIf(u360Cur())}
 async function f3Load360History(uid){U36.hst="loading";f3RenderIf(u360Cur());
  try{const f=U36.histFilter?"&result="+encodeURIComponent(U36.histFilter):"";
-  const d=await VeloraData.request("/api/v1/admin/users/"+uid+"/login-history?page="+U36.hpage+"&per_page=10"+f);U36.hist=d;U36.hst="ok";}
+  const d=await TiraltaData.request("/api/v1/admin/users/"+uid+"/login-history?page="+U36.hpage+"&per_page=10"+f);U36.hist=d;U36.hst="ok";}
  catch(e){U36.herr=e;U36.hst="error";} f3RenderIf(u360Cur())}
 function u360SessBadge(x){return x==="active"?bdot("ok",t("u360.active")):x==="revoked"?bdot("neutral",t("u360.revoked")):bdot("warn",t("u360.expired"))}
 function u360ResultBadge(r){return r==="success"?bdot("ok",t("u360.hist.success")):bdot("err",t("u360.hist.failure"))}
@@ -1035,7 +1035,7 @@ function u360Section(title,body){return `<div class="card" style="margin-bottom:
 
 async function f9Load360Support(uid){
  U36.supSt="loading";f3RenderIf("users");
- try{const d=await VeloraData.request("/api/v1/admin/communications/tickets?user_id="+encodeURIComponent(uid)+"&page=1");
+ try{const d=await TiraltaData.request("/api/v1/admin/communications/tickets?user_id="+encodeURIComponent(uid)+"&page=1");
   U36.sup={items:(d&&d.items)||[],total:(d&&d.total)||0};U36.supSt="ok";}
  catch(e){U36.sup=null;U36.supSt="error";}
  f3RenderIf("users");
@@ -1135,7 +1135,7 @@ function usr360Revoke(uid,sid){
 async function usr360DoRevoke(uid,sid){
  const g=$("#f3actgo");if(g){g.disabled=true}
  try{
-  const r=await VeloraData.request("/api/v1/admin/users/"+uid+"/sessions/"+sid+"/revoke",{method:"POST"});
+  const r=await TiraltaData.request("/api/v1/admin/users/"+uid+"/sessions/"+sid+"/revoke",{method:"POST"});
   toast(r&&r.changed===false?t("u360.done.revoke.already"):t("u360.done.revoke"));
   f3CloseModal();U36.sess=null;U36.sst="idle";f3RenderIf(u360Cur());f3Load360Sessions(String(uid));   /* server-truthful refresh */
  }catch(e){
@@ -1182,7 +1182,7 @@ window.__VELORA_ROUTES__=REG;   /* deterministic introspection for the test suit
 /* ------------------------------ navigation ------------------------------ */
 /* ==================== F-3 Batch 1 — real backend data pages ====================
    Overview / Users / AI Providers / AI Route — wired to EXISTING endpoints via
-   the shared VeloraData layer. No fixtures, no fake success, no silent zeros:
+   the shared TiraltaData layer. No fixtures, no fake success, no silent zeros:
    unknown/unavailable values render an explicit unavailable state. */
 
 const F3T={
@@ -1293,11 +1293,11 @@ function f3ReloadCurrent(){const c=f3Cur();
 const OV={data:null,st:"idle",err:null,health:null,healthSt:"idle"};
 async function f3LoadOverview(){
  OV.st="loading";f3RenderIf("overview");
- try{const d=await VeloraData.request("/api/v1/admin/overview");OV.data=d&&d.overview?d.overview:{};OV.st="ok";}
+ try{const d=await TiraltaData.request("/api/v1/admin/overview");OV.data=d&&d.overview?d.overview:{};OV.st="ok";}
  catch(e){OV.err=e;OV.st="error";}
  f3RenderIf("overview");
  if(OV.st==="ok"&&can("system.health.view")&&!OV.health&&!OV.healthErr){
-  try{const h=await VeloraData.request("/api/v1/admin/system/health");OV.health=h&&h.health?h.health:null;OV.healthSt="ok";}
+  try{const h=await TiraltaData.request("/api/v1/admin/system/health");OV.health=h&&h.health?h.health:null;OV.healthSt="ok";}
   catch(e){OV.healthErr=e;OV.healthSt="error";}
   f3RenderIf("overview");
  }
@@ -1382,7 +1382,7 @@ function f3UsersQuery(){const q=new URLSearchParams({page:String(US.page),per_pa
  if(US.plan)q.set("plan",US.plan);if(US.verified!=="")q.set("verified",US.verified);return q.toString()}
 async function f3LoadUsers(){
  if(US.listBusy)return;US.listBusy=true;US.st=US.data?"refreshing":"loading";f3RenderIf("users");
- try{const d=await VeloraData.request("/api/v1/admin/users?"+f3UsersQuery());
+ try{const d=await TiraltaData.request("/api/v1/admin/users?"+f3UsersQuery());
   US.data=(d&&Array.isArray(d.users))?d.users:[];US.total=d&&d.pagination?Number(d.pagination.total||0):0;
   US.hasMore=!!(d&&d.pagination&&d.pagination.has_more);US.st="ok";US.err=null;}
  catch(e){US.err=e;US.st="error";}
@@ -1519,7 +1519,7 @@ async function usrInvite(){
  if(f3InviteBusy)return;f3InviteBusy=true;
  const g=$("#f3actgo");if(g)g.disabled=true;
  try{
-  const r=await VeloraData.request("/api/v1/admin/users/invitations",{method:"POST",body:{
+  const r=await TiraltaData.request("/api/v1/admin/users/invitations",{method:"POST",body:{
    email:($("#f3invEmail")||{}).value||"",
    fullName:($("#f3invName")||{}).value||"",
    role:($("#f3invRole")||{}).value||"admin"}});
@@ -1556,7 +1556,7 @@ async function usrCreate(){
  if(f3CreateBusy)return;f3CreateBusy=true;
  const g=$("#f3actgo");if(g)g.disabled=true;
  try{
-  const r=await VeloraData.request("/api/v1/admin/users",{method:"POST",body:{
+  const r=await TiraltaData.request("/api/v1/admin/users",{method:"POST",body:{
    email:($("#f3cuEmail")||{}).value||"",
    password:($("#f3cuPass")||{}).value||"",
    fullName:($("#f3cuName")||{}).value||"",
@@ -1584,7 +1584,7 @@ async function usrDo(kind,id){
  else if(kind==="plan"){path="/api/v1/admin/users/"+id+"/subscription";body={plan:($("#f3planSel")||{}).value,status:($("#f3subSel")||{}).value};okMsg=t("usr.done.plan")}
  if(!path)return;
  try{
-  const r=await VeloraData.request(path,body!==null?{method:"POST",body}:{method:"POST"});
+  const r=await TiraltaData.request(path,body!==null?{method:"POST",body}:{method:"POST"});
   if(kind==="verify"){toast((r&&r.changed===false)?t("usr.done.verify.already"):t("usr.done.verify"))}
   else toast(okMsg);
   f3CloseModal();US.st="refreshing";render();f3LoadUsers();if(typeof f7AdminsReload==="function")f7AdminsReload();   /* server-truthful refresh; no optimistic mutation */
@@ -1599,13 +1599,13 @@ async function usrDo(kind,id){
 const AIP={data:null,st:"idle",err:null,results:{},busy:{}};
 async function f3LoadAIP(){
  AIP.st="loading";f3RenderIf("ai-providers");
- try{const d=await VeloraData.request("/api/v1/admin/ai/overview");AIP.data=d||{};AIP.st="ok";}
+ try{const d=await TiraltaData.request("/api/v1/admin/ai/overview");AIP.data=d||{};AIP.st="ok";}
  catch(e){AIP.err=e;AIP.st="error";}
  f3RenderIf("ai-providers");
 }
 async function f3ProviderAction(prov,op){
  if(AIP.busy[prov])return;AIP.busy[prov]=true;f3RenderIf("ai-providers");
- try{const r=await VeloraData.request("/api/v1/admin/providers/"+encodeURIComponent(prov)+"/"+(op==="verify"?"verify":"test-connection"),{method:"POST"});
+ try{const r=await TiraltaData.request("/api/v1/admin/providers/"+encodeURIComponent(prov)+"/"+(op==="verify"?"verify":"test-connection"),{method:"POST"});
   AIP.results[prov]={ok:true,res:r||{}};}
  catch(e){AIP.results[prov]={ok:false,err:e};}
  AIP.busy[prov]=false;f3RenderIf("ai-providers");
@@ -1665,20 +1665,20 @@ function aiProvidersPage(){
 const AIR={data:null,st:"idle",err:null,busy:false,sel:""};
 async function f3LoadAIR(){
  AIR.st="loading";f3RenderIf("ai-route");
- try{const d=await VeloraData.request("/api/v1/admin/ai/route");AIR.data=d&&d.route?d.route:{};AIR.st="ok";}
+ try{const d=await TiraltaData.request("/api/v1/admin/ai/route");AIR.data=d&&d.route?d.route:{};AIR.st="ok";}
  catch(e){AIR.err=e;AIR.st="error";}
  f3RenderIf("ai-route");
 }
 async function f3AirSave(){
  if(AIR.busy||!AIR.sel)return;AIR.busy=true;f3RenderIf("ai-route");
- try{const d=await VeloraData.request("/api/v1/admin/ai/route",{method:"PUT",body:{route:AIR.sel}});
+ try{const d=await TiraltaData.request("/api/v1/admin/ai/route",{method:"PUT",body:{route:AIR.sel}});
   AIR.data=d&&d.route?d.route:AIR.data;AIR.sel="";toast(t("air.done.save"));}
  catch(e){AIR.err=e;toast((e&&e.code?e.code+" · ":"")+t("f3.load.err"),"err");}
  AIR.busy=false;f3RenderIf("ai-route");
 }
 async function f3AirReset(){
  if(AIR.busy)return;AIR.busy=true;f3RenderIf("ai-route");
- try{const d=await VeloraData.request("/api/v1/admin/ai/route",{method:"DELETE"});
+ try{const d=await TiraltaData.request("/api/v1/admin/ai/route",{method:"DELETE"});
   AIR.data=d&&d.route?d.route:AIR.data;toast(t("air.done.reset"));}
  catch(e){AIR.err=e;toast((e&&e.code?e.code+" · ":"")+t("f3.load.err"),"err");}
  AIR.busy=false;f3RenderIf("ai-route");
@@ -1726,7 +1726,7 @@ async function f4LoadAccounts(){P4.accSt="loading";f3RenderIf("trading-accounts"
  try{const q=new URLSearchParams();if(P4.af.status)q.set("status",P4.af.status);if(P4.af.platform)q.set("platform",P4.af.platform);
   if(P4.af.user)q.set("user_id",P4.af.user);if(P4.af.q)q.set("q",P4.af.q);
   q.set("page",P4.apage);q.set("per_page",10);
-  P4.acc=await VeloraData.request("/api/v1/admin/trading-accounts?"+q.toString());P4.accSt="ok";}
+  P4.acc=await TiraltaData.request("/api/v1/admin/trading-accounts?"+q.toString());P4.accSt="ok";}
  catch(e){P4.accErr=e;P4.accSt="error";}f3RenderIf("trading-accounts");if(f3Cur()==="trading-accounts")focusHeading()}
 function tradingAccountsPage(){
  if(P4.accSt==="idle")f4LoadAccounts();
@@ -1758,7 +1758,7 @@ async function f4LoadTrades(){P4.trSt="loading";f3RenderIf("trading-trades");
   if(f.pmin)q.set("pnl_min",f.pmin);if(f.pmax)q.set("pnl_max",f.pmax);if(f.q)q.set("q",f.q);
   if(f.order)q.set("order",f.order);
   q.set("page",P4.tpage);q.set("per_page",10);
-  P4.tr=await VeloraData.request("/api/v1/admin/trades?"+q.toString());P4.trSt="ok";}
+  P4.tr=await TiraltaData.request("/api/v1/admin/trades?"+q.toString());P4.trSt="ok";}
  catch(e){P4.trErr=e;P4.trSt="error";}f3RenderIf("trading-trades");if(f3Cur()==="trading-trades")focusHeading()}
 function tradesPage(){
  if(P4.trSt==="idle")f4LoadTrades();
@@ -1806,10 +1806,10 @@ async function f5Load(){AU.st="loading";f3RenderIf("ai-usage");
   if(f.model)q.set("model",f.model);if(f.status)q.set("status",f.status);if(f.from)q.set("date_from",f.from);if(f.to)q.set("date_to",f.to);
   if(f.order)q.set("order",f.order);if(f.dir)q.set("dir",f.dir);
   q.set("page",AU.page);q.set("per_page",10);
-  AU.d=await VeloraData.request("/api/v1/admin/ai-usage?"+q.toString());AU.st="ok";}
+  AU.d=await TiraltaData.request("/api/v1/admin/ai-usage?"+q.toString());AU.st="ok";}
  catch(e){AU.err=e;AU.st="error";}f3RenderIf("ai-usage");if(f3Cur()==="ai-usage")focusHeading()}
 async function f5LoadAn(){AU.anSt="loading";f3RenderIf("ai-usage");
- try{AU.an=await VeloraData.request("/api/v1/admin/analytics/ai?range=30d");AU.anSt="ok";}
+ try{AU.an=await TiraltaData.request("/api/v1/admin/analytics/ai?range=30d");AU.anSt="ok";}
  catch(e){AU.an=null;AU.anSt="error";}f3RenderIf("ai-usage")}
 function f5StBadge(s){return s==="success"?bdot("ok",t(AU_ST.success)):s==="failed"?bdot("err",t(AU_ST.failed)):s==="quota_exhausted"?bdot("warn",t(AU_ST.quota_exhausted)):bdot("warn",t(AU_ST.timeout))}
 function aiUsagePage(){
@@ -1848,7 +1848,7 @@ function aiUsagePage(){
 Object.assign(PAGE_IMPL,{"ai-usage":aiUsagePage});
 
 /* ==================== F-3 Batch 2 — Integrations (n8n / MetaAPI / Email) + AI Health ====================
-   Wired to EXISTING endpoints via the shared VeloraData layer. No probes invented (n8n has none by
+   Wired to EXISTING endpoints via the shared TiraltaData layer. No probes invented (n8n has none by
    design), secrets are write-only booleans, reachability is only ever a real backend probe result. */
 
 Object.assign(F3T.fa,{
@@ -1938,7 +1938,7 @@ const iintPermErr=st=>(st&&st.status===403&&st.code==="PERMISSION_DENIED");
 const N8={data:null,st:"idle",err:null,busy:false};
 async function f3LoadN8(){
  N8.st="loading";f3RenderIf("integrations-n8n");
- try{const d=await VeloraData.request("/api/v1/admin/integrations/relay/config");N8.data=d&&d.config?d.config:{};N8.st="ok";}
+ try{const d=await TiraltaData.request("/api/v1/admin/integrations/relay/config");N8.data=d&&d.config?d.config:{};N8.st="ok";}
  catch(e){N8.err=e;N8.st="error";}
  f3RenderIf("integrations-n8n");
 }
@@ -1947,14 +1947,14 @@ async function f3N8Save(){
  if(N8.busy)return;N8.busy=true;f3RenderIf("integrations-n8n");
  const body={};if(url.trim())body.url=url.trim();if(tok)body.token=tok;
  try{
-  const d=await VeloraData.request("/api/v1/admin/integrations/relay/config",{method:"PUT",body});
+  const d=await TiraltaData.request("/api/v1/admin/integrations/relay/config",{method:"PUT",body});
   N8.data=d&&d.config?d.config:N8.data;toast(t("i8n.done.save"));
  }catch(e){toast((e&&e.code?e.code+" · ":"")+t("f3.load.err"),"err");}
  N8.busy=false;f3RenderIf("integrations-n8n");
 }
 async function f3N8Reset(){
  if(N8.busy)return;N8.busy=true;f3RenderIf("integrations-n8n");
- try{const d=await VeloraData.request("/api/v1/admin/integrations/relay/config",{method:"DELETE"});
+ try{const d=await TiraltaData.request("/api/v1/admin/integrations/relay/config",{method:"DELETE"});
   N8.data=d&&d.config?d.config:N8.data;toast(t("i8n.done.reset"));}
  catch(e){toast((e&&e.code?e.code+" · ":"")+t("f3.load.err"),"err");}
  N8.busy=false;f3RenderIf("integrations-n8n");
@@ -1985,7 +1985,7 @@ function integrationsN8nPage(){
 const MM={data:null,st:"idle",err:null,busy:false,test:null,testSt:"idle"};
 async function f3LoadMM(){
  MM.st="loading";f3RenderIf("integrations-metaapi");
- try{const d=await VeloraData.request("/api/v1/admin/integrations/metaapi");MM.data=d&&d.integration?d.integration:{};MM.st="ok";}
+ try{const d=await TiraltaData.request("/api/v1/admin/integrations/metaapi");MM.data=d&&d.integration?d.integration:{};MM.st="ok";}
  catch(e){MM.err=e;MM.st="error";}
  f3RenderIf("integrations-metaapi");
 }
@@ -1994,21 +1994,21 @@ async function f3MMSave(){
  const u=v("#mmUrl").trim(),tk=v("#mmToken"),ws=v("#mmSecret");
  if(MM.busy)return;MM.busy=true;f3RenderIf("integrations-metaapi");
  const body={};if(u)body.base_url=u;if(tk)body.token=tk;if(ws)body.webhook_secret=ws;
- try{const d=await VeloraData.request("/api/v1/admin/integrations/metaapi",{method:"PUT",body});
+ try{const d=await TiraltaData.request("/api/v1/admin/integrations/metaapi",{method:"PUT",body});
   MM.data=d&&d.integration?d.integration:MM.data;toast(t("imm.done.save"));}
  catch(e){toast((e&&e.code?e.code+" · ":"")+t("f3.load.err"),"err");}
  MM.busy=false;f3RenderIf("integrations-metaapi");
 }
 async function f3MMReset(){
  if(MM.busy)return;MM.busy=true;f3RenderIf("integrations-metaapi");
- try{const d=await VeloraData.request("/api/v1/admin/integrations/metaapi",{method:"DELETE"});
+ try{const d=await TiraltaData.request("/api/v1/admin/integrations/metaapi",{method:"DELETE"});
   MM.data=d&&d.integration?d.integration:MM.data;MM.test=null;toast(t("imm.done.reset"));}
  catch(e){toast((e&&e.code?e.code+" · ":"")+t("f3.load.err"),"err");}
  MM.busy=false;f3RenderIf("integrations-metaapi");
 }
 async function f3MMTest(){
  if(MM.busy)return;MM.busy=true;MM.testSt="running";f3RenderIf("integrations-metaapi");
- try{const d=await VeloraData.request("/api/v1/admin/integrations/metaapi/test",{method:"POST"});
+ try{const d=await TiraltaData.request("/api/v1/admin/integrations/metaapi/test",{method:"POST"});
   MM.test=d&&d.test?d.test:null;if(d&&d.integration)MM.data=d.integration;toast(t("iint.done.test"));}
  catch(e){MM.test=null;MM.testSt="err";MM.err=e;toast((e&&e.code?e.code+" · ":"")+t("f3.load.err"),"err");}
  MM.busy=false;MM.testSt="done";f3RenderIf("integrations-metaapi");
@@ -2045,7 +2045,7 @@ function integrationsMetaapiPage(){
 const EM={data:null,st:"idle",err:null,busy:false,test:null,testSt:"idle"};
 async function f3LoadEM(){
  EM.st="loading";f3RenderIf("integrations-email");
- try{const d=await VeloraData.request("/api/v1/admin/integrations/email");EM.data=d&&d.integration?d.integration:{};EM.st="ok";}
+ try{const d=await TiraltaData.request("/api/v1/admin/integrations/email");EM.data=d&&d.integration?d.integration:{};EM.st="ok";}
  catch(e){EM.err=e;EM.st="error";}
  f3RenderIf("integrations-email");
 }
@@ -2063,7 +2063,7 @@ async function f3EMSave(){
  if(vals.smtp_password)body.smtp_password=vals.smtp_password;
  if(vals.resend_api_key)body.resend_api_key=vals.resend_api_key;
  if(!Object.keys(body).length){EM.busy=false;toast(t("iint.err.empty"),"err");f3RenderIf("integrations-email");return;}
- try{const d=await VeloraData.request("/api/v1/admin/integrations/email",{method:"PUT",body});
+ try{const d=await TiraltaData.request("/api/v1/admin/integrations/email",{method:"PUT",body});
   EM.data=d&&d.integration?d.integration:EM.data;toast(t("iem.done.save"));}
  catch(e){const c=e&&e.code;const k=c==="INVALID_MAIL_DRIVER"?"iem.err.driver":(c==="INVALID_FROM_EMAIL"?"iem.err.from":(c==="INVALID_FORMAT"?"iem.err.port":null));
   toast((c?c+" · ":"")+(k?t(k)+" — ":"")+t("f3.load.err"),"err");}
@@ -2071,14 +2071,14 @@ async function f3EMSave(){
 }
 async function f3EMReset(){
  if(EM.busy)return;EM.busy=true;f3RenderIf("integrations-email");
- try{const d=await VeloraData.request("/api/v1/admin/integrations/email",{method:"DELETE"});
+ try{const d=await TiraltaData.request("/api/v1/admin/integrations/email",{method:"DELETE"});
   EM.data=d&&d.integration?d.integration:EM.data;EM.test=null;toast(t("iem.done.reset"));}
  catch(e){toast((e&&e.code?e.code+" · ":"")+t("f3.load.err"),"err");}
  EM.busy=false;f3RenderIf("integrations-email");
 }
 async function f3EMTest(){
  if(EM.busy)return;EM.busy=true;EM.testSt="running";f3RenderIf("integrations-email");
- try{const d=await VeloraData.request("/api/v1/admin/integrations/email/test",{method:"POST"});
+ try{const d=await TiraltaData.request("/api/v1/admin/integrations/email/test",{method:"POST"});
   EM.test=d&&d.test?d.test:null;if(d&&d.integration)EM.data=d.integration;toast(t("iint.done.test"));}
  catch(e){EM.test=null;EM.testSt="err";EM.err=e;toast((e&&e.code?e.code+" · ":"")+t("f3.load.err"),"err");}
  EM.busy=false;EM.testSt="done";f3RenderIf("integrations-email");
@@ -2123,23 +2123,23 @@ const AH={health:null,diag:null,st:"idle",err:null,busy:{},refreshing:false,resu
 async function f3LoadAH(){
  AH.st="loading";f3RenderIf("ai-health");
  const jobs=[];
- if(can("system.health.view"))jobs.push(VeloraData.request("/api/v1/admin/system/health").then(d=>{AH.health=d&&d.health?d.health:{};}).catch(e=>{AH.err=e;}));
+ if(can("system.health.view"))jobs.push(TiraltaData.request("/api/v1/admin/system/health").then(d=>{AH.health=d&&d.health?d.health:{};}).catch(e=>{AH.err=e;}));
  else AH.health=null;
- jobs.push(VeloraData.request("/api/v1/admin/system/diagnostics").then(d=>{AH.diag=d&&d.health?d.health:{};}).catch(e=>{if(!AH.err)AH.err=e;}));
+ jobs.push(TiraltaData.request("/api/v1/admin/system/diagnostics").then(d=>{AH.diag=d&&d.health?d.health:{};}).catch(e=>{if(!AH.err)AH.err=e;}));
  await Promise.all(jobs);
  AH.st=AH.err?"error":"ok";f3RenderIf("ai-health");
 }
 async function f3AHRefresh(){
  if(AH.refreshing||!can("system.health.view"))return;AH.refreshing=true;f3RenderIf("ai-health");
- try{await VeloraData.request("/api/v1/admin/system/diagnostics/refresh",{method:"POST"});
-  const d=await VeloraData.request("/api/v1/admin/system/diagnostics");
+ try{await TiraltaData.request("/api/v1/admin/system/diagnostics/refresh",{method:"POST"});
+  const d=await TiraltaData.request("/api/v1/admin/system/diagnostics");
   AH.diag=d&&d.health?d.health:AH.diag;toast(t("ah.done.refresh"));}
  catch(e){toast((e&&e.code?e.code+" · ":"")+t("f3.load.err"),"err");}
  AH.refreshing=false;f3RenderIf("ai-health");
 }
 async function f3AHAction(prov,op){
  if(AH.busy[prov])return;AH.busy[prov]=true;f3RenderIf("ai-health");
- try{const r=await VeloraData.request("/api/v1/admin/providers/"+encodeURIComponent(prov)+"/"+(op==="verify"?"verify":"test-connection"),{method:"POST"});
+ try{const r=await TiraltaData.request("/api/v1/admin/providers/"+encodeURIComponent(prov)+"/"+(op==="verify"?"verify":"test-connection"),{method:"POST"});
   AH.results[prov]={ok:true,res:r||{}};}
  catch(e){AH.results[prov]={ok:false,err:e};}
  AH.busy[prov]=false;f3RenderIf("ai-health");
@@ -2221,7 +2221,7 @@ Object.assign(PAGE_IMPL,{
 });
 
 /* ==================== F-3 Batch 3 — System (health/logs/audit/flags) + Analytics ×4 + Billing ====================
-   Wired to EXISTING endpoints via the shared VeloraData layer. Charts (sparklines/bars) are computed ONLY from
+   Wired to EXISTING endpoints via the shared TiraltaData layer. Charts (sparklines/bars) are computed ONLY from
    backend trend arrays; unavailable values render explicit states — never zero, never synthetic history. */
 
 Object.assign(F3T.fa,{
@@ -2393,14 +2393,14 @@ const SH={health:null,diag:null,st:"idle",err:null,refreshing:false};
 async function f3LoadSH(){
  SH.st="loading";f3RenderIf("system-health");
  const jobs=[];
- if(can("system.health.view"))jobs.push(VeloraData.request("/api/v1/admin/system/health").then(d=>{SH.health=d&&d.health?d.health:{};}).catch(e=>{SH.err=e;}));
- jobs.push(can("system.health.view")?VeloraData.request("/api/v1/admin/system/diagnostics").then(d=>{SH.diag=d&&d.health?d.health:{};}).catch(e=>{if(!SH.err)SH.err=e;}):Promise.resolve());
+ if(can("system.health.view"))jobs.push(TiraltaData.request("/api/v1/admin/system/health").then(d=>{SH.health=d&&d.health?d.health:{};}).catch(e=>{SH.err=e;}));
+ jobs.push(can("system.health.view")?TiraltaData.request("/api/v1/admin/system/diagnostics").then(d=>{SH.diag=d&&d.health?d.health:{};}).catch(e=>{if(!SH.err)SH.err=e;}):Promise.resolve());
  await Promise.all(jobs);SH.st=SH.err?"error":"ok";f3RenderIf("system-health");
 }
 async function f3SHRefresh(){
  if(SH.refreshing||!can("system.health.view"))return;SH.refreshing=true;f3RenderIf("system-health");
- try{await VeloraData.request("/api/v1/admin/system/diagnostics/refresh",{method:"POST"});
-  const d=await VeloraData.request("/api/v1/admin/system/diagnostics");SH.diag=d&&d.health?d.health:SH.diag;toast(t("ah.done.refresh"));}
+ try{await TiraltaData.request("/api/v1/admin/system/diagnostics/refresh",{method:"POST"});
+  const d=await TiraltaData.request("/api/v1/admin/system/diagnostics");SH.diag=d&&d.health?d.health:SH.diag;toast(t("ah.done.refresh"));}
  catch(e){toast((e&&e.code?e.code+" · ":"")+t("f3.load.err"),"err");}
  SH.refreshing=false;f3RenderIf("system-health");
 }
@@ -2455,7 +2455,7 @@ function f3LogsQuery(){const qq=new URLSearchParams({page:String(SL.page),per_pa
  if(SL.sev)qq.set("severity",SL.sev);if(SL.q)qq.set("q",SL.q);return qq.toString();}
 async function f3LoadLogs(){
  SL.st="loading";f3RenderIf("system-logs");
- try{const d=await VeloraData.request("/api/v1/admin/logs/system?"+f3LogsQuery());SL.data=d||{};SL.st="ok";}
+ try{const d=await TiraltaData.request("/api/v1/admin/logs/system?"+f3LogsQuery());SL.data=d||{};SL.st="ok";}
  catch(e){SL.err=e;SL.st="error";}
  f3RenderIf("system-logs");
 }
@@ -2490,7 +2490,7 @@ const SA={data:null,st:"idle",err:null,page:1,per:25,result:""};
 function f3AuditQuery(){const qq=new URLSearchParams({page:String(SA.page),per_page:String(SA.per)});if(SA.result)qq.set("result",SA.result);return qq.toString();}
 async function f3LoadAudit(){
  SA.st="loading";f3RenderIf("security-audit");
- try{const d=await VeloraData.request("/api/v1/admin/logs/audit?"+f3AuditQuery());SA.data=d||{};SA.st="ok";}
+ try{const d=await TiraltaData.request("/api/v1/admin/logs/audit?"+f3AuditQuery());SA.data=d||{};SA.st="ok";}
  catch(e){SA.err=e;SA.st="error";}
  f3RenderIf("security-audit");
 }
@@ -2537,7 +2537,7 @@ function securityAuditPage(){
 const SG={data:null,st:"idle",err:null,days:30,cpage:1,cper:20};
 async function f6LoadSignups(){
  SG.st="loading";f3RenderIf("security-signups");
- try{const d=await VeloraData.request("/api/v1/admin/security/signups?days="+SG.days+"&page="+SG.cpage+"&per_page="+SG.cper);SG.data=d||{};SG.st="ok";}
+ try{const d=await TiraltaData.request("/api/v1/admin/security/signups?days="+SG.days+"&page="+SG.cpage+"&per_page="+SG.cper);SG.data=d||{};SG.st="ok";}
  catch(e){SG.err=e;SG.st="error";}
  f3RenderIf("security-signups");
 }
@@ -2607,7 +2607,7 @@ function f6LoginQuery(){
 }
 async function f6LoadLogins(){
  SLG.st="loading";f3RenderIf("security-logins");
- try{const d=await VeloraData.request("/api/v1/admin/security/logins?"+f6LoginQuery());SLG.data=d||{};SLG.st="ok";}
+ try{const d=await TiraltaData.request("/api/v1/admin/security/logins?"+f6LoginQuery());SLG.data=d||{};SLG.st="ok";}
  catch(e){SLG.err=e;SLG.st="error";}
  f3RenderIf("security-logins");
 }
@@ -2663,7 +2663,7 @@ function securityLoginsPage(){
 const SP={data:null,st:"idle",err:null};
 async function f7LoadPerms(){
  SP.st="loading";f3RenderIf("settings-permissions");
- try{const d=await VeloraData.request("/api/v1/admin/permissions");SP.data=d||{};SP.st="ok";}
+ try{const d=await TiraltaData.request("/api/v1/admin/permissions");SP.data=d||{};SP.st="ok";}
  catch(e){SP.err=e;SP.st="error";}
  f3RenderIf("settings-permissions");
 }
@@ -2686,8 +2686,8 @@ const SA7={data:null,st:"idle",err:null,total:0};
 async function f7LoadAdmins(){
  SA7.st="loading";f3RenderIf("settings-admins");
  try{
-  const a=await VeloraData.request("/api/v1/admin/users?role=admin&page=1&per_page=50");
-  const su=await VeloraData.request("/api/v1/admin/users?role=super_admin&page=1&per_page=50");
+  const a=await TiraltaData.request("/api/v1/admin/users?role=admin&page=1&per_page=50");
+  const su=await TiraltaData.request("/api/v1/admin/users?role=super_admin&page=1&per_page=50");
   const au=(a&&a.users)||[];const suu=(su&&su.users)||[];
   SA7.data=au.concat(suu).sort((x,y)=>String(y.createdAt||"").localeCompare(String(x.createdAt||"")));
   SA7.total=(((a||{}).pagination||{}).total||0)+(((su||{}).pagination||{}).total||0);
@@ -2737,7 +2737,7 @@ async function f9Load(view,page){
  const q=cmQueryOf(view);let qs=Object.keys(q).map(k=>k+"="+encodeURIComponent(q[k])).join("&");
  qs+="&page="+(page||1);if(CM.q)qs+="&q="+encodeURIComponent(CM.q);if(CM.uid)qs+="&user_id="+encodeURIComponent(CM.uid);
  CM.st="loading";f3RenderIf(cmRouteOf(view));
- try{const d=await VeloraData.request("/api/v1/admin/communications/tickets?"+qs);
+ try{const d=await TiraltaData.request("/api/v1/admin/communications/tickets?"+qs);
   CM.list=(d&&d.items)||[];CM.total=(d&&d.total)||0;CM.counters=(d&&d.counters)||null;CM.page=page||1;CM.st="ok";}
  catch(e){CM.err=e;CM.st="error";}
  f3RenderIf(cmRouteOf(view));
@@ -2749,7 +2749,7 @@ function cmWfBadge(w){const k=w==="admin"?"err":w==="user"?"warn":"neutral";retu
 function cmSenderBadge(st,internal){return internal?bdot("warn",esc(t("cm.msg.note"))):(st==="user"?bdot("neutral",esc(t("cm.msg.user"))):st==="admin"?bdot("accent",esc(t("cm.msg.admin"))):bdot("info",esc(t("cm.msg.system"))))}
 async function f9OpenTicket(id){
  CM.ticket=null;CM.tkSt="loading";CM.tkErr=null;CM.cp=null;CM.draftTr=null;CM.trSt={};f3RenderIf(cmRouteOf(CM.view));
- try{const d=await VeloraData.request("/api/v1/admin/communications/tickets/"+id);CM.ticket=d;CM.tkSt="ok";}
+ try{const d=await TiraltaData.request("/api/v1/admin/communications/tickets/"+id);CM.ticket=d;CM.tkSt="ok";}
  catch(e){CM.tkErr=e;CM.tkSt="error";}
  f3RenderIf(cmRouteOf(CM.view));
 }
@@ -2760,7 +2760,7 @@ async function f9SendReply(){
  if(!text){toast(t("cm.err.empty"),"err");return}
  const internalCb=document.getElementById("cmInternal");const internal=!!(internalCb&&internalCb.checked);
  CM.busy=true;f3RenderIf(cmRouteOf(CM.view));
- try{await VeloraData.request("/api/v1/admin/communications/tickets/"+CM.ticket.conversation.id+"/messages",{method:"POST",body:JSON.stringify({message:text,internal:internal})});
+ try{await TiraltaData.request("/api/v1/admin/communications/tickets/"+CM.ticket.conversation.id+"/messages",{method:"POST",body:JSON.stringify({message:text,internal:internal})});
   toast(t("cm.done.sent"));CM.reply="";CM.draftTr=null;await f9OpenTicket(CM.ticket.conversation.id);f9Load(CM.view,CM.page);}
  catch(e){toast((e&&e.code?esc(e.code)+" · ":"")+(e&&e.message?esc(t("f3.errprefix")):""),"err");CM.busy=false;f3RenderIf(cmRouteOf(CM.view));return}
  CM.busy=false;
@@ -2773,14 +2773,14 @@ function cmStatusAction(action){
 }
 async function cmDoStatus(action){
  CM.busy=true;
- try{await VeloraData.request("/api/v1/admin/communications/tickets/"+CM.ticket.conversation.id+"/status",{method:"POST",body:JSON.stringify({action:action})});
+ try{await TiraltaData.request("/api/v1/admin/communications/tickets/"+CM.ticket.conversation.id+"/status",{method:"POST",body:JSON.stringify({action:action})});
   toast(t("cm.done.status"));f3CloseModal();await f9OpenTicket(CM.ticket.conversation.id);f9Load(CM.view,CM.page);}
  catch(e){toast((e&&e.code?esc(e.code)+" · ":"")+(e&&e.message?esc(t("f3.errprefix")):""),"err");f3CloseModal();}
  CM.busy=false;
 }
 async function f9TranslateMsg(mid,btn){
  if(CM.trSt[mid]==="loading")return;CM.trSt[mid]="loading";f3RenderIf(cmRouteOf(CM.view));
- try{const d=await VeloraData.request("/api/v1/admin/communications/tickets/"+CM.ticket.conversation.id+"/translate",{method:"POST",body:JSON.stringify({message_id:mid,target:document.documentElement.lang==="fa"?"en":"fa"})});
+ try{const d=await TiraltaData.request("/api/v1/admin/communications/tickets/"+CM.ticket.conversation.id+"/translate",{method:"POST",body:JSON.stringify({message_id:mid,target:document.documentElement.lang==="fa"?"en":"fa"})});
   CM.trSt[mid]={st:"ok",data:(d&&d.translation)||{}};}
  catch(e){CM.trSt[mid]={st:"error",err:e};}
  f3RenderIf(cmRouteOf(CM.view));
@@ -2789,7 +2789,7 @@ async function f9TranslateDraft(){
  if(CM.busy)return;const ta=document.getElementById("cmReply");const text=ta?(ta.value||"").trim():"";
  if(!text){toast(t("cm.err.empty"),"err");return}
  CM.busy=true;f3RenderIf(cmRouteOf(CM.view));
- try{const d=await VeloraData.request("/api/v1/admin/communications/tickets/"+CM.ticket.conversation.id+"/translate",{method:"POST",body:JSON.stringify({text:text,target:document.documentElement.lang==="fa"?"en":"fa"})});
+ try{const d=await TiraltaData.request("/api/v1/admin/communications/tickets/"+CM.ticket.conversation.id+"/translate",{method:"POST",body:JSON.stringify({text:text,target:document.documentElement.lang==="fa"?"en":"fa"})});
   CM.draftTr=(d&&d.translation)||null;toast(t("cm.done.translated"));}
  catch(e){toast((e&&e.code?esc(e.code)+" · ":"")+(e&&e.message?esc(t("f3.errprefix")):""),"err");}
  CM.busy=false;f3RenderIf(cmRouteOf(CM.view));
@@ -2803,7 +2803,7 @@ function cmApproveTranslation(useIt){
 async function f9Copilot(){
  if(CM.cpSt==="loading")return;const id=CM.ticket&&CM.ticket.conversation.id;if(!id)return;
  CM.cpSt="loading";CM.cp=null;f3RenderIf(cmRouteOf(CM.view));
- try{const d=await VeloraData.request("/api/v1/admin/communications/tickets/"+id+"/copilot",{method:"POST",body:"{}"});
+ try{const d=await TiraltaData.request("/api/v1/admin/communications/tickets/"+id+"/copilot",{method:"POST",body:"{}"});
   CM.cp=(d&&d.copilot)||{available:false,error:""};CM.cpFor=id;}
  catch(e){CM.cp={available:false,error:(e&&e.message)||"copilot failed"};}
  CM.cpSt="ok";f3RenderIf(cmRouteOf(CM.view));
@@ -2815,7 +2815,7 @@ async function f9Transform(preset){
  const custom=preset==="custom"?(document.getElementById("cmCustom")||{value:""}).value.trim():"";
  if(preset==="custom"&&!custom){toast(t("cm.err.instruction"),"err");return}
  CM.cpSt="loading";f3RenderIf(cmRouteOf(CM.view));
- try{const d=await VeloraData.request("/api/v1/admin/communications/tickets/"+CM.ticket.conversation.id+"/copilot/draft",{method:"POST",body:JSON.stringify({draft:base,instruction:preset==="custom"?"":preset,custom:custom})});
+ try{const d=await TiraltaData.request("/api/v1/admin/communications/tickets/"+CM.ticket.conversation.id+"/copilot/draft",{method:"POST",body:JSON.stringify({draft:base,instruction:preset==="custom"?"":preset,custom:custom})});
   const dr=(d&&d.draft)||{};
   if(dr.available&&dr.text){CM.cp=CM.cp||{};CM.cp.suggested_reply=dr.text;CM.cp.available=true;CM.cp.provider=dr.provider;cmUseDraft();toast(t("cm.done.drafted"));}
   else toast(esc((dr&&dr.error)||t("cm.err.ai")),"err");}
@@ -2941,7 +2941,7 @@ function commClosedPage(){return commPage("closed")}
 const SC={data:null,st:"idle",err:null,busy:false};
 async function f8LoadSettings(){
  SC.st="loading";f3RenderIf("settings-config");
- try{const d=await VeloraData.request("/api/v1/admin/settings");SC.data=d||{};SC.st="ok";}
+ try{const d=await TiraltaData.request("/api/v1/admin/settings");SC.data=d||{};SC.st="ok";}
  catch(e){SC.err=e;SC.st="error";}
  f3RenderIf("settings-config");
 }
@@ -2968,7 +2968,7 @@ async function scDoSet(){
  const key="platform.default_locale",value=($("#scSel")||{}).value||"fa";
  SC.busy=true;
  try{
-  await VeloraData.request("/api/v1/admin/settings/"+key,{method:"PUT",body:{value}});
+  await TiraltaData.request("/api/v1/admin/settings/"+key,{method:"PUT",body:{value}});
   toast(t("sc.done.set"));f3CloseModal();f8LoadSettings();
  }catch(e){
   const code=e&&e.code||"";
@@ -2986,7 +2986,7 @@ async function scDoReset(){
  const key="platform.default_locale";
  SC.busy=true;
  try{
-  await VeloraData.request("/api/v1/admin/settings/"+key,{method:"DELETE"});
+  await TiraltaData.request("/api/v1/admin/settings/"+key,{method:"DELETE"});
   toast(t("sc.done.reset"));f3CloseModal();f8LoadSettings();
  }catch(e){
   const code=e&&e.code||"";
@@ -3029,14 +3029,14 @@ function settingsConfigPage(){
 const SD={data:null,st:"idle",err:null,busy:false};
 async function f8LoadDiag(){
  SD.st="loading";f3RenderIf("system-diagnostics");
- try{const d=await VeloraData.request("/api/v1/admin/system/diagnostics");SD.data=(d&&d.health)||{};SD.st="ok";}
+ try{const d=await TiraltaData.request("/api/v1/admin/system/diagnostics");SD.data=(d&&d.health)||{};SD.st="ok";}
  catch(e){SD.err=e;SD.st="error";}
  f3RenderIf("system-diagnostics");
 }
 async function sdRefresh(){
  if(SD.busy)return;
  SD.busy=true;f3RenderIf("system-diagnostics");
- try{await VeloraData.request("/api/v1/admin/system/diagnostics/refresh",{method:"POST"});await f8LoadDiag();}
+ try{await TiraltaData.request("/api/v1/admin/system/diagnostics/refresh",{method:"POST"});await f8LoadDiag();}
  catch(e){SD.err=e;SD.st="error";f3RenderIf("system-diagnostics");}
  SD.busy=false;
 }
@@ -3068,7 +3068,7 @@ function systemDiagnosticsPage(){
 const SF={data:null,st:"idle",err:null,busy:false,sel:"",enabled:false,rollout:""};
 async function f3LoadFlags(){
  SF.st="loading";f3RenderIf("system-flags");
- try{const d=await VeloraData.request("/api/v1/admin/feature-flags");SF.data=d||{};SF.st="ok";}
+ try{const d=await TiraltaData.request("/api/v1/admin/feature-flags");SF.data=d||{};SF.st="ok";}
  catch(e){SF.err=e;SF.st="error";}
  f3RenderIf("system-flags");
 }
@@ -3081,7 +3081,7 @@ async function f3FlagSave(){
  const ro=parseInt(SF.rollout,10);
  if(isNaN(ro)||ro<0||ro>100){toast("ROLLOUT_RANGE · "+t("f3.load.err"),"err");return;}
  SF.busy=true;f3RenderIf("system-flags");
- try{const d=await VeloraData.request("/api/v1/admin/feature-flags/"+encodeURIComponent(SF.sel),{method:"PATCH",body:{enabled:SF.enabled,rollout:ro}});
+ try{const d=await TiraltaData.request("/api/v1/admin/feature-flags/"+encodeURIComponent(SF.sel),{method:"PATCH",body:{enabled:SF.enabled,rollout:ro}});
   if(d&&d.flag){const fs=((SF.data||{}).flags||[]);const i=fs.findIndex(x=>x.feature===SF.sel);if(i>=0)fs[i]=d.flag;}
   toast(t("sf.done"));}
  catch(e){toast((e&&e.code?e.code+" · ":"")+t("f3.load.err"),"err");}
@@ -3126,7 +3126,7 @@ const ANAI={data:null,st:"idle",err:null,range:"30d"};
 async function f3LoadAn(k){
  const s={users:ANU,trading:ANT,ai:ANAI}[k];if(!s)return;
  s.st="loading";f3RenderIf("analytics-"+k);
- try{const d=await VeloraData.request("/api/v1/admin/analytics/"+k+"?range="+encodeURIComponent(s.range||"30d"));s.data=d||{};s.st="ok";}
+ try{const d=await TiraltaData.request("/api/v1/admin/analytics/"+k+"?range="+encodeURIComponent(s.range||"30d"));s.data=d||{};s.st="ok";}
  catch(e){s.err=e;s.st="error";}
  f3RenderIf("analytics-"+k);
 }
@@ -3192,7 +3192,7 @@ function analyticsAiPage(){
 const ANR={data:null,st:"idle",err:null};
 async function f3LoadANR(){
  ANR.st="loading";f3RenderIf("analytics-revenue");
- try{const d=await VeloraData.request("/api/v1/admin/analytics/revenue");ANR.data=d||{};ANR.st="ok";}
+ try{const d=await TiraltaData.request("/api/v1/admin/analytics/revenue");ANR.data=d||{};ANR.st="ok";}
  catch(e){ANR.err=e;ANR.st="error";}
  f3RenderIf("analytics-revenue");
 }
@@ -3223,7 +3223,7 @@ function analyticsRevenuePage(){
 const BO={data:null,st:"idle",err:null};
 async function f3LoadBO(){
  BO.st="loading";f3RenderIf("billing-overview");
- try{const d=await VeloraData.request("/api/v1/admin/billing");BO.data=d||{};BO.st="ok";}
+ try{const d=await TiraltaData.request("/api/v1/admin/billing");BO.data=d||{};BO.st="ok";}
  catch(e){BO.err=e;BO.st="error";}
  f3RenderIf("billing-overview");
 }
@@ -3378,8 +3378,8 @@ function render(){
  else{fn=()=>r.def.dynamic?user360Page(r.params.id):(PAGE_IMPL[r.def.route]?PAGE_IMPL[r.def.route]():pendingPage(r.def));lbl=t(r.def.labelKey);}
  v.innerHTML=fn();
  const g=CURRENT.def&&CURRENT.def.group&&CURRENT.def.group!==CURRENT.def.labelKey?t(CURRENT.def.group):null;
- $("#crumb").innerHTML=`<span>VELORA</span><span>›</span>${g?`<span>${esc(g)}</span><span>›</span>`:""}<b>${esc(lbl)}</b>`;
- document.title=lbl+" · VELORA ADMIN";
+ $("#crumb").innerHTML=`<span>TIRALTA</span><span>›</span>${g?`<span>${esc(g)}</span><span>›</span>`:""}<b>${esc(lbl)}</b>`;
+ document.title=lbl+" · TIRALTA ADMIN";
  renderNav();syncUserBtn();
  v.classList.remove("viewin");void v.offsetWidth;v.classList.add("viewin");
  if(focusNext){focusNext=false;focusHeading()}
@@ -3485,11 +3485,11 @@ function palRender(){const box=$("#palGroups");if(!box)return;const raw=faNorm((
  palSync()}
 
 /* --------------- user menu (real identity + EXIT ADMIN semantics) ---------------
-   Identity = the SAME authenticated session user the normal Velora dashboard
-   uses (VeloraData.getUser(): fullName/email — identical source, identical
+   Identity = the SAME authenticated session user the normal Tiralta dashboard
+   uses (TiraltaData.getUser(): fullName/email — identical source, identical
    single-letter avatar rule). No photo, no fabricated data.
    Authorization remains /admin/me + me.permissions[] exclusively. */
-function sessionUser(){try{return (window.VeloraData&&VeloraData.getUser())||{}}catch(e){return{}}}
+function sessionUser(){try{return (window.TiraltaData&&TiraltaData.getUser())||{}}catch(e){return{}}}
 function identityName(){const m=ME.user||{};return String(sessionUser().fullName||m.name||m.fullName||"").trim()}
 function identityEmail(){const m=ME.user||{};return String(sessionUser().email||m.email||"").trim()}
 /* Dashboard parity: the real dashboard avatar is the FIRST character of
@@ -3550,12 +3550,12 @@ async function boot(){
  try{const sl=localStorage.getItem("velora_locale");if(sl==="en"||sl==="fa")lang=sl}catch(e){}
  const lb=$("#langBtn");if(lb)lb.textContent=lang==="fa"?"FA/EN":"EN/FA";
  syncThemeBtn();setEnv();applyStaticI18n();render();
- if(!window.VeloraData||!window.VeloraData.request||location.protocol==="file:"){
+ if(!window.TiraltaData||!window.TiraltaData.request||location.protocol==="file:"){
   setConn("demo");bootState(t("shell.nolayer.title"),t("shell.nolayer.desc"));return}
  try{
-  const u=await VeloraData.ready();
+  const u=await TiraltaData.ready();
   if(!u){location.replace("/login");return}      /* 401/anonymous → existing app convention */
-  const d=await VeloraData.request("/api/v1/admin/me");
+  const d=await TiraltaData.request("/api/v1/admin/me");
   const m=(d&&d.me)?d.me:(d||{});
   if(m.panel===false){setConn("ready");ME.ok=true;ME.user=m;$("#view").innerHTML=pagehead(t("shell.403.title"),t("shell.403.desc"),`<span class="badge b-err">403</span>`)+empty(VI.ban,t("shell.403.title"),t("shell.403.desc"));renderNav();return}
   ME.ok=true;ME.user=m;ME.perms=new Set(m.permissions||[]);

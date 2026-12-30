@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Velora\AI\Repositories;
+namespace Tiralta\AI\Repositories;
 
 /**
  * Repository for ai_provider_quotas — hardened with atomic reservation.
