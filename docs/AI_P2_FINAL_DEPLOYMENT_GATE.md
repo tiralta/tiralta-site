@@ -13,7 +13,7 @@
 |---|---|
 | Current HEAD | `742636930ae26cb6e645e1b59137c62b79fa8943` |
 | Branch | `main` |
-| Commit subject | `Merge pull request #107 from veloratrade/feat/velora-mgmt-system` |
+| Commit subject | `Merge pull request #107 from tiralta/feat/velora-mgmt-system` |
 | Working-tree state | **DIRTY / AMBIGUOUS** — many staged + untracked Phase A–K files (see §1) |
 | Release SHA under evaluation | HEAD `7426369…` + the uncommitted Phase A–K delta (no clean commit tag) |
 | Reset/revert/rewrite performed | **none** |

@@ -1,4 +1,4 @@
-# Velora Rollback Procedure (runbook — design; no automated restore is currently wired)
+# Tiralta Rollback Procedure (runbook — design; no automated restore is currently wired)
 
 Two independent rollback domains. **Never treat one as the other.**
 

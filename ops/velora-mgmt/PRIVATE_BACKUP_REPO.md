@@ -1,4 +1,4 @@
-# Velora — Private Database-Backup Repository: Architecture & Design
+# Tiralta — Private Database-Backup Repository: Architecture & Design
 
 > Design + dry-run implementation only. This task creates **no** repository, credential,
 > release, or dump; it changes nothing in staging/production and does not merge PR #106.
@@ -8,8 +8,8 @@
 ## 1. Repository separation
 | Repo | Visibility | Contains | Never contains |
 |---|---|---|---|
-| `veloratrade/veloratrade` | **public** | app source, workflows, non-secret config | DB dumps, credentials, `.env`, backup PII |
-| `veloratrade/velora-backups` | **private** (to be created) | DB backups (release assets), metadata JSON, checksums, verification/rollback records | DB passwords, API keys, PATs, MetaApi/webhook/SMTP secrets, encryption keys, `.env`, raw credentials |
+| `tiralta/tiralta-site` | **public** | app source, workflows, non-secret config | DB dumps, credentials, `.env`, backup PII |
+| `tiralta/tiralta-backups` | **private** (to be created) | DB backups (release assets), metadata JSON, checksums, verification/rollback records | DB passwords, API keys, PATs, MetaApi/webhook/SMTP secrets, encryption keys, `.env`, raw credentials |
 
 Dumps are **never** committed to the public repo or to normal app git history.
 
@@ -158,7 +158,7 @@ Only a passed isolated restore flips state to RESTORE_VERIFIED.
   the fine-grained PAT fallback is required (documented, not assumed).
 
 ## 16. Owner setup checklist (requires human action — NOT done here)
-1. Create **private** repo `veloratrade/velora-backups` with the layout above (README + empty
+1. Create **private** repo `tiralta/tiralta-backups` with the layout above (README + empty
    `backups/staging`, `backups/production`, `verification/…`).
 2. Create a **GitHub App** (or fine-grained PAT fallback) scoped to that repo with
    contents:write + metadata:read; add secrets `BACKUP_REPO_APP_ID / _INSTALLATION_ID /
@@ -203,7 +203,7 @@ Added components (branch only):
   required, dry-run makes no writes, and production file-backup lifecycle stays separate.
 
 LIVE READ-ONLY STATUS (2026-09-02):
-- `veloratrade/velora-backups` was reported created, but the CURRENT project fine-grained PAT returns
+- `tiralta/tiralta-backups` was reported created, but the CURRENT project fine-grained PAT returns
   **HTTP 404** for it (the token can read the public app repo, 200). A fine-grained PAT/GitHub App only
   sees repos it is explicitly granted; this token predates / is not scoped to the new private repo.
 - Per the safety rule (do not guess/expand credentials), connection is therefore BLOCKED on a

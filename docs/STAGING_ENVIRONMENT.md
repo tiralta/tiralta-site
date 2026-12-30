@@ -1,4 +1,4 @@
-# VELORA — STAGING ENVIRONMENT (سند دائمی)
+# TIRALTA — STAGING ENVIRONMENT (سند دائمی)
 
 > **منبع حقیقت ساختاری (Structural Source of Truth):**
 > قبل از هر تغییر ساختاری در پروژه، علاوه بر این سند، آخرین نسخه

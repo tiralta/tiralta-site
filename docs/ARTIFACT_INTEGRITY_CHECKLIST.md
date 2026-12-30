@@ -1,4 +1,4 @@
-# VELORA — Artifact Integrity Checklist
+# TIRALTA — Artifact Integrity Checklist
 
 > **Purpose:** جلوگیری از **Artifact Drift** و تضمین سه چیز:
 > 1. artifact تولیدی از **source فعلی** ساخته شده است،
@@ -17,7 +17,7 @@
 | وضعیت | **ACTIVE** |
 | آخرین به‌روزرسانی | 2026-08-21 |
 | مالک | veloratrade (Project Owner) |
-| دامنه اعتبار | کل مخزن `veloratrade/veloratrade` و محیط‌های Staging/Production |
+| دامنه اعتبار | کل مخزن `tiralta/tiralta-site` و محیط‌های Staging/Production |
 | ارتباط | `docs/RELEASE_CHECKLIST.md` (انتشار) · `docs/QUALITY_GATE_MATRIX.md` (bug→test) |
 
 ---

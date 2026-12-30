@@ -1,4 +1,4 @@
-# Velora Environment Management System
+# Tiralta Environment Management System
 
 A reusable, environment-aware, approval-gated system for **staging** and **production**
 deployment and database management. One architecture, strict environment isolation.
@@ -32,7 +32,7 @@ deployment and database management. One architecture, strict environment isolati
   RESTORE_VERIFIED / UNVERIFIED), mutation backup gate, approval↔backup-id binding, and
   retention lifecycle (multiple history; cleanup only after success; never delete newest
   verified). See `BACKUP_POLICY.md` and `ROLLBACK.md`.
-- `private_backup_repo.py` — **PRIVATE backup repository** (`veloratrade/velora-backups`)
+- `private_backup_repo.py` — **PRIVATE backup repository** (`tiralta/tiralta-backups`)
   integration: explicit env targeting, namespacing (release-tag/asset/metadata), secret-free
   metadata builder, cross-environment contamination guards, private-repo migration gate, and
   retention over release-asset DB dumps (dumps as GitHub **Releases** assets; metadata in

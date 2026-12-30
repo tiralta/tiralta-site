@@ -1,4 +1,4 @@
-# VELORA — LOCALIZATION QUALITY GATE — TARGETED FALSE-POSITIVE FIX REPORT
+# TIRALTA — LOCALIZATION QUALITY GATE — TARGETED FALSE-POSITIVE FIX REPORT
 
 **Date:** 2026-09-04 · **Mode:** Controlled remediation of the localization quality gate so it stays accurate
 (not looser). Uncommitted working-tree change on top of the frozen release — **no commit, no push, no

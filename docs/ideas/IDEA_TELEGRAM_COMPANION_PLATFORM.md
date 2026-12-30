@@ -1,4 +1,4 @@
-# Velora Telegram Companion Platform
+# Tiralta Telegram Companion Platform
 
 **Status:** Idea / Future Candidate
 **Created:** 2026-08-25
@@ -9,10 +9,10 @@
 
 ## Summary
 
-A future Telegram-based companion layer for Velora allowing traders to capture trades faster,
+A future Telegram-based companion layer for Tiralta allowing traders to capture trades faster,
 receive notifications, and eventually interact with AI-powered journaling features.
 
-The concept is a **client surface**, not a new product: Velora's core loop stays
+The concept is a **client surface**, not a new product: Tiralta's core loop stays
 *record → analyze → improve* in the existing web application and API, while Telegram becomes a
 fast, mobile place to feed that loop and to receive what it produces. Telegram would be the **first**
 channel of a broader companion layer, not a one-off bot.

@@ -1,4 +1,4 @@
-# Velora AI P1 Implementation — Bounded Context
+# Tiralta AI P1 Implementation — Bounded Context
 
 ## Architecture Diagram (Text)
 
@@ -182,7 +182,7 @@ Cron: 0 2 * * * daily
 ## Future Scaling Triggers
 
 * **Users >10k or AI req/day >10k:** ai_requests >10GB → move to separate AI MySQL (change AIRepository::connection() to aiConnection()), add Redis for quota atomicity if needed (but keep DB fallback for cPanel)
-* **Need vector search for chat with trading data:** Add Qdrant/Pinecone for Memory module, cannot run on cPanel shared hosting → triggers separate AI service `veloratrade/velora-ai` (Python FastAPI or PHP), AIManager becomes HTTP client
+* **Need vector search for chat with trading data:** Add Qdrant/Pinecone for Memory module, cannot run on cPanel shared hosting → triggers separate AI service `tiralta/velora-ai` (Python FastAPI or PHP), AIManager becomes HTTP client
 * **Need streaming chat:** Current Response::json() calls exit, blocks streaming — need Response::stream() with SSE, requires FPM change
 * **Need GPU self-hosted model:** LocalModelProvider wrapping Ollama/Qwen2-VL 7B on RunPod/Vast.ai, cost monitoring via ai_requests.cost
 * **FPM blocking:** At 10 concurrent AI requests, FPM pool pressure → mandatory async via ai_jobs queue (P1 structure ready, just need to switch controller to createJob() instead of sync extract() for reports/analysis)

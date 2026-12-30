@@ -1,4 +1,4 @@
-# Velora Management System — Security & Threat Model
+# Tiralta Management System — Security & Threat Model
 
 Path: **GitHub Actions → environment-scoped FTP → temporary randomized PHP → HTTPS →
 `Database::connection()` → MySQL → result → probe self-deletes + FTP cleanup.**

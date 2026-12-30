@@ -1,4 +1,4 @@
-VELORA PROTECTED ROUTE AUTH + NO-STORE FIX
+TIRALTA PROTECTED ROUTE AUTH + NO-STORE FIX
 
 Extract directly into /home/piknet/public_html/.
 

@@ -16,7 +16,7 @@ Working tree contains intentional Phase A–H work (tracked modifications + untr
 
 ## 1. Information architecture (how the panel is structured)
 
-The Velora Admin Panel is a **single long page** (`/admin/index.html`) with an always-visible **left sidebar**
+The Tiralta Admin Panel is a **single long page** (`/admin/index.html`) with an always-visible **left sidebar**
 (`#veloraSidebar`) linking to platform areas and the Admin page, plus a stack of **section panels** that the
 operator scrolls through:
 

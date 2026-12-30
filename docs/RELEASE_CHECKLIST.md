@@ -1,4 +1,4 @@
-# VELORA — Permanent Release Checklist
+# TIRALTA — Permanent Release Checklist
 
 > **Usage:** run through this checklist for every Production deploy (and as smoke for Staging).
 > The **Quality Gate** (`.github/workflows/quality-gate.yml`) enforces the automated parts;

@@ -1,4 +1,4 @@
-# VELORA — Merge Review Policy (Recommendation)
+# TIRALTA — Merge Review Policy (Recommendation)
 
 **Status:** RECOMMENDATION — documentation only, no GitHub configuration changed
 **Companion to:** `05_BILINGUAL_CHECKLIST.md`, `.github/workflows/quality-gate.yml`

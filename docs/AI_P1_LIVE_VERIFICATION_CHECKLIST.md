@@ -1,4 +1,4 @@
-# Velora AI P1 Hardening — Live Verification Checklist
+# Tiralta AI P1 Hardening — Live Verification Checklist
 
 **DO NOT EXECUTE WITHOUT OWNER APPROVAL**
 **Staging-first, Production only with explicit CONFIRM-PRODUCTION-DEPLOY**

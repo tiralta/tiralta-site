@@ -1,11 +1,11 @@
-# VELORA Trade localization architecture
+# TIRALTA Trade localization architecture
 
 Version: `2026.08.13.7`  
 Updated: 2026-08-13
 
 ## 1. Non-negotiable invariants
 
-VELORA has separate pipelines for application data and presentation language:
+TIRALTA has separate pipelines for application data and presentation language:
 
 ```text
 Live API → normalization → raw application data → presentation formatting

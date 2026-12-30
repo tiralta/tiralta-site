@@ -1,8 +1,8 @@
-# VELORA — STRUCTURE COMPLIANCE CHECKLIST
+# TIRALTA — STRUCTURE COMPLIANCE CHECKLIST
 
 **Status:** DRAFT — awaiting approval before upload
 **Companion to:** `03_VELORA_PROJECT_STRUCTURE_BASELINE` (Structure.pdf)
-**Repository:** `veloratrade/veloratrade` (private)
+**Repository:** `tiralta/tiralta-site` (private)
 **Verified against live repo + production host:** 2026-08-16
 
 ---
