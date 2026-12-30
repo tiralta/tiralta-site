@@ -179,7 +179,7 @@ class SecretSafetyTests(unittest.TestCase):
 
     def test_16_public_repo_never_receives_dumps(self):
         # by construction the storage target is always the private repo; assert constant
-        self.assertEqual(pb.PRIVATE_BACKUP_REPO, "veloratrade/velora-backups")
+        self.assertEqual(pb.PRIVATE_BACKUP_REPO, "tiralta/tiralta-backups")
         m = meta("staging")
         self.assertEqual(m["storage"]["repository"], pb.PRIVATE_BACKUP_REPO)
         self.assertEqual(m["storage"]["repository_visibility"], "private")

@@ -15,7 +15,7 @@ concurrency:
 
 jobs:
   e2e:
-    if: github.repository == 'veloratrade/veloratrade'
+    if: github.repository == 'tiralta/tiralta-site'
     runs-on: ubuntu-latest
     timeout-minutes: 20
     env:

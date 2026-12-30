@@ -35,7 +35,7 @@ concurrency:
 jobs:
   overlay:
     name: backup and overlay Production private env
-    if: github.repository == 'veloratrade/veloratrade'
+    if: github.repository == 'tiralta/tiralta-site'
     runs-on: ubuntu-latest
     timeout-minutes: 25
     environment: production

@@ -19,7 +19,7 @@ import backup_repo_client as bc     # noqa: E402
 import backup_lifecycle as bl       # noqa: E402
 
 SHA = "117ab67777ab7832c1423912d4da1ab9d47d2885"
-PRIV = "veloratrade/velora-backups"
+PRIV = "tiralta/tiralta-backups"
 
 
 def fake_dump(payload=b"-- MySQL dump test fixture\nCREATE TABLE x (id int);\n"):
@@ -296,13 +296,13 @@ class HardenedIntegrationTests(unittest.TestCase):
             c.check_repository()  # mock returns full_name=velora-backups -> mismatch
 
     def test_20_repo_constant_is_hard_bound(self):
-        self.assertEqual(pb.PRIVATE_BACKUP_REPO, "veloratrade/velora-backups")
+        self.assertEqual(pb.PRIVATE_BACKUP_REPO, "tiralta/tiralta-backups")
         self.assertNotEqual(pb.PRIVATE_BACKUP_REPO, pb.PUBLIC_APP_REPO)
         # client defaults to the private repo, never the public app repo
         c = bc.Client(transport=lambda *a, **k: {"status": 200,
                       "json": {"full_name": pb.PRIVATE_BACKUP_REPO, "private": True,
                                "default_branch": "main"}})
-        self.assertEqual(c.repo, "veloratrade/velora-backups")
+        self.assertEqual(c.repo, "tiralta/tiralta-backups")
 
     def test_21_no_arbitrary_sql_surface(self):
         # The client/lifecycle must have no way to run SQL: no sql/query/exec method.
