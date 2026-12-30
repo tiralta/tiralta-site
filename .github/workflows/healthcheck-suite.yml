@@ -43,7 +43,7 @@ permissions:
 jobs:
   probe:
     name: اجرای Smoke Suite
-    if: github.repository == 'veloratrade/veloratrade'
+    if: github.repository == 'tiralta/tiralta-site'
     runs-on: ubuntu-latest
     timeout-minutes: 12
     env:

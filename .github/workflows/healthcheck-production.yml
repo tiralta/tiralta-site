@@ -48,7 +48,7 @@ jobs:
   # کل زنجیره پیش از هر درخواستی متوقف بماند.
   gate:
     name: گارد تأیید تولید
-    if: github.repository == 'veloratrade/veloratrade'
+    if: github.repository == 'tiralta/tiralta-site'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     environment: production

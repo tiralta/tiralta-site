@@ -41,7 +41,7 @@ except ImportError:  # pragma: no cover
 # --------------------------------------------------------------------------- #
 
 PUBLIC_APP_REPO = "veloratrade/veloratrade"     # public, application
-PRIVATE_BACKUP_REPO = "veloratrade/velora-backups"  # private, backups (to be created by owner)
+PRIVATE_BACKUP_REPO = "tiralta/tiralta-backups"  # private, backups (to be created by owner)
 ENVIRONMENTS = ("staging", "production")
 DB_BACKUP_TYPE = "database"
 

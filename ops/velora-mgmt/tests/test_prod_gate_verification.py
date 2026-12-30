@@ -58,7 +58,7 @@ def good_metadata(**over):
         "verification_status": bk.STATE_INTEGRITY_VERIFIED,
         "source_commit_sha": COMMIT,
         "storage": {
-            "repository": "veloratrade/velora-backups",
+            "repository": "tiralta/tiralta-backups",
             "release_tag": bid,
         },
     }
