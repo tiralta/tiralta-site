@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Velora\AI\Reports;
+namespace Tiralta\AI\Reports;
 
-use Velora\AI\DTOs\AIResponseDTO;
+use Tiralta\AI\DTOs\AIResponseDTO;
 
 /**
  * P1 placeholder — Weekly/Monthly Reports.

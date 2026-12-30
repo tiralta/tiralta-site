@@ -79,7 +79,7 @@ foreach ($subjects as $key) {
 }
 // Up to 1 identical subject is tolerated only if it is a pure brand string.
 $brandOnly = array_values(array_filter($identical, static function (string $key) use ($fa): bool {
-    $value = preg_replace('/VELORA|TRADE|[|\s·-]/u', '', (string) $fa[$key]);
+    $value = preg_replace('/TIRALTA|TRADE|[|\s·-]/u', '', (string) $fa[$key]);
     return $value !== '';
 }));
 $check(

@@ -1,9 +1,9 @@
 #!/usr/bin/env node
 /**
- * VELORA — Phase L.2 browser verification (headless Playwright/Chromium).
+ * TIRALTA — Phase L.2 browser verification (headless Playwright/Chromium).
  *
  * Loads the REAL public/assets/velora-admin-ai.js into a real browser DOM with a
- * mocked VeloraData/VeloraLocale, then verifies the state-presentation UX:
+ * mocked TiraltaData/TiraltaLocale, then verifies the state-presentation UX:
  *  - localized badge labels + role="status" for every backend status enum
  *  - machine enum never replaced by the label (kept in the technical line)
  *  - distinct visual classes (no single generic error collapse)
@@ -60,7 +60,7 @@ const FA = {
   'admin.integrations.testing': 'در حال تست…', 'admin.integrations.test': 'تست', 'admin.system.latencyMs': '{ms} میلی‌ثانیه', 'admin.system.errorCode': 'کد خطا'
 };
 
-/* Mirror the template VeloraAdminAIKeys map (single source of key literals). */
+/* Mirror the template TiraltaAdminAIKeys map (single source of key literals). */
 const K_MAP = {
   'statusDetail': 'admin.ai.statusDetail',
   'aiStatus.valid': 'admin.ai.status.valid', 'aiStatus.success': 'admin.ai.status.success',
@@ -102,7 +102,7 @@ function overviewFor(locale) {
 function harnessHtml(locale) {
   const cat = locale === 'fa' ? FA : EN;
   const dirAttr = locale === 'fa' ? 'dir="rtl" lang="fa"' : 'dir="ltr" lang="en"';
-  // Mirror the template VeloraAdminIntegrationKeys map for the integrations panel.
+  // Mirror the template TiraltaAdminIntegrationKeys map for the integrations panel.
   const IKEYS = {
     'test': 'admin.integrations.test', 'testing': 'admin.integrations.testing',
     'configured': 'admin.integrations.configured', 'notConfigured': 'admin.integrations.notConfigured',
@@ -149,9 +149,9 @@ body{max-width:100%;overflow-x:hidden}
   <div id="integrationPanel"></div><button id="integrationRefresh" type="button"></button>
 </div>
 <script>
-window.VeloraAdminAIKeys = ${JSON.stringify(K_MAP)};
-window.VeloraAdminIntegrationKeys = ${JSON.stringify(IKEYS)};
-window.VeloraLocale = {
+window.TiraltaAdminAIKeys = ${JSON.stringify(K_MAP)};
+window.TiraltaAdminIntegrationKeys = ${JSON.stringify(IKEYS)};
+window.TiraltaLocale = {
   locale: '${locale}',
   t: function(key, data) {
     var c = ${locale === 'fa' ? JSON.stringify(FA) : JSON.stringify(EN)};
@@ -169,7 +169,7 @@ function collect(html) {
   return (all + ' ' + html).toLowerCase();
 }
 window.__secretProbe = function () { return collect(document.documentElement.outerHTML); };
-window.VeloraData = {
+window.TiraltaData = {
   ready: function () { return Promise.resolve({ role: 'admin' }); },
   request: function () { return Promise.resolve(${JSON.stringify(overviewFor(locale))}); }
 };
@@ -268,11 +268,11 @@ const SECRET_RE = /(api[_ -]?key|bearer|authorization|sk-[a-z0-9]{8,}|token)[\"'
     // --- Integrations (MetaAPI / Email) delegated status badge ---
     // Inject a test result with a classified status, click the test buttons,
     // and assert the real velora-admin-integrations.js renders a localized
-    // role="status" badge via the shared VeloraStatus mapper (no fake success).
+    // role="status" badge via the shared TiraltaStatus mapper (no fake success).
     await page.evaluate(() => {
       // request() is called for both load() and test; return the integration
       // config for GET and a classified test result for the test endpoints.
-      window.VeloraData.request = function (ep) {
+      window.TiraltaData.request = function (ep) {
         if (String(ep).indexOf('/test') !== -1) {
           return Promise.resolve({ test: { status: 'INVALID_CREDENTIAL' } });
         }

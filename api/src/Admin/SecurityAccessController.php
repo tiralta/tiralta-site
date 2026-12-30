@@ -2,15 +2,15 @@
 
 declare(strict_types=1);
 
-namespace Velora\Admin;
+namespace Tiralta\Admin;
 
 use PDO;
-use Velora\Auth\Role;
-use Velora\Core\Database;
-use Velora\Core\Exceptions\ValidationException;
-use Velora\Core\Request;
-use Velora\Core\Response;
-use Velora\Auth\AuthEventRepository;
+use Tiralta\Auth\Role;
+use Tiralta\Core\Database;
+use Tiralta\Core\Exceptions\ValidationException;
+use Tiralta\Core\Request;
+use Tiralta\Core\Response;
+use Tiralta\Auth\AuthEventRepository;
 
 /**
  * Phase 6 — GLOBAL signup history/clusters + global login history for the

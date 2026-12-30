@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Velora\AI\Jobs;
+namespace Tiralta\AI\Jobs;
 
 /**
  * P1 placeholder — Async AI jobs (no Redis, DB queue like metaapi_sync_worker).

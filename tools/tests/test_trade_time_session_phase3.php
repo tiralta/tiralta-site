@@ -48,12 +48,12 @@ file_put_contents($root . '/config/velora.env', implode("\n", [
 
 require dirname(__DIR__, 2) . '/api/src/bootstrap.php';
 
-use Velora\Trades\JalaliCalendar;
-use Velora\Trades\SessionWindow;
-use Velora\Trades\TradingSessionEngine;
-use Velora\Trades\TradeDisplayService;
-use Velora\Core\Database;
-use Velora\Trades\TradeService;
+use Tiralta\Trades\JalaliCalendar;
+use Tiralta\Trades\SessionWindow;
+use Tiralta\Trades\TradingSessionEngine;
+use Tiralta\Trades\TradeDisplayService;
+use Tiralta\Core\Database;
+use Tiralta\Trades\TradeService;
 
 // ---------- JalaliCalendar ----------
 [$jy, $jm, $jd] = JalaliCalendar::gregorianToJalali(2026, 8, 31);

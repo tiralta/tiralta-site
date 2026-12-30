@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""VELORA catalog alignment reporter (shadow mode, read-only).
+"""TIRALTA catalog alignment reporter (shadow mode, read-only).
 
 The reporter joins translation-key references from canonical templates to the
 central Persian and English catalogs. It never reads locale-specific source
@@ -40,7 +40,7 @@ I18N_KEY_ATTRIBUTES = {
 KEY_PATTERN = re.compile(r"^[a-zA-Z0-9_.-]+$")
 PLACEHOLDER_PATTERN = re.compile(r"\{([a-zA-Z0-9_]+)\}")
 CALL_PATTERN = re.compile(
-    r"\b(?:VeloraLocale\.)?(?:t|tr|errorMessage)\(\s*"
+    r"\b(?:TiraltaLocale\.)?(?:t|tr|errorMessage)\(\s*"
     r"(?:[^,()'\"]+\s*,\s*)?"
     r"(['\"])([a-zA-Z0-9_.-]+)\1"
 )

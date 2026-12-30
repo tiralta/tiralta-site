@@ -20,19 +20,19 @@ if (PHP_SAPI !== 'cli') {
  * never fall back to binary floating point when ext-bcmath is unavailable or
  * incomplete on a host.
  */
-$veloraRequiredBcmathFunctions = ['bcadd', 'bcsub', 'bcmul', 'bcdiv', 'bccomp'];
-$veloraMissingBcmathFunctions = array_values(array_filter(
-    $veloraRequiredBcmathFunctions,
+$tiraltaRequiredBcmathFunctions = ['bcadd', 'bcsub', 'bcmul', 'bcdiv', 'bccomp'];
+$tiraltaMissingBcmathFunctions = array_values(array_filter(
+    $tiraltaRequiredBcmathFunctions,
     static fn (string $function): bool => !function_exists($function),
 ));
-if (!extension_loaded('bcmath') || $veloraMissingBcmathFunctions !== []) {
-    $veloraStartupError = 'VELORA startup refused: ext-bcmath with bcadd, bcsub, bcmul, bcdiv, and bccomp is required for exact decimal arithmetic.';
+if (!extension_loaded('bcmath') || $tiraltaMissingBcmathFunctions !== []) {
+    $tiraltaStartupError = 'TIRALTA startup refused: ext-bcmath with bcadd, bcsub, bcmul, bcdiv, and bccomp is required for exact decimal arithmetic.';
     if (PHP_SAPI === 'cli') {
-        fwrite(STDERR, $veloraStartupError . PHP_EOL);
+        fwrite(STDERR, $tiraltaStartupError . PHP_EOL);
         exit(1);
     }
 
-    error_log($veloraStartupError);
+    error_log($tiraltaStartupError);
     http_response_code(503);
     if (!headers_sent()) {
         header('Content-Type: application/json; charset=utf-8');
@@ -46,14 +46,14 @@ if (!extension_loaded('bcmath') || $veloraMissingBcmathFunctions !== []) {
     ], JSON_UNESCAPED_SLASHES);
     exit(1);
 }
-unset($veloraRequiredBcmathFunctions, $veloraMissingBcmathFunctions);
+unset($tiraltaRequiredBcmathFunctions, $tiraltaMissingBcmathFunctions);
 
 /**
- * PSR-4 style autoloader for the Velora\ namespace.
+ * PSR-4 style autoloader for the Tiralta\ namespace.
  * Dependency-free — no Composer required (works on any cPanel host).
  */
 spl_autoload_register(static function (string $class): void {
-    $prefix = 'Velora\\';
+    $prefix = 'Tiralta\\';
     if (!str_starts_with($class, $prefix)) {
         return;
     }
@@ -68,13 +68,13 @@ spl_autoload_register(static function (string $class): void {
 
 // Global exception handler → standardized JSON error contract.
 set_exception_handler(static function (\Throwable $e): void {
-    $isApi = $e instanceof \Velora\Core\Exceptions\ApiException;
+    $isApi = $e instanceof \Tiralta\Core\Exceptions\ApiException;
 
     // Phase D — best-effort structured ERROR log (never a secret; fail-open).
     try {
-        $req = \Velora\Core\Request::fromGlobals();
+        $req = \Tiralta\Core\Request::fromGlobals();
         $ctx = $req->contextId();
-        \Velora\Core\SystemLogRepository::recordIfAvailable(
+        \Tiralta\Core\SystemLogRepository::recordIfAvailable(
             'ERROR',
             'api',
             'Unhandled exception: ' . $e->getMessage(),
@@ -93,7 +93,7 @@ set_exception_handler(static function (\Throwable $e): void {
     $code = $isApi ? $e->errorCode() : 'INTERNAL_ERROR';
     $details = $isApi ? $e->details() : null;
 
-    if (!$isApi && \Velora\Core\Config::get('app_debug', false)) {
+    if (!$isApi && \Tiralta\Core\Config::get('app_debug', false)) {
         $message = $e->getMessage();
         $details = [
             'file' => $e->getFile(),
@@ -103,5 +103,5 @@ set_exception_handler(static function (\Throwable $e): void {
 
     $messageKey = $isApi ? $e->messageKey() : 'errors.http.500';
     $params = $isApi ? $e->params() : [];
-    \Velora\Core\Response::error($message, $status, $code, $details, $messageKey, $params);
+    \Tiralta\Core\Response::error($message, $status, $code, $details, $messageKey, $params);
 });

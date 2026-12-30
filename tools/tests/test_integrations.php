@@ -160,15 +160,15 @@ if (!is_file($ROOT . '/config/velora.env')) {
 ini_set('error_log', $ROOT . '/logs/php-error.log');
 require dirname(__DIR__, 2) . '/api/src/bootstrap.php';
 
-use Velora\Admin\IntegrationsController;
-use Velora\Admin\IntegrationConnectivityProbe;
-use Velora\Admin\AdminAuditLogRepository;
-use Velora\Auth\AuthMiddleware;
-use Velora\Auth\Role;
-use Velora\Core\Request;
-use Velora\Core\IntegrationConfigResolver;
-use Velora\Core\SecureCredentialStore;
-use Velora\Accounts\MetaApiService;
+use Tiralta\Admin\IntegrationsController;
+use Tiralta\Admin\IntegrationConnectivityProbe;
+use Tiralta\Admin\AdminAuditLogRepository;
+use Tiralta\Auth\AuthMiddleware;
+use Tiralta\Auth\Role;
+use Tiralta\Core\Request;
+use Tiralta\Core\IntegrationConfigResolver;
+use Tiralta\Core\SecureCredentialStore;
+use Tiralta\Accounts\MetaApiService;
 
 $pdo = new PDO('sqlite:' . $ROOT . '/data/velora.sqlite');
 $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
@@ -212,8 +212,8 @@ switch ($case) {
         (new IntegrationsController())->updateMetaApi(mkRequest('/api/v1/admin/integrations/metaapi', ['token' => $MTOKEN, 'webhook_secret' => $MWS, 'base_url' => 'https://mt-provisioning-api-v1.london.agiliumtrade.ai'], 'super_admin', 5)); break;
 
     case 'email_write_super':
-        AuthMiddleware::requirePermission(Role::P_INTEGRATIONS_MANAGE)(mkRequest('/api/v1/admin/integrations/email', ['driver' => 'resend', 'from' => 'no-reply@veloratrade.ir', 'from_name' => 'VELORA', 'resend_api_key' => $RESEND], 'super_admin', 5));
-        (new IntegrationsController())->updateEmail(mkRequest('/api/v1/admin/integrations/email', ['driver' => 'resend', 'from' => 'no-reply@veloratrade.ir', 'from_name' => 'VELORA', 'resend_api_key' => $RESEND], 'super_admin', 5)); break;
+        AuthMiddleware::requirePermission(Role::P_INTEGRATIONS_MANAGE)(mkRequest('/api/v1/admin/integrations/email', ['driver' => 'resend', 'from' => 'no-reply@veloratrade.ir', 'from_name' => 'TIRALTA', 'resend_api_key' => $RESEND], 'super_admin', 5));
+        (new IntegrationsController())->updateEmail(mkRequest('/api/v1/admin/integrations/email', ['driver' => 'resend', 'from' => 'no-reply@veloratrade.ir', 'from_name' => 'TIRALTA', 'resend_api_key' => $RESEND], 'super_admin', 5)); break;
 
     // ---- Secret hygiene ----
     case 'read_super_after_write':
@@ -240,16 +240,16 @@ switch ($case) {
 
     // ---- Validation ----
     case 'bad_driver':
-        try { (new IntegrationsController())->updateEmail(mkRequest('/api/v1/admin/integrations/email', ['driver' => 'webhook'], 'super_admin', 5)); } catch (\Throwable $e) { echo json_encode(['code' => $e instanceof \Velora\Core\Exceptions\ApiException ? $e->errorCode() : 'X', 'cls' => get_class($e), 'msg' => $e->getMessage()]); } break;
+        try { (new IntegrationsController())->updateEmail(mkRequest('/api/v1/admin/integrations/email', ['driver' => 'webhook'], 'super_admin', 5)); } catch (\Throwable $e) { echo json_encode(['code' => $e instanceof \Tiralta\Core\Exceptions\ApiException ? $e->errorCode() : 'X', 'cls' => get_class($e), 'msg' => $e->getMessage()]); } break;
 
     case 'bad_from_email':
-        try { (new IntegrationsController())->updateEmail(mkRequest('/api/v1/admin/integrations/email', ['from' => 'not-an-email'], 'super_admin', 5)); } catch (\Throwable $e) { echo json_encode(['code' => $e instanceof \Velora\Core\Exceptions\ApiException ? $e->errorCode() : 'X', 'msg' => $e->getMessage()]); } break;
+        try { (new IntegrationsController())->updateEmail(mkRequest('/api/v1/admin/integrations/email', ['from' => 'not-an-email'], 'super_admin', 5)); } catch (\Throwable $e) { echo json_encode(['code' => $e instanceof \Tiralta\Core\Exceptions\ApiException ? $e->errorCode() : 'X', 'msg' => $e->getMessage()]); } break;
 
     case 'bad_endpoint':
-        try { (new IntegrationsController())->updateMetaApi(mkRequest('/api/v1/admin/integrations/metaapi', ['base_url' => 'http://127.0.0.1/create'], 'super_admin', 5)); } catch (\Throwable $e) { echo json_encode(['code' => $e instanceof \Velora\Core\Exceptions\ApiException ? $e->errorCode() : 'X', 'msg' => $e->getMessage()]); } break;
+        try { (new IntegrationsController())->updateMetaApi(mkRequest('/api/v1/admin/integrations/metaapi', ['base_url' => 'http://127.0.0.1/create'], 'super_admin', 5)); } catch (\Throwable $e) { echo json_encode(['code' => $e instanceof \Tiralta\Core\Exceptions\ApiException ? $e->errorCode() : 'X', 'msg' => $e->getMessage()]); } break;
 
     case 'bad_port':
-        try { (new IntegrationsController())->updateEmail(mkRequest('/api/v1/admin/integrations/email', ['smtp_port' => '999999'], 'super_admin', 5)); } catch (\Throwable $e) { echo json_encode(['code' => $e instanceof \Velora\Core\Exceptions\ApiException ? $e->errorCode() : 'X', 'msg' => $e->getMessage()]); } break;
+        try { (new IntegrationsController())->updateEmail(mkRequest('/api/v1/admin/integrations/email', ['smtp_port' => '999999'], 'super_admin', 5)); } catch (\Throwable $e) { echo json_encode(['code' => $e instanceof \Tiralta\Core\Exceptions\ApiException ? $e->errorCode() : 'X', 'msg' => $e->getMessage()]); } break;
 
     // ---- Connectivity (injected transport) ----
     // Each probe child seeds its own state (fresh process) so the result is
@@ -274,17 +274,17 @@ switch ($case) {
         echo json_encode((new IntegrationConnectivityProbe(new FakeHttp(200)))->metaApi()); break;
 
     case 'probe_email_success':
-        (new \Velora\Core\IntegrationSettingsRepository())->set(IntegrationConfigResolver::SETTING_MAIL_DRIVER, 'resend');
+        (new \Tiralta\Core\IntegrationSettingsRepository())->set(IntegrationConfigResolver::SETTING_MAIL_DRIVER, 'resend');
         SecureCredentialStore::encryptWrite(IntegrationConfigResolver::SECRET_RESEND_API_KEY, $RESEND);
         echo json_encode((new IntegrationConnectivityProbe(new FakeHttp(200)))->email()); break;
 
     case 'probe_email_authfail':
-        (new \Velora\Core\IntegrationSettingsRepository())->set(IntegrationConfigResolver::SETTING_MAIL_DRIVER, 'resend');
+        (new \Tiralta\Core\IntegrationSettingsRepository())->set(IntegrationConfigResolver::SETTING_MAIL_DRIVER, 'resend');
         SecureCredentialStore::encryptWrite(IntegrationConfigResolver::SECRET_RESEND_API_KEY, $RESEND);
         echo json_encode((new IntegrationConnectivityProbe(new FakeHttp(401)))->email()); break;
 
     case 'probe_email_notconfigured':
-        (new \Velora\Core\IntegrationSettingsRepository())->set(IntegrationConfigResolver::SETTING_MAIL_DRIVER, 'resend');
+        (new \Tiralta\Core\IntegrationSettingsRepository())->set(IntegrationConfigResolver::SETTING_MAIL_DRIVER, 'resend');
         SecureCredentialStore::encryptDelete(IntegrationConfigResolver::SECRET_RESEND_API_KEY);
         echo json_encode((new IntegrationConnectivityProbe(new FakeHttp(200)))->email()); break;
 

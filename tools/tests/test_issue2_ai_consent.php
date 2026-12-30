@@ -84,8 +84,8 @@ if (!in_array(getenv('VELORA_TEST_CHILD'), ['1', 'true'], true)) {
     echo "== Profile UI wiring ==\n";
     $html = (string) file_get_contents(dirname(__DIR__, 2) . '/profile/index.html');
     check(strpos($html, 'id="aiConsentToggle"') !== false && strpos($html, 'role="switch"') !== false, 'toggle present with switch semantics');
-    check(strpos($html, " VeloraData.request('/api/v1/auth/me/preferences'") !== false, 'saves through the existing preferences API');
-    check(substr_count($html, "VeloraData.request('/api/v1/auth/me')") >= 2, 're-fetches /auth/me after mutation (no optimistic state)');
+    check(strpos($html, " TiraltaData.request('/api/v1/auth/me/preferences'") !== false, 'saves through the existing preferences API');
+    check(substr_count($html, "TiraltaData.request('/api/v1/auth/me')") >= 2, 're-fetches /auth/me after mutation (no optimistic state)');
     check(strpos($html, 'renderAiConsent(typeof (me.user || {}).aiConsent') !== false, 'rendering uses ONLY the re-fetched server value');
     check(strpos($html, "t('profile.aiConsent.error')") !== false, 'API errors surface (no fake success)');
     $en = json_decode((string) file_get_contents(dirname(__DIR__, 2) . '/public/locales/en.json'), true)['messages'];
@@ -144,15 +144,15 @@ if (!is_file($ROOT . '/config/velora.env')) {
 }
 require dirname(__DIR__, 2) . '/api/src/bootstrap.php';
 
-use Velora\AI\Services\AIManager;
-use Velora\AI\DTOs\AIResponseDTO;
-use Velora\AI\Extraction\ExtractedTradeData;
-use Velora\AI\Providers\AIProviderInterface;
-use Velora\AI\Repositories\UserAIConsentRepository;
-use Velora\AI\Services\FeatureRouter;
-use Velora\Auth\AuthController;
-use Velora\Core\Database;
-use Velora\Core\Request;
+use Tiralta\AI\Services\AIManager;
+use Tiralta\AI\DTOs\AIResponseDTO;
+use Tiralta\AI\Extraction\ExtractedTradeData;
+use Tiralta\AI\Providers\AIProviderInterface;
+use Tiralta\AI\Repositories\UserAIConsentRepository;
+use Tiralta\AI\Services\FeatureRouter;
+use Tiralta\Auth\AuthController;
+use Tiralta\Core\Database;
+use Tiralta\Core\Request;
 
 $pdo = new PDO('sqlite:' . $ROOT . '/data/velora.sqlite');
 $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
@@ -202,7 +202,7 @@ switch ($case) {
             $manager = new AIManager(providers: [$repo], router: $router);
             $manager->extract('image', microtime(true) + 5, $USER_ID);
             echo json_encode(['status' => 'error', 'error' => ['code' => 'NOT_BLOCKED']]);
-        } catch (\Velora\AI\Exceptions\AIConsentRequiredException $e) {
+        } catch (\Tiralta\AI\Exceptions\AIConsentRequiredException $e) {
             http_response_code(403);
             echo json_encode(['status' => 'error', 'error' => ['code' => $e->errorCode()]]);
         } catch (\Throwable $dbg) {

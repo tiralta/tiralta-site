@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace Velora\AI\Transports;
+namespace Tiralta\AI\Transports;
 
-use Velora\AI\Exceptions\AIProviderException;
-use Velora\AI\Exceptions\AIQuotaExhaustedException;
-use Velora\AI\Exceptions\AITimeoutException;
-use Velora\AI\Exceptions\AIValidationException;
-use Velora\Core\Config;
+use Tiralta\AI\Exceptions\AIProviderException;
+use Tiralta\AI\Exceptions\AIQuotaExhaustedException;
+use Tiralta\AI\Exceptions\AITimeoutException;
+use Tiralta\AI\Exceptions\AIValidationException;
+use Tiralta\Core\Config;
 
 /**
  * Direct HTTPS transport to Google Generative Language API.

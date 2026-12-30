@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Velora\AI\Providers;
+namespace Tiralta\AI\Providers;
 
 /**
  * Provider capabilities constants — for future extensibility.

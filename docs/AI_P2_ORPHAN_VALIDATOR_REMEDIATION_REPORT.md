@@ -106,10 +106,10 @@ They are *release-introduced*, **not** pre-existing baseline debt. Condition 1
 ### Runtime-reference evidence (no credible consumer)
 
 * `aT('status')` / `aT('latency')` in `admin/index.html:2431` resolve through
-  `aK(stem) → window.VeloraAdminAnalyticsKeys[stem]` to
+  `aK(stem) → window.TiraltaAdminAnalyticsKeys[stem]` to
   `admin.analytics.status` / `admin.analytics.latency` — **not** the
   `admin.integrations.*` keys.
-* `window.VeloraAdminIntegrationsKeys` declares `saved`/`cleared` but **not**
+* `window.TiraltaAdminIntegrationsKeys` declares `saved`/`cleared` but **not**
   `smtpKey`, `status`, `latency`.
 * The relay K-map declares `relay.{title,subtitle,url,token,status,configured,
   notConfigured,urlConfigured,tokenConfigured,host,save,clear,maskedToken}` —

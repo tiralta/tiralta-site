@@ -60,14 +60,14 @@ try {
     unset($_SERVER['HTTP_X_FORWARDED_FOR']);
 
     for ($i = 1; $i <= 3; $i++) {
-        Velora\Core\RateLimiter::hit('test-login', 3, 60);
+        Tiralta\Core\RateLimiter::hit('test-login', 3, 60);
     }
     $expect(true, 'first 3 hits within the window must pass');
 
     $blocked = null;
     try {
-        Velora\Core\RateLimiter::hit('test-login', 3, 60);
-    } catch (Velora\Core\Exceptions\ApiException $e) {
+        Tiralta\Core\RateLimiter::hit('test-login', 3, 60);
+    } catch (Tiralta\Core\Exceptions\ApiException $e) {
         $blocked = $e;
     }
     $expect($blocked !== null, 'the 4th hit beyond maxAttempts must be rejected');
@@ -79,12 +79,12 @@ try {
     );
 
     // Bucket isolation: a different action is not affected.
-    Velora\Core\RateLimiter::hit('test-register', 3, 60);
+    Tiralta\Core\RateLimiter::hit('test-register', 3, 60);
     $expect(true, 'a different bucket must not inherit the exhausted counter');
 
     // IP isolation: the same bucket from another IP is not affected.
     $_SERVER['REMOTE_ADDR'] = '198.51.100.8';
-    Velora\Core\RateLimiter::hit('test-login', 3, 60);
+    Tiralta\Core\RateLimiter::hit('test-login', 3, 60);
     $expect(true, 'a different client IP must not inherit the exhausted counter');
 
     // Spoof guard: untrusted X-Forwarded-For must NOT bypass the limit.
@@ -92,8 +92,8 @@ try {
     $_SERVER['HTTP_X_FORWARDED_FOR'] = '203.0.113.99';
     $spoofBlocked = null;
     try {
-        Velora\Core\RateLimiter::hit('test-login', 3, 60);
-    } catch (Velora\Core\Exceptions\ApiException $e) {
+        Tiralta\Core\RateLimiter::hit('test-login', 3, 60);
+    } catch (Tiralta\Core\Exceptions\ApiException $e) {
         $spoofBlocked = $e;
     }
     $expect(

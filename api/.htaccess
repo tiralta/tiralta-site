@@ -1,4 +1,4 @@
-# VELORA API hardening
+# TIRALTA API hardening
 # Public API requests should go through index.php. Sensitive files, dotfiles,
 # storage logs, installers and diagnostic helpers must never be served directly.
 

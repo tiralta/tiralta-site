@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Velora\AI\DTOs;
+namespace Tiralta\AI\DTOs;
 
 /**
  * Generic AI request DTO — used by all future AI features.
- * Follows existing Velora DTO patterns.
+ * Follows existing Tiralta DTO patterns.
  */
 final class AIRequestDTO
 {

@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Velora\AI\Repositories;
+namespace Tiralta\AI\Repositories;
 
-use Velora\AI\Providers\CredentialStatus;
-use Velora\AI\Providers\VerificationResult;
+use Tiralta\AI\Providers\CredentialStatus;
+use Tiralta\AI\Providers\VerificationResult;
 
 /**
  * Safe credential METADATA persistence (ai_provider_credentials).

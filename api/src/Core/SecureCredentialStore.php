@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Velora\Core;
+namespace Tiralta\Core;
 
 use RuntimeException;
 
@@ -38,11 +38,11 @@ final class SecureCredentialStore
     public static function manageableKeys(): array
     {
         $keys = [];
-        foreach (\Velora\AI\Services\ProviderCatalog::providerNames() as $name) {
-            foreach (\Velora\AI\Services\ProviderCatalog::credentialKeys($name) as $key) {
+        foreach (\Tiralta\AI\Services\ProviderCatalog::providerNames() as $name) {
+            foreach (\Tiralta\AI\Services\ProviderCatalog::credentialKeys($name) as $key) {
                 $keys[] = $key;
             }
-            foreach (\Velora\AI\Services\ProviderCatalog::relayKeys($name) as $key) {
+            foreach (\Tiralta\AI\Services\ProviderCatalog::relayKeys($name) as $key) {
                 $keys[] = $key;
             }
         }
@@ -60,10 +60,10 @@ final class SecureCredentialStore
     public static function integrationSecretKeys(): array
     {
         return [
-            \Velora\Core\IntegrationConfigResolver::SECRET_METAAPI_TOKEN,
-            \Velora\Core\IntegrationConfigResolver::SECRET_METAAPI_WEBHOOK,
-            \Velora\Core\IntegrationConfigResolver::SECRET_RESEND_API_KEY,
-            \Velora\Core\IntegrationConfigResolver::SECRET_SMTP_PASSWORD,
+            \Tiralta\Core\IntegrationConfigResolver::SECRET_METAAPI_TOKEN,
+            \Tiralta\Core\IntegrationConfigResolver::SECRET_METAAPI_WEBHOOK,
+            \Tiralta\Core\IntegrationConfigResolver::SECRET_RESEND_API_KEY,
+            \Tiralta\Core\IntegrationConfigResolver::SECRET_SMTP_PASSWORD,
         ];
     }
 
@@ -137,7 +137,7 @@ final class SecureCredentialStore
             || preg_match('/[\r\n\0]/', $value) === 1) {
             throw new RuntimeException('Credential value rejected by format validation.');
         }
-        $payload = \Velora\Core\Crypto::encrypt($value);
+        $payload = \Tiralta\Core\Crypto::encrypt($value);
         self::mutateSecrets(static fn (array $s): array => [...$s, $key => $payload]);
         Config::clearCache();
         return true;
@@ -169,7 +169,7 @@ final class SecureCredentialStore
             return '';
         }
         try {
-            return \Velora\Core\Crypto::decrypt($payload);
+            return \Tiralta\Core\Crypto::decrypt($payload);
         } catch (\Throwable $e) {
             return '';
         }

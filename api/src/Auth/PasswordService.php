@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Velora\Auth;
+namespace Tiralta\Auth;
 
-use Velora\Core\Config;
-use Velora\Core\Exceptions\ValidationException;
-use Velora\Core\NotificationService;
+use Tiralta\Core\Config;
+use Tiralta\Core\Exceptions\ValidationException;
+use Tiralta\Core\NotificationService;
 
 /**
  * مدیریت رمز عبور:
@@ -137,7 +137,7 @@ final class PasswordService
         // مصرف توکن و تغییر هش باید اتمیک باشند. نسخه قبلی پس از تغییر رمز، متد
         // ناموجود markUsed() را صدا می‌زد و با HTTP 500 خارج می‌شد؛ در نتیجه رمز
         // عوض می‌شد ولی پاسخ شکست می‌خورد. consume() قرارداد واقعی repository است.
-        \Velora\Core\Database::transaction(function () use ($reset, $tokenHash, $newPassword, $user): void {
+        \Tiralta\Core\Database::transaction(function () use ($reset, $tokenHash, $newPassword, $user): void {
             if (!$this->resets->consume((int) $reset['id'], $tokenHash)) {
                 throw new ValidationException(
                     'لینک بازیابی نامعتبر است یا قبلاً استفاده شده است.',
@@ -152,7 +152,7 @@ final class PasswordService
             // for those accounts (regular resets are unaffected — their users
             // are already verified by definition of forgot-password).
             if ((string) $user['password_hash'] === '') {
-                $stmt = \Velora\Core\Database::connection()->prepare(
+                $stmt = \Tiralta\Core\Database::connection()->prepare(
                     'UPDATE users SET email_verified_at = CURRENT_TIMESTAMP WHERE id = :id AND email_verified_at IS NULL'
                 );
                 $stmt->execute(['id' => (int) $reset['user_id']]);
@@ -182,7 +182,7 @@ final class PasswordService
         $hash = password_hash($newPassword, PASSWORD_BCRYPT, ['cost' => $cost]);
 
         // NOW() is MySQL-only; bind the timestamp so SQLite deployments work too.
-        $stmt = \Velora\Core\Database::connection()->prepare(
+        $stmt = \Tiralta\Core\Database::connection()->prepare(
             'UPDATE users SET password_hash = :hash, updated_at = :now WHERE id = :id'
         );
         $stmt->execute([

@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Velora\AI\Services;
+namespace Tiralta\AI\Services;
 
-use Velora\AI\Providers\GeminiCredentialVerifier;
-use Velora\AI\Providers\ProviderVerifierInterface;
-use Velora\AI\Providers\VerificationResult;
+use Tiralta\AI\Providers\GeminiCredentialVerifier;
+use Tiralta\AI\Providers\ProviderVerifierInterface;
+use Tiralta\AI\Providers\VerificationResult;
 
 /**
  * Maps a registered provider to its verification implementation.

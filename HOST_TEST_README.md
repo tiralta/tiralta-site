@@ -1,6 +1,6 @@
-# VELORA v0.2 — Host Test Root Extract Package
+# TIRALTA v0.2 — Host Test Root Extract Package
 
-Extract this ZIP **directly into the existing Velora project root on your host**. There is no `application/`, `required-host-files/`, or `migration/` wrapper directory.
+Extract this ZIP **directly into the existing Tiralta project root on your host**. There is no `application/`, `required-host-files/`, or `migration/` wrapper directory.
 
 The paths in this archive are already the real project paths, for example:
 

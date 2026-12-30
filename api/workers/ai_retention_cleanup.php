@@ -20,8 +20,8 @@ if (PHP_SAPI !== 'cli') {
 
 require dirname(__DIR__) . '/src/bootstrap.php';
 
-use Velora\Core\Config;
-use Velora\Core\Database;
+use Tiralta\Core\Config;
+use Tiralta\Core\Database;
 
 $dryRun = in_array('--dry-run', $argv, true);
 $execute = in_array('--execute', $argv, true);
@@ -37,7 +37,7 @@ $retentionDays = max(7, min(365, $retentionDays));
 try {
     $pdo = Database::connection();
     $driver = $pdo->getAttribute(PDO::ATTR_DRIVER_NAME);
-    echo "[VELORA AI RETENTION] Driver: $driver, Retention: $retentionDays days, Mode: " . ($dryRun ? 'DRY-RUN' : 'EXECUTE') . "\n";
+    echo "[TIRALTA AI RETENTION] Driver: $driver, Retention: $retentionDays days, Mode: " . ($dryRun ? 'DRY-RUN' : 'EXECUTE') . "\n";
 
     $cutoff = gmdate('Y-m-d H:i:s', time() - $retentionDays * 86400);
     echo "Cutoff: $cutoff\n";
@@ -127,7 +127,7 @@ try {
     echo "RESULT: Deleted $deletedTotal rows, preserved aggregated stats.\n";
     exit(0);
 } catch (Throwable $e) {
-    fwrite(STDERR, "[VELORA AI RETENTION] FAILED: " . $e->getMessage() . "\n");
+    fwrite(STDERR, "[TIRALTA AI RETENTION] FAILED: " . $e->getMessage() . "\n");
     error_log('[VELORA_AI_RETENTION] failed: ' . $e->getMessage());
     exit(1);
 }

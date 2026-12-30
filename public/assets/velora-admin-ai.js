@@ -1,5 +1,5 @@
 /*
- * Velora — admin AI settings panel.
+ * Tiralta — admin AI settings panel.
  *
  * Contract (mission rules):
  *  - state comes ONLY from GET /api/v1/admin/ai/overview (authoritative backend);
@@ -15,16 +15,16 @@
   var BASE = '/api/v1/admin/ai';
   var overview = null;
 
-  /* i18n keys live in ONE place: the inline VeloraAdminAIKeys map in
+  /* i18n keys live in ONE place: the inline TiraltaAdminAIKeys map in
    * admin/index.html (canonical pattern — keys must appear in the template
    * so the feature-chunk planner covers them). */
   function K(stem) {
-    var map = global.VeloraAdminAIKeys || {};
+    var map = global.TiraltaAdminAIKeys || {};
     return map[stem] || '';
   }
 
   function t(key) {
-    try { return global.VeloraLocale.t(key); } catch (e) { return key; }
+    try { return global.TiraltaLocale.t(key); } catch (e) { return key; }
   }
   function $(id) { return document.getElementById(id); }
   function el(tag, cls, text) {
@@ -36,7 +36,7 @@
   function txt(node, value) { node.textContent = value === null || value === undefined ? '—' : String(value); return node; }
 
   function request(path, options) {
-    return global.VeloraData.request(path, options || {});
+    return global.TiraltaData.request(path, options || {});
   }
 
   function showError(message) {
@@ -50,7 +50,7 @@
   /* ------------------------------------------------------------ status UX (Phase L.2)
      Single-authoritative presentation map: backend machine enum -> localized
      label key + visual class. The machine enum is NEVER replaced by the label
-     (it stays in the technical line below); VeloraLocale.t() resolves the key
+     (it stays in the technical line below); TiraltaLocale.t() resolves the key
      so FA/EN text is fully catalog-driven. Unmapped enums fall back to the raw
      machine value (never a fabricated label). Both the AI panel and the
      Integrations panel consume these helpers. */
@@ -72,7 +72,7 @@
   }
   ensureStatusCss();
 
-  /* Enum -> K-map stem (the template VeloraAdminAIKeys map is the single source
+  /* Enum -> K-map stem (the template TiraltaAdminAIKeys map is the single source
      of the key literal; K() resolves stem -> full catalog key -> localized text). */
   var STATUS_MAP = {
     'VALID': 'aiStatus.valid',
@@ -120,7 +120,7 @@
   }
   function statusCls(status) { var e = statusMeta(status); return e ? e[1] : 'velora-st-muted'; }
   /* Expose for the Integrations panel (single source). */
-  global.VeloraStatus = { meta: statusMeta, label: statusLabel, cls: statusCls };
+  global.TiraltaStatus = { meta: statusMeta, label: statusLabel, cls: statusCls };
 
   /* ---------------------------------------------------------------- data */
 
@@ -233,7 +233,7 @@
 
       if (entry.quota && typeof entry.quota.quotaLimit === 'number' && entry.quota.quotaLimit > 0) {
         var used = typeof entry.quota.dailyUsed === 'number' ? entry.quota.dailyUsed : 0;
-        // quota.source==='internal' => Velora internal budget, NOT provider-reported.
+        // quota.source==='internal' => Tiralta internal budget, NOT provider-reported.
         var quotaLabel = (entry.quota.source === 'internal') ? t(K('quotaInternal')) : t(K('quota'));
         var quotaText = quotaLabel + ': ' + used + '/' + entry.quota.quotaLimit;
         row.appendChild(el('span', 'ai-badge ai-muted', quotaText));
@@ -640,8 +640,8 @@
   /* --------------------------------------------------------------- init */
 
   function start() {
-    if (!global.VeloraData) return;
-    global.VeloraData.ready().then(function (user) {
+    if (!global.TiraltaData) return;
+    global.TiraltaData.ready().then(function (user) {
       if (!user || (user.role !== 'admin' && user.role !== 'super_admin')) return;
       var refresh = $('aiRefresh');
       if (refresh) refresh.addEventListener('click', loadOverview);
@@ -680,5 +680,5 @@
     start();
   }
 
-  global.VeloraAdminAI = { reload: loadOverview };
+  global.TiraltaAdminAI = { reload: loadOverview };
 })(window);

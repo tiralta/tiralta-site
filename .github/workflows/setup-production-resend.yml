@@ -93,7 +93,7 @@ jobs:
             'MAIL_DRIVER':'resend',
             'RESEND_API_KEY':os.environ['RESEND_API_KEY'],
             'MAIL_FROM':'no-reply@veloratrade.ir',
-            'MAIL_FROM_NAME':'VELORA TRADE',
+            'MAIL_FROM_NAME':'TIRALTA TRADE',
             # Gemini n8n relay overlay — additive; only these four keys are
             # touched. GEMINI_API_KEY is intentionally NOT modified, and all
             # other existing env lines are preserved by the merge loop.
@@ -167,7 +167,7 @@ jobs:
             'MAIL_DRIVER':vals.get('MAIL_DRIVER')=='resend',
             'RESEND_API_KEY':vals.get('RESEND_API_KEY')==os.environ['RESEND_API_KEY'],
             'MAIL_FROM':vals.get('MAIL_FROM')=='no-reply@veloratrade.ir',
-            'MAIL_FROM_NAME':vals.get('MAIL_FROM_NAME')=='VELORA TRADE',
+            'MAIL_FROM_NAME':vals.get('MAIL_FROM_NAME')=='TIRALTA TRADE',
             # Gemini relay read-back: booleans/equality only — never values.
             'GEMINI_ROUTE_is_n8n_relay': vals.get('GEMINI_ROUTE')=='n8n_relay',
             'GEMINI_RELAY_URL_configured_https': bool(vals.get('GEMINI_RELAY_URL')) and vals.get('GEMINI_RELAY_URL','').startswith('https://'),

@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Velora\Admin;
+namespace Tiralta\Admin;
 
 use PDO;
-use Velora\Core\Config;
-use Velora\Core\Database;
-use Velora\Core\Exceptions\ValidationException;
+use Tiralta\Core\Config;
+use Tiralta\Core\Database;
+use Tiralta\Core\Exceptions\ValidationException;
 
 /**
  * Phase H — Analytics + Revenue Intelligence (read-only, evidence-first).
@@ -118,7 +118,7 @@ final class AnalyticsService
         $bySymbol = $this->groupCount($pdo, 'trades', 'symbol', $bind, 'created_at BETWEEN :start AND :end');
         $byDirection = $this->groupCount($pdo, 'trades', 'direction', $bind, 'created_at BETWEEN :start AND :end');
 
-        // Canonical sign-split (matches Velora\Dashboard\MetricsService semantics):
+        // Canonical sign-split (matches Tiralta\Dashboard\MetricsService semantics):
         // P&L is trading performance, not platform revenue.
         $agg = $pdo->prepare(
             'SELECT

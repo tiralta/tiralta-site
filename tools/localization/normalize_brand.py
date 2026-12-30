@@ -19,14 +19,14 @@ PROTECTED_RE = re.compile(
     r"\b(?:[A-Za-z0-9-]+\.)*(?:velora(?:trade)?)(?:\.[A-Za-z]{2,})(?:/[^\s<>'\"]*)?",
     re.IGNORECASE,
 )
-LATIN_RE = re.compile(r"velora", re.IGNORECASE)
-PERSIAN_RE = re.compile("ولورا")
+LATIN_RE = re.compile(r"tiralta", re.IGNORECASE)
+PERSIAN_RE = re.compile("تیرالتا")
 VISIBLE_ATTRS = ("alt", "title", "placeholder", "aria-label", "content", "value")
 SKIP_PARENTS = {"script", "style", "code", "pre"}
 
 
 def normalize_text(value: str, replacement: str = DEFAULT_BRAND_TOKEN) -> str:
-    if not value or not ("ولورا" in value or LATIN_RE.search(value)):
+    if not value or not ("تیرالتا" in value or LATIN_RE.search(value)):
         return value
     pieces: list[str] = []
     cursor = 0

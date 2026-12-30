@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Velora\Trades;
+namespace Tiralta\Trades;
 
 /**
  * Phase 3 — immutable definition of one market session window.

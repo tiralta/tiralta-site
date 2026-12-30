@@ -15,7 +15,7 @@ declare(strict_types=1);
  * Capture architecture, no provider, no network, no DB, no secrets.
  */
 
-namespace Velora\Core {
+namespace Tiralta\Core {
 
 final class Config
 {
@@ -112,8 +112,8 @@ require dirname(__DIR__, 2) . '/api/src/Core/EmailTemplate.php';
 require dirname(__DIR__, 2) . '/api/src/Core/Mailer.php';
 require dirname(__DIR__, 2) . '/api/src/Core/NotificationService.php';
 
-    use Velora\Core\CurlMock;
-    use Velora\Core\NotificationService;
+    use Tiralta\Core\CurlMock;
+    use Tiralta\Core\NotificationService;
 
     $repoRoot = dirname(__DIR__, 2);
     $assertions = 0;

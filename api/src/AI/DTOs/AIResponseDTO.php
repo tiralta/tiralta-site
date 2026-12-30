@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Velora\AI\DTOs;
+namespace Tiralta\AI\DTOs;
 
 /**
  * Generic AI response DTO — normalized across all providers.

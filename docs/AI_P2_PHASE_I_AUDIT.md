@@ -16,8 +16,8 @@ Working tree contains intentional Phase A–H work (tracked modifications + untr
 
 ## 1. Information architecture (how the panel is structured)
 
-The Velora Admin Panel is a **single long page** (`/admin/index.html`) with an always-visible **left sidebar**
-(`#veloraSidebar`) linking to platform areas and the Admin page, plus a stack of **section panels** that the
+The Tiralta Admin Panel is a **single long page** (`/admin/index.html`) with an always-visible **left sidebar**
+(`#tiraltaSidebar`) linking to platform areas and the Admin page, plus a stack of **section panels** that the
 operator scrolls through:
 
 1. **Dashboard overview** (KPI grid `#kpiGrid`, user-growth chart `#growthChart`, role donut, platform-users table)
@@ -52,7 +52,7 @@ plus inline `<script>` blocks in `admin/index.html` (billing, analytics, users/U
 - Billing: `#billingRefresh`.
 - Analytics: `#analyticsRefresh`, `#analyticsRange`, `#analyticsStart`, `#analyticsEnd`, `#analyticsApply`.
 - Users: `#search`, filter chips, `#pager`.
-- Global: `#logoutBtn`, `#veloraSidebarOverlay`, dialog system (`velora-dialog.js`), toast/notification.
+- Global: `#logoutBtn`, `#tiraltaSidebarOverlay`, dialog system (`velora-dialog.js`), toast/notification.
 
 ---
 

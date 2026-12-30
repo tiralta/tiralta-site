@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Velora\Auth;
+namespace Tiralta\Auth;
 
 use PDO;
-use Velora\Core\Database;
-use Velora\Core\PlatformSettings;
+use Tiralta\Core\Database;
+use Tiralta\Core\PlatformSettings;
 
 /**
  * Data access for the users table.

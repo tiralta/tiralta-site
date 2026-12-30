@@ -150,7 +150,7 @@ def main(argv: list[str] | None = None) -> int:
 
     root = (Path(args.root) if args.root else DEFAULT_REPO_ROOT).resolve()
 
-    print("Velora Localization Feature Gate")
+    print("Tiralta Localization Feature Gate")
     print("=" * 33)
     ok, messages = run_gate(root, skip_runtime=args.skip_runtime)
     for m in messages:

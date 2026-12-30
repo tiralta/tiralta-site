@@ -1,4 +1,4 @@
-# Velora AI P1 Hardening — Live Verification Checklist
+# Tiralta AI P1 Hardening — Live Verification Checklist
 
 **DO NOT EXECUTE WITHOUT OWNER APPROVAL**
 **Staging-first, Production only with explicit CONFIRM-PRODUCTION-DEPLOY**
@@ -7,7 +7,7 @@
 
 - HEAD: ed91224, branch main, clean working tree
 - Secrets in GitHub: STAGING_FTP_SERVER, STAGING_FTP_USERNAME, STAGING_FTP_PASSWORD, STAGING_VELORA_ENV, RESEND_API_KEY, GEMINI_API_KEY (add to STAGING_VELORA_ENV)
-- Tools: `tools/velora-status.sh` must show VELORA-RUN-*
+- Tools: `tools/velora-status.sh` must show TIRALTA-RUN-*
 
 ## 1. Apply Migrations on Staging
 
@@ -125,7 +125,7 @@ UPDATE users SET ai_consent_at = NOW() WHERE id = $TEST_USER_ID;
 ```bash
 php -r "
 require 'api/src/AI/Prompts/PromptManager.php';
-echo \Velora\AI\Prompts\PromptManager::get('screenshot_extraction','v1','en');
+echo \Tiralta\AI\Prompts\PromptManager::get('screenshot_extraction','v1','en');
 "
 # Should load from templates/screenshot_extraction_v1.txt, not hardcoded
 # Check list: PromptManager::list() should return 2 files
@@ -161,7 +161,7 @@ php api/workers/ai_retention_cleanup.php --execute
 
 ```bash
 bash tools/velora-status.sh
-# Must show VELORA-RUN-*, no FULL-CLONE-VIOLATION, no CREDENTIAL-IN-CONFIG
+# Must show TIRALTA-RUN-*, no FULL-CLONE-VIOLATION, no CREDENTIAL-IN-CONFIG
 
 python3 tools/tests/test_ai_foundation_hardening.py
 # Must PASS all 14 checks
@@ -174,7 +174,7 @@ grep -RIn "AIza\|sk-\|Authorization\|Bearer\|password\|secret\|api_key" api/src/
 # Should be 0 or only legitimate curl/Config usage
 
 # Dependency direction
-grep -RIn "Velora\\\\Trades\\\\\|TradeRepository\|TradeService" api/src/AI/ --include="*.php"
+grep -RIn "Tiralta\\\\Trades\\\\\|TradeRepository\|TradeService" api/src/AI/ --include="*.php"
 # Should be 0 (only DTO context trades array allowed)
 
 # Backward compat

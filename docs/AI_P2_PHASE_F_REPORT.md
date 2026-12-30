@@ -52,7 +52,7 @@ shaped the implementation:
 | Schema (additive) | `api/database/schema.sql` + `v1.6_feature_flags.sql` (+ `_rollback.sql`), `api/init-sqlite.php` | add `updated_by BIGINT NULL` to `ai_feature_flags`; rollback drops only that column |
 | Dev seed | `tools/dev/serve_db.php` | flags DDL + canonical flag seed + a manager (admin) user for RBAC testing |
 | Localization | `public/locales/{en,fa}.json` | 33 `admin.flags.*` keys each, FA/EN parity |
-| Panel UI | `admin/index.html` | `VeloraAdminFlagKeys` map + Feature Flags panel (table, Enable/Disable/Edit-targeting with `VeloraDialog.confirm` + server refresh, loading/empty/error/unauth states, responsive overflow containment) |
+| Panel UI | `admin/index.html` | `TiraltaAdminFlagKeys` map + Feature Flags panel (table, Enable/Disable/Edit-targeting with `TiraltaDialog.confirm` + server refresh, loading/empty/error/unauth states, responsive overflow containment) |
 | Backend tests | `tools/tests/test_feature_flags.php` (NEW) | 25 checks |
 | Browser E2E | `tools/dev/browser_verify_phase_f.mjs` (NEW) | 22 checks |
 
@@ -87,7 +87,7 @@ Runtime chain (server source of truth; the panel never bypasses the resolver):
 
 ```
 Admin Panel (Enable / Disable / Edit-targeting)
-   ↓  VeloraData.request (authenticated)
+   ↓  TiraltaData.request (authenticated)
 API  PATCH /api/v1/admin/feature-flags/{feature}
    ↓  AuthMiddleware::requirePermission(P_FEATURE_FLAGS_EDIT)   [super_admin]
 FeatureFlagController  →  validate (canonical feature, enabled bool, 0–100 rollout)
@@ -162,7 +162,7 @@ renders + lists 4 flags; environment reported; enable → ON; disable → OFF;
 edit-targeting → 25%; audit `feature_flag.*` recorded; no secrets in DOM or
 network; **no console errors**; ordinary-user denied (view+edit, 403); admin
 allowed view (200) but denied edit (403); EN and FA localized admin pages load
-the panel + `VeloraAdminFlagKeys`; **mobile 390px no horizontal overflow**
+the panel + `TiraltaAdminFlagKeys`; **mobile 390px no horizontal overflow**
 (sw=cw=390).
 
 ## Regression
@@ -187,7 +187,7 @@ Executed & green this round:
 ## Localization
 
 - 33 `admin.flags.*` keys in each of `en.json`/`fa.json`, FA/EN parity.
-- `VeloraAdminFlagKeys` inline feature-chunk map (mirrors `VeloraAdminUserKeys`,
+- `TiraltaAdminFlagKeys` inline feature-chunk map (mirrors `TiraltaAdminUserKeys`,
   the documented allowance from Phase D), so the panel strings are translated
   without a global catalog load.
 - Rebuilt static: `LOCALIZED_BUILD_OK templates=29 html=61 feature_chunks=36

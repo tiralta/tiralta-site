@@ -1,5 +1,5 @@
 -- ============================================================================
--- VELORA — MySQL 8.0 / MariaDB 11 compatible Schema Extensions
+-- TIRALTA — MySQL 8.0 / MariaDB 11 compatible Schema Extensions
 -- هماهنگ با ساختار واقعی دیتابیس سایت veloratrade.ir (piknet_velora)
 -- ============================================================================
 

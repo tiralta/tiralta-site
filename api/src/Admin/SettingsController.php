@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Velora\Admin;
+namespace Tiralta\Admin;
 
-use Velora\Core\RateLimiter;
-use Velora\Core\Request;
-use Velora\Core\Response;
+use Tiralta\Core\RateLimiter;
+use Tiralta\Core\Request;
+use Tiralta\Core\Response;
 
 /**
  * Phase 8 (8a) — Settings endpoints.

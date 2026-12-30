@@ -1,5 +1,5 @@
 /* ============================================================
-   VELORA — Symbol Icon Service (سرویس آیکون نمادها)
+   TIRALTA — Symbol Icon Service (سرویس آیکون نمادها)
    ------------------------------------------------------------
    - رجیستری symbols.json را یکبار لود و در حافظه کش می‌کند
    - آیکون را با Skeleton نمایش می‌دهد تا لود شود
@@ -7,7 +7,7 @@
    - کاملاً لوکال — هیچ درخواست اینترنتی هنگام لود صفحه
    ============================================================ */
 
-window.VeloraSymbols = (function () {
+window.TiraltaSymbols = (function () {
   'use strict';
 
   var registry = null;        // symbols.json (کش شده)
@@ -249,7 +249,7 @@ window.VeloraSymbols = (function () {
   }
 
   // برای onerror
-  window.VeloraSymbolsFallback = function (sym, size) {
+  window.TiraltaSymbolsFallback = function (sym, size) {
     return fallback(sym, size || 36);
   };
 
@@ -265,7 +265,7 @@ window.VeloraSymbols = (function () {
     countryNameOf: countryNameOf,
     hasIcon: hasIcon,
     isLoaded: function () { return loaded; },
-    _fallback: window.VeloraSymbolsFallback,
+    _fallback: window.TiraltaSymbolsFallback,
   };
 })();
 

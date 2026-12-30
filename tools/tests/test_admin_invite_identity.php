@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-use Velora\Admin\SecurityController;
-use Velora\Admin\UserManagementController;
-use Velora\Admin\UserManagementService;
-use Velora\Auth\AuthMiddleware;
-use Velora\Auth\PasswordService;
-use Velora\Auth\PasswordResetRepository;
-use Velora\Auth\Role;
-use Velora\Core\Request;
+use Tiralta\Admin\SecurityController;
+use Tiralta\Admin\UserManagementController;
+use Tiralta\Admin\UserManagementService;
+use Tiralta\Auth\AuthMiddleware;
+use Tiralta\Auth\PasswordService;
+use Tiralta\Auth\PasswordResetRepository;
+use Tiralta\Auth\Role;
+use Tiralta\Core\Request;
 
 /**
  * Phase 2 — Admin Invite + /admin/me identity enrichment: backend,
@@ -197,7 +197,7 @@ putenv('DB_DRIVER=sqlite');
 putenv('DB_DATABASE=' . $ROOTC . '/data/velora.sqlite');
 require dirname(__DIR__, 2) . '/api/src/bootstrap.php';
 
-$pdo = \Velora\Core\Database::connection();
+$pdo = \Tiralta\Core\Database::connection();
 $pdo->setAttribute(\PDO::ATTR_ERRMODE, \PDO::ERRMODE_EXCEPTION);
 
 function deny(callable $fn): void
@@ -206,9 +206,9 @@ function deny(callable $fn): void
         $fn();
         echo json_encode(['ok' => true]);
     } catch (\Throwable $e) {
-        http_response_code($e instanceof \Velora\Core\Exceptions\ApiException ? $e->httpStatus() : 500);
+        http_response_code($e instanceof \Tiralta\Core\Exceptions\ApiException ? $e->httpStatus() : 500);
         echo json_encode(['error' => [
-            'code' => $e instanceof \Velora\Core\Exceptions\ApiException ? $e->errorCode() : 'X',
+            'code' => $e instanceof \Tiralta\Core\Exceptions\ApiException ? $e->errorCode() : 'X',
             'class' => get_class($e),
             'fields' => method_exists($e, 'details') ? $e->details() : [],
         ]]);
@@ -260,7 +260,7 @@ $invite = ['email' => 'invitee@velora.test', 'fullName' => 'Nima Invitee', 'role
 
 function freshPdo(): \PDO
 {
-    return \Velora\Core\Database::connection();
+    return \Tiralta\Core\Database::connection();
 }
 
 switch ($case) {
@@ -298,7 +298,7 @@ switch ($case) {
             echo json_encode(['ok' => true]);
         } catch (\Throwable $e) {
             http_response_code(401);
-            echo json_encode(['error' => ['code' => $e instanceof \Velora\Core\Exceptions\ApiException ? $e->errorCode() : 'UNAUTHORIZED']]);
+            echo json_encode(['error' => ['code' => $e instanceof \Tiralta\Core\Exceptions\ApiException ? $e->errorCode() : 'UNAUTHORIZED']]);
         }
         break;
     }
@@ -313,9 +313,9 @@ switch ($case) {
     case 'rate_limit': {
         try {
             for ($i = 0; $i < 10; $i++) {
-                \Velora\Core\RateLimiter::hit('admin-user-invite', 10, 3600);
+                \Tiralta\Core\RateLimiter::hit('admin-user-invite', 10, 3600);
             }
-            \Velora\Core\RateLimiter::hit('admin-user-invite', 10, 3600);
+            \Tiralta\Core\RateLimiter::hit('admin-user-invite', 10, 3600);
             echo json_encode(['ok' => true]);
         } catch (\Throwable $e) {
             http_response_code(429);
@@ -342,7 +342,7 @@ switch ($case) {
                 'verified' => ($row['email_verified_at'] ?? null) !== null, 'consumed' => $used]);
         } catch (\Throwable $e) {
             http_response_code(422);
-            echo json_encode(['error' => ['code' => $e instanceof \Velora\Core\Exceptions\ApiException ? $e->errorCode() : 'X']]);
+            echo json_encode(['error' => ['code' => $e instanceof \Tiralta\Core\Exceptions\ApiException ? $e->errorCode() : 'X']]);
         }
         break;
     }
@@ -378,7 +378,7 @@ switch ($case) {
         deny(fn () => (new PasswordService())->resetPassword(['token' => $raw, 'newPassword' => 'short']));
         break;
     }
-    case 'accept_missing_fields': deny(fn () => (new \Velora\Auth\AuthController())->resetPassword(mkRequest(['newPassword' => 'Whatever!123'], 'guest', 0, 'POST', false))); break;
+    case 'accept_missing_fields': deny(fn () => (new \Tiralta\Auth\AuthController())->resetPassword(mkRequest(['newPassword' => 'Whatever!123'], 'guest', 0, 'POST', false))); break;
     case 'reset_regular_verified_stays': {
         $uid = (int) $pdo->query("SELECT id FROM users WHERE email='carol@example.com'")->fetch()['id'];
         $raw = bin2hex(random_bytes(32));

@@ -78,7 +78,7 @@ assert "findOwned" in resolver, "TradeResolver must enforce ownership via findOw
 # AI must not reference TradeRepository directly
 for f in (ROOT / "api/src/AI").rglob("*.php"):
     c = f.read_text(encoding="utf-8")
-    if "use Velora\\Trades\\TradeRepository" in c or "new TradeRepository" in c:
+    if "use Tiralta\\Trades\\TradeRepository" in c or "new TradeRepository" in c:
         fail(f"{f.name}: AI must not depend on TradeRepository directly")
 print("PASS: trade_ids[] server-resolved; trades[] rejected; AI free of TradeRepository")
 

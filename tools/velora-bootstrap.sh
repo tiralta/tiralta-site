@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # ==============================================================================
-# VELORA — Bootstrap Session (Step Zero)
+# TIRALTA — Bootstrap Session (Step Zero)
 # ==============================================================================
 # منبع: AGENTS.md §2/§2.1 و docs/README.md §8
 # هدف: اجرای «گامِ صفر» به‌صورتِ کد، بدون اتکا به انضباطِ agent.
@@ -23,7 +23,7 @@
 # ==============================================================================
 set -uo pipefail
 
-REPO="veloratrade/veloratrade"
+REPO="tiralta/tiralta-site"
 RAW_BASE="https://raw.githubusercontent.com/$REPO/main"
 CLONE_URL="https://github.com/$REPO.git"
 DEST="${1:-./velora}"

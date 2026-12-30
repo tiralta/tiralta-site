@@ -160,24 +160,24 @@ class H(SimpleHTTPRequestHandler):
             if kind=="sessions":
                 if uid==4: rows=[]
                 else: rows=[
-                 {"id":101,"active":True,"createdAt":"2026-09-05 09:15:00","expiresAt":"2026-10-05 09:15:00","revokedAt":None,"ipAddress":"198.51.100.7","userAgent":"Mozilla/5.0 (Windows NT 10.0) velora"},
-                 {"id":102,"active":False,"createdAt":"2026-09-04 11:00:00","expiresAt":"2026-10-04 11:00:00","revokedAt":"2026-09-05 12:00:00","ipAddress":"198.51.100.8","userAgent":"Mozilla/5.0 (Linux) velora"},
-                 {"id":103,"active":False,"createdAt":"2026-08-20 08:00:00","expiresAt":"2026-08-30 08:00:00","revokedAt":None,"ipAddress":"198.51.100.9","userAgent":"Mozilla/5.0 (Mac) velora"}]
+                 {"id":101,"active":True,"createdAt":"2026-09-05 09:15:00","expiresAt":"2026-10-05 09:15:00","revokedAt":None,"ipAddress":"198.51.100.7","userAgent":"Mozilla/5.0 (Windows NT 10.0) tiralta"},
+                 {"id":102,"active":False,"createdAt":"2026-09-04 11:00:00","expiresAt":"2026-10-04 11:00:00","revokedAt":"2026-09-05 12:00:00","ipAddress":"198.51.100.8","userAgent":"Mozilla/5.0 (Linux) tiralta"},
+                 {"id":103,"active":False,"createdAt":"2026-08-20 08:00:00","expiresAt":"2026-08-30 08:00:00","revokedAt":None,"ipAddress":"198.51.100.9","userAgent":"Mozilla/5.0 (Mac) tiralta"}]
                 if uid==2: rows=[r for r in rows if r["id"]!=102] or rows
                 total=len(rows); chunk=rows[(page-1)*per:page*per]
                 self._j(200,{"sessions":chunk,"pagination":{"total":total,"page":page,"per_page":per,"has_more":page*per<total}}); return
             if kind=="devices":
                 rows=[] if uid==4 else [
-                 {"id":301,"ipAddress":"198.51.100.7","userAgent":"Mozilla/5.0 (Windows NT 10.0) velora","firstSeenAt":"2026-08-01 10:00:00","lastSeenAt":"2026-09-05 09:15:00"},
-                 {"id":302,"ipAddress":"198.51.100.9","userAgent":"Mozilla/5.0 (Mac) velora","firstSeenAt":"2026-08-20 08:00:00","lastSeenAt":"2026-09-01 18:30:00"}]
+                 {"id":301,"ipAddress":"198.51.100.7","userAgent":"Mozilla/5.0 (Windows NT 10.0) tiralta","firstSeenAt":"2026-08-01 10:00:00","lastSeenAt":"2026-09-05 09:15:00"},
+                 {"id":302,"ipAddress":"198.51.100.9","userAgent":"Mozilla/5.0 (Mac) tiralta","firstSeenAt":"2026-08-20 08:00:00","lastSeenAt":"2026-09-01 18:30:00"}]
                 total=len(rows); chunk=rows[(page-1)*per:page*per]
                 self._j(200,{"devices":chunk,"pagination":{"total":total,"page":page,"per_page":per,"has_more":page*per<total}}); return
             # login-history
             want=q.get("result",[None])[0]
             rows=[] if uid==4 else [
-             {"id":501,"eventType":"login","result":"success","reason":None,"ipAddress":"198.51.100.7","userAgent":"Mozilla/5.0 (Windows NT 10.0) velora","createdAt":"2026-09-05 09:15:00"},
-             {"id":502,"eventType":"login","result":"failure","reason":"INVALID_CREDENTIALS","ipAddress":"198.51.100.11","userAgent":"Mozilla/5.0 (Windows NT 10.0) velora","createdAt":"2026-09-04 21:40:00"},
-             {"id":503,"eventType":"login","result":"success","reason":None,"ipAddress":"198.51.100.9","userAgent":"Mozilla/5.0 (Mac) velora","createdAt":"2026-09-01 18:30:00"}]
+             {"id":501,"eventType":"login","result":"success","reason":None,"ipAddress":"198.51.100.7","userAgent":"Mozilla/5.0 (Windows NT 10.0) tiralta","createdAt":"2026-09-05 09:15:00"},
+             {"id":502,"eventType":"login","result":"failure","reason":"INVALID_CREDENTIALS","ipAddress":"198.51.100.11","userAgent":"Mozilla/5.0 (Windows NT 10.0) tiralta","createdAt":"2026-09-04 21:40:00"},
+             {"id":503,"eventType":"login","result":"success","reason":None,"ipAddress":"198.51.100.9","userAgent":"Mozilla/5.0 (Mac) tiralta","createdAt":"2026-09-01 18:30:00"}]
             if want: rows=[r for r in rows if r["result"]==want]
             total=len(rows); chunk=rows[(page-1)*per:page*per]
             self._j(200,{"events":chunk,"pagination":{"total":total,"page":page,"per_page":per,"has_more":page*per<total}}); return
@@ -297,7 +297,7 @@ class H(SimpleHTTPRequestHandler):
               mk("ai_route_default","direct","admin",1,"2026-09-01 09:00:00",False,"ai-route","#/ai-route"),
               mk("mail.driver","log","admin",1,"2026-09-02 10:00:00",False,"integrations-email","#/integrations-email"),
               mk("mail.from","no-reply@velora.test","admin",1,"2026-09-02 10:00:00",False,"integrations-email","#/integrations-email"),
-              mk("mail.from_name","Velora","admin",1,"2026-09-02 10:00:00",False,"integrations-email","#/integrations-email"),
+              mk("mail.from_name","Tiralta","admin",1,"2026-09-02 10:00:00",False,"integrations-email","#/integrations-email"),
               mk("mail.smtp_host",None,"env-default",None,None,False,"integrations-email","#/integrations-email"),
               mk("mail.smtp_port",None,"env-default",None,None,False,"integrations-email","#/integrations-email"),
               mk("mail.smtp_user",None,"env-default",None,None,False,"integrations-email","#/integrations-email"),
@@ -465,7 +465,7 @@ class H(SimpleHTTPRequestHandler):
                           "allowed":list(self.server.flags.keys())}); return
         if self.path.split("?")[0] in ("/fa/dashboard/","/en/dashboard/","/fa/dashboard","/en/dashboard"):
             loc="fa" if self.path.startswith("/fa") else "en"
-            b=("<html><body><div id='dashboardPage' data-locale='"+loc+"'>VELORA DASHBOARD</div></body></html>").encode()
+            b=("<html><body><div id='dashboardPage' data-locale='"+loc+"'>TIRALTA DASHBOARD</div></body></html>").encode()
             self.send_response(200)
             self.send_header("Content-Type","text/html; charset=utf-8"); self.send_header("Content-Length",str(len(b))); self.end_headers(); self.wfile.write(b); return
         if self.path.split("?")[0] in ("/login","/login/"):
@@ -891,7 +891,7 @@ class Srv(HTTPServer):
          "metaapi":{"configured":True,"tokenConfigured":True,"webhookSecretConfigured":False,
                     "baseUrlHost":"api.metaapi.cloud","baseUrl":"https://api.metaapi.cloud","source":"env",
                     "reachability":"unknown","lastCheckedAt":None,"latencyMs":None},
-         "email":{"configured":True,"driver":"resend","from":"no-reply@velora.test","fromName":"Velora",
+         "email":{"configured":True,"driver":"resend","from":"no-reply@velora.test","fromName":"Tiralta",
                   "smtpHost":None,"smtpPort":None,"smtpUser":None,"resendApiKeyConfigured":True,
                   "smtpPasswordConfigured":False,"source":"env","reachability":"unknown","lastCheckedAt":None,"latencyMs":None},
         }

@@ -1,16 +1,16 @@
-# VELORA — PERMANENT SECURITY AUDIT CHECKLIST
+# TIRALTA — PERMANENT SECURITY AUDIT CHECKLIST
 
 > Source: `Security Checklist.pdf` (SHA-256: `262c21ef2933e6f2f65a4d1f1d6763e76dc07a71a8a7a209cad53a0693e39d12`) — transcribed verbatim; only the confirmed `(cid:127)` bullet artifacts were normalized to Markdown bullets. No clause was added, removed, or reworded.
 >
 > **Version note:** The source PDF contains no version number. This absence is reported here as required; no new version was created.
 
-VELORA • PERMANENT SECURITY BASELINE
+TIRALTA • PERMANENT SECURITY BASELINE
 
 ## SECURITY BASELINE FOR EVERY VERSION
 
 ### Purpose
 
-This is the permanent security checklist for the Velora project.
+This is the permanent security checklist for the Tiralta project.
 
 Run this security audit:
 
@@ -395,7 +395,7 @@ If any unresolved CRITICAL or HIGH vulnerability remains, do not recommend produ
 ## 39. Final Report Format
 
 ```
-# VELORA SECURITY AUDIT
+# TIRALTA SECURITY AUDIT
 Version:
 [version]
 Date:
@@ -432,7 +432,7 @@ PASS / WARNING / FAIL
 
 ### Permanent Rule
 
-This checklist must be reused for every Velora version.
+This checklist must be reused for every Tiralta version.
 
 Before every release:
 

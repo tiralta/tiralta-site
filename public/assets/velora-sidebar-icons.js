@@ -1,8 +1,8 @@
-/** VELORA sidebar Gold Well icons — family B. Replaces unicode marks. */
+/** TIRALTA sidebar Gold Well icons — family B. Replaces unicode marks. */
 (function () {
   'use strict';
-  if (window.__veloraSidebarIcons) return;
-  window.__veloraSidebarIcons = true;
+  if (window.__tiraltaSidebarIcons) return;
+  window.__tiraltaSidebarIcons = true;
 
   var PATHS = {
     dash: '<rect x="3" y="3" width="8" height="8" rx="1.8"/><rect x="13" y="3" width="8" height="8" rx="1.8"/><rect x="3" y="13" width="8" height="8" rx="1.8"/><path d="M14.1 19.2 16.4 15.6l1.7 1.8L20.8 13"/><path d="M19.2 13h1.7v1.8"/>',

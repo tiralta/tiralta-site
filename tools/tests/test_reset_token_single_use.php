@@ -67,14 +67,14 @@ try {
     $pdo->prepare('INSERT INTO password_resets (user_id,token_hash,expires_at) VALUES (?,?,?)')
         ->execute([$userId, hash('sha256', $token), gmdate('Y-m-d H:i:s', time() + 3600)]);
 
-    $service = new Velora\Auth\PasswordService();
+    $service = new Tiralta\Auth\PasswordService();
     $service->resetPassword(['token' => $token, 'newPassword' => 'NewPassword456!']);
     $hashAfterFirst = (string) $pdo->query('SELECT password_hash FROM users WHERE id=' . $userId)->fetchColumn();
 
     $secondRejected = false;
     try {
         $service->resetPassword(['token' => $token, 'newPassword' => 'AnotherPassword789!']);
-    } catch (Velora\Core\Exceptions\ValidationException) {
+    } catch (Tiralta\Core\Exceptions\ValidationException) {
         $secondRejected = true;
     }
     $expect($secondRejected, 'a consumed reset token must be rejected on reuse');

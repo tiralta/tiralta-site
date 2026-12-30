@@ -1,6 +1,6 @@
 {
   "package": "velora-changes-2026-08-13.zip",
-  "purpose": "Deployment patch for VELORA",
+  "purpose": "Deployment patch for TIRALTA",
   "upload_instruction": "Extract into the web root and overwrite matching files. Keep existing server .env files and any host-specific configuration.",
   "files": [
     "404/index.html",

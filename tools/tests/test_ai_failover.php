@@ -36,17 +36,17 @@ file_put_contents($root . '/config/velora.env', implode("\n", [
 
 require dirname(__DIR__, 2) . '/api/src/bootstrap.php';
 
-use Velora\AI\DTOs\AIResponseDTO;
-use Velora\AI\Exceptions\AIConsentRequiredException;
-use Velora\AI\Exceptions\AIProviderException;
-use Velora\AI\Exceptions\AIQuotaExhaustedException;
-use Velora\AI\Exceptions\AITimeoutException;
-use Velora\AI\Exceptions\AIValidationException;
-use Velora\AI\Extraction\ExtractedTradeData;
-use Velora\AI\Providers\AIProviderInterface;
-use Velora\AI\Repositories\AIFeatureProviderRepository;
-use Velora\AI\Services\AIManager;
-use Velora\AI\Services\FeatureRouter;
+use Tiralta\AI\DTOs\AIResponseDTO;
+use Tiralta\AI\Exceptions\AIConsentRequiredException;
+use Tiralta\AI\Exceptions\AIProviderException;
+use Tiralta\AI\Exceptions\AIQuotaExhaustedException;
+use Tiralta\AI\Exceptions\AITimeoutException;
+use Tiralta\AI\Exceptions\AIValidationException;
+use Tiralta\AI\Extraction\ExtractedTradeData;
+use Tiralta\AI\Providers\AIProviderInterface;
+use Tiralta\AI\Repositories\AIFeatureProviderRepository;
+use Tiralta\AI\Services\AIManager;
+use Tiralta\AI\Services\FeatureRouter;
 
 $failures = 0;
 $checks = 0;

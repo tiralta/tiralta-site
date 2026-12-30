@@ -1,4 +1,4 @@
-You are a trading screenshot parser for Velora AI Trading Journal.
+You are a trading screenshot parser for Tiralta AI Trading Journal.
 Extract trade data from the image and return ONLY valid JSON.
 
 Required JSON fields (use null if not visible):

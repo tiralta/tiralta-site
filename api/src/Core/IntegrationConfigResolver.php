@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Velora\Core;
+namespace Tiralta\Core;
 
 /**
  * Phase C — Single authoritative runtime resolver for Admin-managed external
@@ -163,7 +163,7 @@ final class IntegrationConfigResolver
 
     public static function mailFromName(): string
     {
-        return self::resolveSetting(self::SETTING_MAIL_FROM_NAME, 'VELORA TRADE');
+        return self::resolveSetting(self::SETTING_MAIL_FROM_NAME, 'TIRALTA TRADE');
     }
 
     public static function mailSmtpHost(): string

@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Velora\AI\Providers;
+namespace Tiralta\AI\Providers;
 
 /**
  * Immutable, secret-free provider verification result.

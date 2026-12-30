@@ -1,11 +1,11 @@
-# VELORA Trade localization architecture
+# TIRALTA Trade localization architecture
 
 Version: `2026.08.13.7`  
 Updated: 2026-08-13
 
 ## 1. Non-negotiable invariants
 
-VELORA has separate pipelines for application data and presentation language:
+TIRALTA has separate pipelines for application data and presentation language:
 
 ```text
 Live API → normalization → raw application data → presentation formatting
@@ -22,7 +22,7 @@ Content ingestion → translation queue → CLI worker/provider → reusable cac
 6. New dynamic content appears immediately in its original language. A cached translation may replace it asynchronously; a cache miss leaves the original visible.
 7. HTTP rendering can only read translation cache. Translation providers run only in CLI workers.
 8. Direction, script and numbering system are locale metadata, not feature-level conditionals.
-9. Display-brand spelling is policy-driven. `VELORA` remains the default everywhere; only allowlisted locale/message pairs may use a localized token. In release `2026.08.13.7`, exactly the Persian landing-page copyright and legal disclaimer use `ولورا`. Validators reject all unapproved spellings and contexts.
+9. Display-brand spelling is policy-driven. `TIRALTA` remains the default everywhere; only allowlisted locale/message pairs may use a localized token. In release `2026.08.13.7`, exactly the Persian landing-page copyright and legal disclaimer use `تیرالتا`. Validators reject all unapproved spellings and contexts.
 10. The manifest, route map, feature policy and brand policy are data-driven so a future language/page does not require runtime-core changes.
 
 ## 2. Sources of truth
@@ -194,13 +194,13 @@ The bootstrap aligns with the server contract: explicit supported URL prefix →
 `velora-localization.js` loads only declared feature chunks for the active locale, applies runtime-created key copy and exposes formatting helpers:
 
 ```javascript
-VeloraLocale.number(rawValue, options);
-VeloraLocale.currency(rawAmount, rawCurrencyCode, options);
-VeloraLocale.percent(rawRatio, options);
-VeloraLocale.date(rawIsoTimestamp, options);
-VeloraLocale.dateTime(rawIsoTimestamp, options);
-VeloraLocale.time(rawTimeOrTimestamp, options);
-VeloraLocale.relative(rawIsoTimestamp, base);
+TiraltaLocale.number(rawValue, options);
+TiraltaLocale.currency(rawAmount, rawCurrencyCode, options);
+TiraltaLocale.percent(rawRatio, options);
+TiraltaLocale.date(rawIsoTimestamp, options);
+TiraltaLocale.dateTime(rawIsoTimestamp, options);
+TiraltaLocale.time(rawTimeOrTimestamp, options);
+TiraltaLocale.relative(rawIsoTimestamp, base);
 ```
 
 Dynamic outputs call helpers after data updates. Do not attach a fixed declarative value to a live output node.
@@ -241,7 +241,7 @@ UI uses `messageKey`/`params`; `message` remains a language-neutral fallback for
 
 ## 9. Dynamic content and translation workers
 
-`VeloraDynamicContent.localize()` returns source fields synchronously, performs a cache-only lookup outside the critical path and updates only when a matching cached translation exists.
+`TiraltaDynamicContent.localize()` returns source fields synchronously, performs a cache-only lookup outside the critical path and updates only when a matching cached translation exists.
 
 Cache identity:
 

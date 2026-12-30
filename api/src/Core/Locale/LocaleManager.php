@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Velora\Core\Locale;
+namespace Tiralta\Core\Locale;
 
 /**
  * Manifest-backed locale registry for out-of-band copy (for example email).

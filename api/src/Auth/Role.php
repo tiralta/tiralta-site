@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Velora\Auth;
+namespace Tiralta\Auth;
 
 /**
- * Velora role + permission model.
+ * Tiralta role + permission model.
  *
  * CRITICAL ARCHITECTURAL RULE: RBAC role and subscription plan are SEPARATE.
  *

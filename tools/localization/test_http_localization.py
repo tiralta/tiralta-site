@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""HTTP contract regression checks against a running Velora API instance."""
+"""HTTP contract regression checks against a running Tiralta API instance."""
 
 from __future__ import annotations
 

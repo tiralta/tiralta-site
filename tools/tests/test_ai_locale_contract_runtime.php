@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /**
- * VELORA — G8 AI Locale Contract RUNTIME test (real code path + real DB).
+ * TIRALTA — G8 AI Locale Contract RUNTIME test (real code path + real DB).
  *
  * Executes the REAL AIController::resolveAiLocale() (G8) via reflection against
  * a throwaway SQLite database seeded with users whose persisted canonical
@@ -52,8 +52,8 @@ file_put_contents($root . '/config/velora.env', implode("\n", [
 
 require $repoRoot . '/api/src/bootstrap.php';
 
-use Velora\AI\Controllers\AIController;
-use Velora\Core\Database;
+use Tiralta\AI\Controllers\AIController;
+use Tiralta\Core\Database;
 
 $pdo = Database::connection();
 $pdo->exec("CREATE TABLE users (

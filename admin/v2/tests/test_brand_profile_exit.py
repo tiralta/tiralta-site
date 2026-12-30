@@ -7,12 +7,12 @@ Covers, against the stub backend (f1_stub.py, same-env conventions as the other 
   BR  Real logo: the Admin brand is the REAL veloratrade.ir logo — the seven SVG
       shapes byte-equal to the live site (only the gradient-id prefix differs, by
       design), exact stop colors (lgA/lgC/lgD ≡ vl-gA/vl-gC/vl-gD), the real
-      wordmark pair (VELORA / TRADING OS), the real glass-tile treatment, rendered
+      wordmark pair (TIRALTA / TRADING OS), the real glass-tile treatment, rendered
       in dark AND light, FA AND EN, expanded AND rail mode, no <img>/emoji,
       no horizontal overflow at 1440/1280/1024/768/430/390/360.
   PR  Real profile: the account control + popover use the REAL dashboard treatment —
       42px-style gold gradient circle (#ffb703→#d4af37, #fff0bd border, glow),
-      single letter = first char of the session user's fullName (VeloraData.getUser(),
+      single letter = first char of the session user's fullName (TiraltaData.getUser(),
       fallback V), real name/email identity, role line, no <img>, no placeholder
       persona, no hostnames/raw URLs/internal routes in user-visible text,
       popover fully usable at 430/390/360 (both themes).
@@ -251,7 +251,7 @@ chk("js", len(OUT["js"]) == 0)
 chk("BR_shapes_exact", OUT["BR_shapes"] == [list(x) for x in SITE_SHAPES])  # byte-equal to veloratrade.ir (grad ids normalized)
 chk("BR_stops_exact", OUT["BR_stop_check"] == SITE_STOPS)                   # lgA/lgC/lgD stop colors byte-equal
 chk("BR_viewBox", OUT["BR_texts"]["viewBox"] == "0 0 64 64" and OUT["BR_texts"]["ariaHidden"] == "true")
-chk("BR_wordmark", OUT["BR_texts"]["b"] == "VELORA" and OUT["BR_texts"]["i"] == "TRADING OS")
+chk("BR_wordmark", OUT["BR_texts"]["b"] == "TIRALTA" and OUT["BR_texts"]["i"] == "TRADING OS")
 chk("BR_no_img_no_emoji", OUT["BR_texts"]["imgs"] == 0
     and not re.search(r"[\U0001F000-\U0001FAFF\u2600-\u27BF]", OUT["BR_texts"]["brandText"]))
 chk("BR_tile_dark", OUT["BR_tile_dark"] and abs(OUT["BR_tile_dark"]["w"] - 40) < 1.5 and abs(OUT["BR_tile_dark"]["h"] - 40) < 1.5
@@ -259,7 +259,7 @@ chk("BR_tile_dark", OUT["BR_tile_dark"] and abs(OUT["BR_tile_dark"]["w"] - 40) <
 chk("BR_tile_svg26", OUT["BR_tile_dark"] and abs(float(OUT["BR_tile_dark"]["svgW"].replace("px", "")) - 26) < 1.5)
 chk("BR_tile_light", OUT["BR_tile_light"] and "linear-gradient" in OUT["BR_tile_light"]["bg"]
     and OUT["BR_tile_light"]["visible"] and "linear-gradient" in OUT["BR_tile_light"]["taglineGrad"])
-chk("BR_texts_en", OUT["BR_texts_en"]["b"] == "VELORA" and OUT["BR_texts_en"]["i"] == "TRADING OS")
+chk("BR_texts_en", OUT["BR_texts_en"]["b"] == "TIRALTA" and OUT["BR_texts_en"]["i"] == "TRADING OS")
 chk("BR_rail", OUT["BR_rail"]["txt"] is True and OUT["BR_rail"]["txtHidden"] is True)
 chk("BR_overflow_all", OUT["BR_overflow_all_zero"])
 

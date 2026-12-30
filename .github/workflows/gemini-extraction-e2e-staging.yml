@@ -187,7 +187,7 @@ jobs:
           }
           @unlink(__FILE__);
           require dirname(__DIR__) . '/api/src/bootstrap.php';
-          use Velora\Core\Database;
+          use Tiralta\Core\Database;
           $pdo = Database::connection();
 
           function tableExists($pdo, $table) {

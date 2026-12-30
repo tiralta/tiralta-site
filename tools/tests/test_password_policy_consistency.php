@@ -112,7 +112,7 @@ try {
         $v = [];
         // register flow (fresh email per attempt)
         $v['register'] = $verdict(static function () use ($candidate, $i): void {
-            (new Velora\Auth\AuthService())->register([
+            (new Tiralta\Auth\AuthService())->register([
                 'email' => "policy{$i}@example.test",
                 'password' => $candidate,
                 'full_name' => 'Policy Probe',
@@ -124,12 +124,12 @@ try {
             $token = hash('sha256', 'policy-probe-token-' . $i);
             $pdo->prepare('INSERT INTO password_resets (user_id,token_hash,expires_at) VALUES (?,?,?)')
                 ->execute([$uid, hash('sha256', $token), gmdate('Y-m-d H:i:s', time() + 3600)]);
-            (new Velora\Auth\PasswordService())->resetPassword(['token' => $token, 'newPassword' => $candidate]);
+            (new Tiralta\Auth\PasswordService())->resetPassword(['token' => $token, 'newPassword' => $candidate]);
         });
         // change flow
         $v['change'] = $verdict(static function () use ($candidate, $makeUser, $i): void {
             $uid = $makeUser("policy-change{$i}@example.test", 'Current123');
-            (new Velora\Auth\PasswordService())->changePassword($uid, [
+            (new Tiralta\Auth\PasswordService())->changePassword($uid, [
                 'currentPassword' => 'Current123',
                 'newPassword' => $candidate,
             ]);
@@ -147,7 +147,7 @@ try {
     $weak = 'AlphaBetaGamma';
     $check(
         $verdict(static function () use ($weak, $i): void {
-            (new Velora\Auth\AuthService())->register([
+            (new Tiralta\Auth\AuthService())->register([
                 'email' => "policy-weak{$i}@example.test",
                 'password' => $weak,
                 'full_name' => 'Policy Probe',
@@ -158,7 +158,7 @@ try {
     $uidWeak = $makeUser("policy-weak-change{$i}@example.test", 'Current123');
     $check(
         $verdict(static function () use ($uidWeak, $weak): void {
-            (new Velora\Auth\PasswordService())->changePassword($uidWeak, [
+            (new Tiralta\Auth\PasswordService())->changePassword($uidWeak, [
                 'currentPassword' => 'Current123',
                 'newPassword' => $weak,
             ]);

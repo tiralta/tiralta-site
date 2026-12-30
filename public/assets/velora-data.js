@@ -330,7 +330,7 @@
   };
   Stream.prototype.close = function () { if (this.socket) this.socket.close(); };
 
-  global.VeloraData = Object.freeze({
+  global.TiraltaData = Object.freeze({
     request: request,
     getAccessToken: token,
     getUser: getUser,

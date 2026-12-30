@@ -8,7 +8,7 @@ declare(strict_types=1);
  *
  * Contract under test (source-level, no DB / no network):
  *   1. The register HTML (source + both generated locales) submits a `locale`
- *      field equal to `VeloraLocale.locale`.
+ *      field equal to `TiraltaLocale.locale`.
  *   2. AuthController::register() whitelists the `locale` body field.
  *   3. AuthService::register() validates the candidate through LocaleManager
  *      and threads it into UserRepository::create() with locale_source='user'.
@@ -37,7 +37,7 @@ foreach (['register/index.html', 'localized/en/register/index.html', 'localized/
     $html = $read($rel);
     check(
         "register payload includes locale ($rel)",
-        (bool) preg_match('/["\']?locale["\']?\s*:\s*VeloraLocale\\.locale/', $html),
+        (bool) preg_match('/["\']?locale["\']?\s*:\s*TiraltaLocale\\.locale/', $html),
         'locale field missing from register POST body'
     );
 }

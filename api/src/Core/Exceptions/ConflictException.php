@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Velora\Core\Exceptions;
+namespace Tiralta\Core\Exceptions;
 
 class ConflictException extends ApiException
 {

@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Velora\Auth;
+namespace Tiralta\Auth;
 
-use Velora\Core\Exceptions\ForbiddenException;
-use Velora\Core\Exceptions\UnauthorizedException;
-use Velora\Core\Request;
+use Tiralta\Core\Exceptions\ForbiddenException;
+use Tiralta\Core\Exceptions\UnauthorizedException;
+use Tiralta\Core\Request;
 
 /**
  * Auth middleware factory — attach to protected routes:

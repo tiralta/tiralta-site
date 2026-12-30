@@ -1,4 +1,4 @@
-# N8N Archive Agent — Velora v1
+# N8N Archive Agent — Tiralta v1
 
 This contract is mandatory when the owner’s task involves n8n article archives,
 archived/approved articles, n8n → GitHub content processing, or publishing
@@ -184,7 +184,7 @@ Before creating pages, inspect:
 - `CLAUDE.md` (i18n)
 - `docs/05_BILINGUAL_CHECKLIST.md` when touching user-facing copy
 
-Rebuild into the **existing Velora article shell** (nav, gold/dark theme,
+Rebuild into the **existing Tiralta article shell** (nav, gold/dark theme,
 `data-i18n`, canonical, OG, FAQ, CTA, related, footer).
 
 Do **not** copy n8n standalone HTML (or its `#velora-status` aside) as the site page.
@@ -200,11 +200,11 @@ both `public/locales/fa.json` and `public/locales/en.json`.
 - Exactly one `h1`
 - At least three `h2` sections
 - FAQ when the source snapshot includes FAQ or the template requires it
-- One CTA to Velora as a **trading journal** (never signals, “start investing”, profit guarantees)
+- One CTA to Tiralta as a **trading journal** (never signals, “start investing”, profit guarantees)
 - Disclaimer: not financial advice; no guaranteed returns
 - `title`, meta description, canonical, `og:title` / `og:description` / `og:url` / `og:type=article`
 - Slug `[a-z0-9-]+`
-- Internal links only to existing Velora paths (`/`, `/blog`, `/en/blog`, product pages)
+- Internal links only to existing Tiralta paths (`/`, `/blog`, `/en/blog`, product pages)
 
 If facts, stats, or sources are missing: research **authoritative** sources when
 the owner permitted research; otherwise mark `blocked` and report gaps.

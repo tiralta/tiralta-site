@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Velora\Trades;
+namespace Tiralta\Trades;
 
 /**
  * Net PnL + R-multiple math, using string-based arbitrary precision (bcmath)
@@ -98,7 +98,7 @@ final class PnlCalculator
     {
         $pattern = '/\A-?\d{1,' . $integerDigits . '}(?:\.\d{1,' . $fractionDigits . '})?\z/D';
         if (!preg_match($pattern, $value)) {
-            throw new \Velora\Core\Exceptions\ValidationException(
+            throw new \Tiralta\Core\Exceptions\ValidationException(
                 'Calculated financial value is outside the supported range.',
                 [$field => ['code' => 'OUT_OF_RANGE', 'messageKey' => 'errors.validation.range', 'params' => []]],
             );

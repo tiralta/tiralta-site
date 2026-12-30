@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace Velora\AI\Services;
+namespace Tiralta\AI\Services;
 
-use Velora\AI\Providers\ClaudeProvider;
-use Velora\AI\Providers\GeminiProvider;
-use Velora\AI\Providers\OpenAIProvider;
-use Velora\AI\Providers\TesseractProvider;
-use Velora\Core\Config;
+use Tiralta\AI\Providers\ClaudeProvider;
+use Tiralta\AI\Providers\GeminiProvider;
+use Tiralta\AI\Providers\OpenAIProvider;
+use Tiralta\AI\Providers\TesseractProvider;
+use Tiralta\Core\Config;
 
 /**
  * Server-side source of truth for provider definitions and validation allowlists.

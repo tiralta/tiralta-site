@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Velora\AI\Repositories;
+namespace Tiralta\AI\Repositories;
 
 use PDO;
-use Velora\Core\Database;
+use Tiralta\Core\Database;
 
 /**
  * Base repository for AI module.

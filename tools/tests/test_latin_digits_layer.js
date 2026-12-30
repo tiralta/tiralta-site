@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * VELORA — G5 Latin-digit display-layer runtime regression.
+ * TIRALTA — G5 Latin-digit display-layer runtime regression.
  *
  * Executes the REAL shipped asset public/assets/velora-latin-digits.js in a vm
  * context with a minimal DOM stub and asserts the canonical numeric display
@@ -11,7 +11,7 @@
  *      actually fail (no false PASS).
  *   T2 — after the patch, Intl.NumberFormat('fa-IR') / toLocaleString /
  *      toLocaleDateString return pure Latin digits with the value preserved.
- *   T3 — VeloraLatinDigits.toLatin maps Persian (۱۳۱.۴۰), Arabic-Indic
+ *   T3 — TiraltaLatinDigits.toLatin maps Persian (۱۳۱.۴۰), Arabic-Indic
  *      (١٣١٫٤٠) and mixed forms to canonical Latin with the same value.
  *   T4 — <html lang="fa"> is locked to fa-IR-u-nu-latn + data-numbering=latn.
  *   T5 — input .value assignments are normalized (password never touched).
@@ -138,10 +138,10 @@ const post = JSON.parse(vm.runInContext(`JSON.stringify({
   nls: (131.4).toLocaleString('fa-IR'),
   nlsMoney: (3342.15).toLocaleString('fa-IR'),
   date: new Date(2026, 7, 30).toLocaleDateString('fa-IR'),
-  latin: VeloraLatinDigits.toLatin('۱۳۱.۴۰'),
-  latinAr: VeloraLatinDigits.toLatin('١٣١٫٤٠'),
-  latinMixed: VeloraLatinDigits.toLatin('۱۳۱.40'),
-  latinTh: VeloraLatinDigits.toLatin('١٬٢٣٤٫٥٦'),
+  latin: TiraltaLatinDigits.toLatin('۱۳۱.۴۰'),
+  latinAr: TiraltaLatinDigits.toLatin('١٣١٫٤٠'),
+  latinMixed: TiraltaLatinDigits.toLatin('۱۳۱.40'),
+  latinTh: TiraltaLatinDigits.toLatin('١٬٢٣٤٫٥٦'),
   lang: document.documentElement.getAttribute('lang'),
   numbering: document.documentElement.getAttribute('data-numbering'),
   title: document.title

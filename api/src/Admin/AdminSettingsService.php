@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Velora\Admin;
+namespace Tiralta\Admin;
 
-use Velora\Core\Exceptions\ValidationException;
-use Velora\Core\IntegrationSettingsRepository;
-use Velora\Core\PlatformSettings;
+use Tiralta\Core\Exceptions\ValidationException;
+use Tiralta\Core\IntegrationSettingsRepository;
+use Tiralta\Core\PlatformSettings;
 
 /**
  * Phase 8 (8a) — Settings Write: strict-allowlist operational settings.

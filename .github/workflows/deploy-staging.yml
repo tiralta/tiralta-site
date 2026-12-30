@@ -74,9 +74,9 @@ jobs:
   # ── بکاپ تازه و راستی‌آزمایی‌شده‌ی دیتابیس STAGING (اجباری — BACKUP GATE) ──
   # همیشه و بدون استثنا اجرا می‌شود (ورودی قدیمی with_db_backup_gate منسوخ است و
   # نادیده گرفته می‌شود). از reusable workflow مختص staging
-  # استفاده می‌کند (velora-db-backup-staging.yml) که فقط با STAGING_FTP_* و آدرس
+  # استفاده می‌کند (tiralta-db-backup-staging.yml) که فقط با STAGING_FTP_* و آدرس
   # staging.veloratrade.ir کار می‌کند و دامپ را به‌صورت Release Asset در ریپوی
-  # PRIVATE veloratrade/velora-backups ذخیره و بایت‌به‌بایت راستی‌آزمایی می‌کند.
+  # PRIVATE tiralta/tiralta-backups ذخیره و بایت‌به‌بایت راستی‌آزمایی می‌کند.
   # اگر بکاپ/آپلود شکست بخورد، این job fail می‌شود و deploy اجرا نخواهد شد (fail-closed).
   db_backup:
     name: بکاپ تازه‌ی دیتابیس staging → ریپوی private
@@ -85,7 +85,7 @@ jobs:
     # FRESH verified backup. Unconditional — the old opt-in input is ignored and
     # there is no skip flag. If this job fails, the deploy below cannot proceed.
     secrets: inherit
-    uses: ./.github/workflows/velora-db-backup-staging.yml
+    uses: ./.github/workflows/tiralta-db-backup-staging.yml
 
   # ── مهاجرت اسکیمای ترید (v1.0 Phase 2A + v1.1 Phase 5) روی STAGING — opt-in ──
   # حالت check فقط گزارش می‌دهد؛ حالت apply افزودنی و idempotent است و چون بعد از
@@ -136,7 +136,7 @@ jobs:
           # Canonical gate implementation. Consumes the reusable backup workflow's
           # machine-verifiable outputs — never log messages, assumptions, or old
           # backups. Any missing/invalid item aborts the deploy here.
-          python3 ops/velora-mgmt/backup_gate.py
+          python3 ops/tiralta-mgmt/backup_gate.py
           echo "Deploy is authorized by backup $BACKUP_ID (release ${RELEASE_TAG:-?}, sha256 ${SHA256:-?})"
 
       - name: ساخت docroot استیجینگ
@@ -263,7 +263,7 @@ jobs:
           # متفاوت (مثل localized/.csp-release.json، ۳۸۶ بایت در هر دو نسخه)
           # به‌اشتباه skip می‌شد. راه‌حل اول (--transfer-all) در PR #38/#39 کار
           # کرد اما هزینه‌اش این بود که هر ۷۱۷ فایل بسته (~۳۰ مگابایت) در *هر*
-          # دیپلوی، حتی بدون تغییر، دوباره کامل آپلود شوند — با رشد Velora این
+          # دیپلوی، حتی بدون تغییر، دوباره کامل آپلود شوند — با رشد Tiralta این
           # هزینه فقط بزرگ‌تر می‌شود.
           #
           # راه‌حل این PR: فایل‌های امنیتی-حیاتی (آرایه CRITICAL_DEPLOY_FILES در
@@ -543,5 +543,5 @@ jobs:
     name: راستی‌آزمایی دیتابیس staging پس از انتشار (read-only)
     needs: deploy-staging
     if: ${{ !cancelled() && inputs.with_postdeploy_db_verify && needs['deploy-staging'].result == 'success' }}
-    uses: ./.github/workflows/velora-db-verify-staging.yml
+    uses: ./.github/workflows/tiralta-db-verify-staging.yml
     secrets: inherit

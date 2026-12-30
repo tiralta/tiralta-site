@@ -16,20 +16,20 @@ EXPECTED_KEYS = {
     "common.velora.is.a.trade.journaling.performance.analytics.64749ca5",
 }
 assert FA_KEYS == EXPECTED_KEYS
-assert default_token(POLICY) == "VELORA"
-assert message_token(POLICY, "fa", next(iter(FA_KEYS))) == "ولورا"
-assert message_token(POLICY, "en", next(iter(FA_KEYS))) == "VELORA"
-assert message_token(POLICY, "fa", "common.velora.2e043621") == "VELORA"
-assert not invalid_display_brand("© ۲۰۲۶ ولورا.", POLICY, "ولورا")
-assert invalid_display_brand("© ۲۰۲۶ VELORA.", POLICY, "ولورا")
-assert invalid_display_brand("نام ولورا", POLICY, "VELORA")
-assert not invalid_display_brand("نام VELORA", POLICY, "VELORA")
+assert default_token(POLICY) == "TIRALTA"
+assert message_token(POLICY, "fa", next(iter(FA_KEYS))) == "تیرالتا"
+assert message_token(POLICY, "en", next(iter(FA_KEYS))) == "TIRALTA"
+assert message_token(POLICY, "fa", "common.velora.2e043621") == "TIRALTA"
+assert not invalid_display_brand("© ۲۰۲۶ تیرالتا.", POLICY, "تیرالتا")
+assert invalid_display_brand("© ۲۰۲۶ TIRALTA.", POLICY, "تیرالتا")
+assert invalid_display_brand("نام تیرالتا", POLICY, "TIRALTA")
+assert not invalid_display_brand("نام TIRALTA", POLICY, "TIRALTA")
 
 for locale in ("fa", "en"):
     messages = json.loads((ROOT / f"public/locales/{locale}.json").read_text(encoding="utf-8"))["messages"]
     for key in EXPECTED_KEYS:
         expected = message_token(POLICY, locale, key)
         assert expected in messages[key], (locale, key, expected, messages[key])
-assert json.loads((ROOT / "public/locales/fa.json").read_text(encoding="utf-8"))["messages"]["common.velora.2e043621"] == "VELORA"
+assert json.loads((ROOT / "public/locales/fa.json").read_text(encoding="utf-8"))["messages"]["common.velora.2e043621"] == "TIRALTA"
 
-print("BRAND_POLICY_TEST_OK localized_locale=fa allowlisted_messages=2 default_brand=VELORA other_occurrences=VELORA")
+print("BRAND_POLICY_TEST_OK localized_locale=fa allowlisted_messages=2 default_brand=TIRALTA other_occurrences=TIRALTA")

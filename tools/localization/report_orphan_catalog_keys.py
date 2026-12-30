@@ -16,7 +16,7 @@ Scanned reference sources (mirrors validate_localization.py's own scan,
 kept intentionally simpler/self-contained to avoid coupling to that
 module's internal closures):
   * every ``localized/**/*.html`` output: ``data-i18n*`` attributes and
-    inline ``t()``/``tr()``/``errorMessage()``/``VeloraLocale.t()`` calls;
+    inline ``t()``/``tr()``/``errorMessage()``/``TiraltaLocale.t()`` calls;
   * every canonical template under the route contract's canonical paths
     (covers server-rendered / not-yet-built templates too);
   * every ``public/assets/*.js`` file (excluding the generated locale
@@ -51,7 +51,7 @@ DEFAULT_ALLOWLIST = DEFAULT_REPO_ROOT / 'tools' / 'localization' / 'catalog-qual
 # catalog prefix — the same technique that already prevents PHP code
 # like ``Config::get('foo.bar')`` from being misread as a catalog key).
 CALL_PATTERN = re.compile(
-    r"\b(?:VeloraLocale\.)?(?:t|tr|errorMessage)\(\s*"
+    r"\b(?:TiraltaLocale\.)?(?:t|tr|errorMessage)\(\s*"
     r"(?:[^,()'\"]+\s*,\s*)?(['\"])([a-zA-Z0-9_.-]+)\1"
 )
 QUOTED_KEY_PATTERN = re.compile(
@@ -238,7 +238,7 @@ def main(argv: list[str] | None = None) -> int:
     union = set().union(*(set(keys) for keys in orphans.values()))
     stale = sorted(allowlist - union)
 
-    print("VELORA orphan catalog-key report")
+    print("TIRALTA orphan catalog-key report")
     total = 0
     unexpected_total = 0
     allowlisted_total = 0

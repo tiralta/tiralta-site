@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Velora\Core;
+namespace Tiralta\Core;
 
-use Velora\Core\Exceptions\ApiException;
+use Tiralta\Core\Exceptions\ApiException;
 
 /**
  * Rate limiter سبک (DB-based) — برای اندپوینت‌های حساس (لاگین/ثبت‌نام/بازیابی رمز).

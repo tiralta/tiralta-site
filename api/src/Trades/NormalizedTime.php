@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Velora\Trades;
+namespace Tiralta\Trades;
 
 /**
  * Immutable result of {@see TradeTimeNormalizer::normalize()}.

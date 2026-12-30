@@ -47,8 +47,8 @@ jobs:
           }
           @unlink(__FILE__);
           require dirname(__DIR__) . '/api/src/bootstrap.php';
-          use Velora\Core\Config;
-          use Velora\AI\Providers\GeminiProvider;
+          use Tiralta\Core\Config;
+          use Tiralta\AI\Providers\GeminiProvider;
 
           $key = Config::env('GEMINI_API_KEY','');
           $model = Config::env('GEMINI_MODEL','');

@@ -1,5 +1,5 @@
 {
-  "package": "VELORA v0.2 host test root-extract patch",
+  "package": "TIRALTA v0.2 host test root-extract patch",
   "extract_into": "existing project root",
   "changed_application_files": [
     "404.html",

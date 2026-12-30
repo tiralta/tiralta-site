@@ -1,4 +1,4 @@
-# گیت دائمی کیفیت — Velora Quality Gate
+# گیت دائمی کیفیت — Tiralta Quality Gate
 #
 # لایهٔ دائمی جلوگیری از Regression برای: Authentication / Email System /
 # Security / Localization / Release Validation. نگاشت کامل bug→test در

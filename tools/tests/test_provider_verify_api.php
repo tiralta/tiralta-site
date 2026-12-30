@@ -138,13 +138,13 @@ if (!is_file($ROOT . '/config/velora.env')) {
 ini_set('error_log', $ROOT . '/logs/php-error.log');
 require dirname(__DIR__, 2) . '/api/src/bootstrap.php';
 
-use Velora\Admin\AIConfigController;
-use Velora\Admin\EffectiveConfigController;
-use Velora\AI\Providers\GeminiCredentialVerifier;
-use Velora\AI\Services\ProviderVerifierRegistry;
-use Velora\AI\Repositories\AICredentialMetadataRepository;
-use Velora\Auth\AuthMiddleware;
-use Velora\Core\Request;
+use Tiralta\Admin\AIConfigController;
+use Tiralta\Admin\EffectiveConfigController;
+use Tiralta\AI\Providers\GeminiCredentialVerifier;
+use Tiralta\AI\Services\ProviderVerifierRegistry;
+use Tiralta\AI\Repositories\AICredentialMetadataRepository;
+use Tiralta\Auth\AuthMiddleware;
+use Tiralta\Core\Request;
 
 $pdo = new PDO('sqlite:' . $ROOT . '/data/velora.sqlite');
 $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
@@ -213,7 +213,7 @@ switch ($case) {
         try {
             (AuthMiddleware::adminOnly())($request);
             echo json_encode(['error' => ['code' => 'MUST_HAVE_FAILED']]);
-        } catch (\Velora\Core\Exceptions\ForbiddenException $e) {
+        } catch (\Tiralta\Core\Exceptions\ForbiddenException $e) {
             http_response_code(403);
             echo json_encode(['status' => 'error', 'data' => null, 'error' => ['code' => $e->errorCode(), 'message' => $e->getMessage()]]);
         }
@@ -228,9 +228,9 @@ switch ($case) {
         $near = 0; $exceeded = 0;
         for ($i = 1; $i <= 16; $i++) {
             try {
-                \Velora\Core\RateLimiter::hit('admin-provider-verify', 15, 300);
+                \Tiralta\Core\RateLimiter::hit('admin-provider-verify', 15, 300);
                 $near = $i;
-            } catch (\Velora\Core\Exceptions\ApiException $e) {
+            } catch (\Tiralta\Core\Exceptions\ApiException $e) {
                 $exceeded = $e->httpStatus();
             }
         }
@@ -244,7 +244,7 @@ switch ($case) {
         try {
             (AuthMiddleware::adminOnly())($request);
             echo json_encode(['error' => ['code' => 'MUST_HAVE_FAILED']]);
-        } catch (\Velora\Core\Exceptions\ForbiddenException $e) {
+        } catch (\Tiralta\Core\Exceptions\ForbiddenException $e) {
             http_response_code(403);
             echo json_encode(['status' => 'error', 'data' => null, 'error' => ['code' => $e->errorCode(), 'message' => $e->getMessage()]]);
         }

@@ -37,7 +37,7 @@ Working tree only; Phase A–E changes preserved. `HEAD 742636930ae26cb6e645e1b5
 3. **Controller** — new `api/src/Admin/FeatureFlagController.php`: `GET /api/v1/admin/feature-flags` (list canonical + persisted + effective + env), `PATCH /api/v1/admin/feature-flags/{feature}` (enable/disable + rollout%, rate-limited, validate allowlist + 0–100, **super_admin** audit `feature_flag.updated/enabled/disabled`, old→new safe metadata).
 4. **Routes** — `api/index.php`.
 5. **Runtime chain** — `Admin UI → API → requirePermission(P_FEATURE_FLAGS_EDIT) → FeatureFlagController → AIFeatureFlagRepository (ai_feature_flags) → audit → AIFeatureGuard/AIFeatureFlagRepository::isEnabled → runtime consumer` (server source of truth).
-6. **Localization** — `admin.flags.*` en/fa keys + `VeloraAdminFlagKeys` inline map; rebuild.
+6. **Localization** — `admin.flags.*` en/fa keys + `TiraltaAdminFlagKeys` inline map; rebuild.
 7. **Frontend** — new "Feature Flags" admin module card (list + status + rollout targeting + Enable/Disable/Edit-targeting + confirmation dialog + server refresh + loading/error/unauth states; FA/EN; responsive).
 8. **Tests** — backend harness (`test_feature_flags.php`) + browser E2E (`browser_verify_phase_f.mjs`).
 

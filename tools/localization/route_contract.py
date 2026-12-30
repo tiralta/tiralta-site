@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Shared, read-only route contract loader for Velora localization tooling.
+"""Shared, read-only route contract loader for Tiralta localization tooling.
 
 The loader makes ``tools/localization/routes.json`` and
 ``public/locales/manifest.json`` the only routing inputs. It validates canonical
@@ -173,7 +173,7 @@ def load_route_contract(
     routes_path: str | Path = DEFAULT_ROUTES_PATH,
     manifest_path: str | Path = DEFAULT_MANIFEST_PATH,
 ) -> RouteContract:
-    """Load and validate Velora's route/localization contract.
+    """Load and validate Tiralta's route/localization contract.
 
     The function is read-only. It never requires generated localized files to
     exist because ``expected_outputs`` is also used before a build. Canonical

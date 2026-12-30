@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Velora\Admin;
+namespace Tiralta\Admin;
 
-use Velora\Core\Request;
-use Velora\Core\Response;
+use Tiralta\Core\Request;
+use Tiralta\Core\Response;
 
 /** Admin Overview + System Health endpoints (Modules A & F). */
 final class OverviewController

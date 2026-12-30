@@ -1,4 +1,4 @@
-# Velora AI Retention Cron Setup (cPanel)
+# Tiralta AI Retention Cron Setup (cPanel)
 
 ## Purpose
 
@@ -59,7 +59,7 @@ php api/workers/ai_retention_cleanup.php --execute
 
 Expected output:
 ```
-[VELORA AI RETENTION] Driver: mysql, Retention: 30 days, Mode: DRY-RUN
+[TIRALTA AI RETENTION] Driver: mysql, Retention: 30 days, Mode: DRY-RUN
 Cutoff: 2024-11-25 00:00:00
   ai_requests: 123 rows to delete
   ai_provider_logs: 456 rows to delete

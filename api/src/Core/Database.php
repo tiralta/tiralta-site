@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Velora\Core;
+namespace Tiralta\Core;
 
 use PDO;
 use PDOException;
-use Velora\Core\Exceptions\ServiceUnavailableException;
+use Tiralta\Core\Exceptions\ServiceUnavailableException;
 
 /**
  * PDO connection manager (singleton).

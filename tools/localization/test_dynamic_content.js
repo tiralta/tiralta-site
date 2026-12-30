@@ -83,11 +83,11 @@ async function main() {
       return call.promise;
     },
   };
-  const window = { VeloraLocale: locale, VeloraData: data };
+  const window = { TiraltaLocale: locale, TiraltaData: data };
   const context = vm.createContext({ window, document, console, setImmediate });
   const scriptPath = path.resolve(__dirname, '../../public/assets/velora-dynamic-content.js');
   vm.runInContext(fs.readFileSync(scriptPath, 'utf8'), context, { filename: scriptPath });
-  const dynamic = window.VeloraDynamicContent;
+  const dynamic = window.TiraltaDynamicContent;
 
   // Original copy paints synchronously, and an old locale response cannot repaint after a switch.
   const node = contentNode({

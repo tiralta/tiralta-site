@@ -2,8 +2,8 @@
 
 **Status:** Accepted
 **Date:** 2026-09-14
-**Scope:** `.github/workflows/velora-mgmt.yml` + `ops/velora-mgmt/probe/mgmt_probe.php.tmpl`
-**Supersedes:** nothing. **Amends:** the transport note in `ops/velora-mgmt/SECURITY.md` (2026-09-09).
+**Scope:** `.github/workflows/tiralta-mgmt.yml` + `ops/tiralta-mgmt/probe/mgmt_probe.php.tmpl`
+**Supersedes:** nothing. **Amends:** the transport note in `ops/tiralta-mgmt/SECURITY.md` (2026-09-09).
 
 ---
 
@@ -124,7 +124,7 @@ Residual risk assessment:
 - **Exposure window:** seconds per run, only while a Census is actively dispatched.
 - **Probe contents are non-secret** — repository-defined metadata queries; the template is public in this repository.
 - **Database credentials are never transmitted** — they are read server-side; a MITM on the FTP channel does not obtain them.
-- **Not a new exposure class:** 19 existing workflows (`deploy.yml`, `velora-db-backup.yml`, all staging migrations) already use `ftp:ssl-allow no` — full plaintext. This ADR's transport is **strictly stronger** than the repository's prevailing practice.
+- **Not a new exposure class:** 19 existing workflows (`deploy.yml`, `tiralta-db-backup.yml`, all staging migrations) already use `ftp:ssl-allow no` — full plaintext. This ADR's transport is **strictly stronger** than the repository's prevailing practice.
 - **Accepted trade-off:** an unauthenticated-but-encrypted channel for a short-lived, read-only diagnostic, versus an indefinitely blocked Census and therefore a blocked migration programme.
 
 **Compensating control:** should the FTP credentials ever be suspected of compromise, rotate
@@ -138,10 +138,10 @@ relaxation of HTTPS verification. Both remain prohibited for this workflow.
 ## Consequences
 
 - The read-only Census is no longer blocked by certificate trust.
-- Future agents **must not** reintroduce `ssl:verify-certificate yes` in `velora-mgmt.yml` as a mandatory prerequisite. The setting is deliberate and documented at the call site.
+- Future agents **must not** reintroduce `ssl:verify-certificate yes` in `tiralta-mgmt.yml` as a mandatory prerequisite. The setting is deliberate and documented at the call site.
 - No certificate files, certificate secrets, or certificate-management processes are introduced. Nothing must be provisioned, renewed, or rotated for Census to run.
 - The database access model is **unchanged**. This ADR alters file-transport trust only.
-- `ops/velora-mgmt/SECURITY.md` (2026-09-09) recorded the certificate failure as "a separate owner decision". **This ADR is that decision.**
+- `ops/tiralta-mgmt/SECURITY.md` (2026-09-09) recorded the certificate failure as "a separate owner decision". **This ADR is that decision.**
 
 ---
 
@@ -157,6 +157,6 @@ relaxation of HTTPS verification. Both remain prohibited for this workflow.
 This ADR authorises the transport. It does **not** constitute evidence that a Census has run.
 
 **No production database has been queried.** A real Production Census remains outstanding and
-requires an explicit owner dispatch of `velora-mgmt.yml` with `environment=production`,
+requires an explicit owner dispatch of `tiralta-mgmt.yml` with `environment=production`,
 `mode=inspect`. Until that produces a JSON result, production schema state stays
 **UNVERIFIED**.

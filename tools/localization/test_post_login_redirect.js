@@ -39,8 +39,8 @@ for (const rel of targets) {
 
   // 3. After setSession, navigation must use dashboardUrl(), not a literal
   //    (allowing for the R3 persistence-await block between them).
-  const setSessionIdx = html.indexOf('VeloraData.setSession');
-  assert(setSessionIdx !== -1, `${rel}: missing VeloraData.setSession call`);
+  const setSessionIdx = html.indexOf('TiraltaData.setSession');
+  assert(setSessionIdx !== -1, `${rel}: missing TiraltaData.setSession call`);
   const after = html.slice(setSessionIdx, setSessionIdx + 1200);
   assert(/location\.replace\(\s*dashboardUrl\s*\(\s*\)\s*\)/.test(after),
     `${rel}: post-setSession navigation is not dashboardUrl()`);
@@ -50,8 +50,8 @@ for (const rel of targets) {
 //    on first login (R4).
 for (const rel of ['register/index.html', 'localized/en/register/index.html', 'localized/fa/register/index.html']) {
   const html = read(rel);
-  assert(/(?:["']?locale["']?)\s*:\s*VeloraLocale\.locale/.test(html),
-    `${rel}: register payload does not send locale: VeloraLocale.locale`);
+  assert(/(?:["']?locale["']?)\s*:\s*TiraltaLocale\.locale/.test(html),
+    `${rel}: register payload does not send locale: TiraltaLocale.locale`);
 }
 
 console.log('POST_LOGIN_REDIRECT_TEST_OK files=' + targets.length + ' locale_prefixed_dashboard=true register_sends_locale=true');

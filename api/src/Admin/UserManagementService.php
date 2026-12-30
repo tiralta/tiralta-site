@@ -2,21 +2,21 @@
 
 declare(strict_types=1);
 
-namespace Velora\Admin;
+namespace Tiralta\Admin;
 
-use Velora\Core\Config;
-use Velora\Core\Database;
-use Velora\Core\Exceptions\ConflictException;
-use Velora\Core\Exceptions\ForbiddenException;
-use Velora\Core\Exceptions\NotFoundException;
-use Velora\Core\Exceptions\ValidationException;
-use Velora\Auth\AuthEventRepository;
-use Velora\Auth\EmailVerificationRepository;
-use Velora\Auth\SessionRepository;
-use Velora\Auth\UserDeviceRepository;
-use Velora\Auth\PasswordService;
-use Velora\Auth\Role;
-use Velora\Auth\UserRepository;
+use Tiralta\Core\Config;
+use Tiralta\Core\Database;
+use Tiralta\Core\Exceptions\ConflictException;
+use Tiralta\Core\Exceptions\ForbiddenException;
+use Tiralta\Core\Exceptions\NotFoundException;
+use Tiralta\Core\Exceptions\ValidationException;
+use Tiralta\Auth\AuthEventRepository;
+use Tiralta\Auth\EmailVerificationRepository;
+use Tiralta\Auth\SessionRepository;
+use Tiralta\Auth\UserDeviceRepository;
+use Tiralta\Auth\PasswordService;
+use Tiralta\Auth\Role;
+use Tiralta\Auth\UserRepository;
 
 /**
  * Professional User Management (Module B).
@@ -97,7 +97,7 @@ final class UserManagementService
         $localeInput = strtolower(trim((string) ($data['locale'] ?? '')));
         $locale = 'fa';
         if ($localeInput !== '') {
-            $i18n = \Velora\Core\Locale\LocaleManager::getInstance();
+            $i18n = \Tiralta\Core\Locale\LocaleManager::getInstance();
             if (!$i18n->supports($localeInput)) {
                 throw new ValidationException('Unsupported locale.', ['locale' => ['code' => 'INVALID_LOCALE']]);
             }
@@ -140,7 +140,7 @@ final class UserManagementService
         $verifyUrl = rtrim((string) Config::get('frontend_url', 'https://veloratrade.ir'), '/') . '/verify-email#token=' . rawurlencode($token);
         $emailSent = false;
         try {
-            $emailSent = \Velora\Core\NotificationService::sendVerificationEmail(
+            $emailSent = \Tiralta\Core\NotificationService::sendVerificationEmail(
                 $email,
                 $fullName,
                 $verifyUrl,
@@ -231,7 +231,7 @@ final class UserManagementService
         ]);
 
         // ---- one-time acceptance token via the EXISTING reset repository ----
-        $resets = new \Velora\Auth\PasswordResetRepository();
+        $resets = new \Tiralta\Auth\PasswordResetRepository();
         $resets->invalidateAllForUser($userId);
         $token = bin2hex(random_bytes(32));
         $resets->create($userId, hash('sha256', $token), self::INVITE_TTL_SEC);
@@ -242,7 +242,7 @@ final class UserManagementService
 
         $emailSent = false;
         try {
-            $emailSent = \Velora\Core\NotificationService::sendAdminInviteEmail(
+            $emailSent = \Tiralta\Core\NotificationService::sendAdminInviteEmail(
                 $email,
                 $fullName,
                 $inviteUrl,
@@ -633,7 +633,7 @@ final class UserManagementService
         if ($this->findUser($id) === null) {
             throw new NotFoundException('User not found.', 'USER_NOT_FOUND');
         }
-        $audit = new \Velora\Admin\AdminAuditLogRepository();
+        $audit = new \Tiralta\Admin\AdminAuditLogRepository();
         $filters['target_type'] = 'user';
         $filters['target_id'] = (string) $id;
         return $audit->list($filters, $page, $perPage);
@@ -773,7 +773,7 @@ final class UserManagementService
             throw new NotFoundException('User not found.', 'USER_NOT_FOUND');
         }
         $this->assertTargetManipulable($target, $requesterRole);
-        $repo = new \Velora\Auth\SessionRepository();
+        $repo = new \Tiralta\Auth\SessionRepository();
         $c = Database::connection()->prepare('SELECT COUNT(*) AS n FROM user_sessions WHERE user_id = :id AND revoked_at IS NULL');
         $c->execute(['id' => $id]);
         $n = (int) $c->fetch()['n'];
@@ -813,7 +813,7 @@ final class UserManagementService
             $stmt->execute(['ts' => gmdate('Y-m-d H:i:s'), 'id' => $id]);
             $changed = $stmt->rowCount() === 1;
 
-            (new \Velora\Auth\EmailVerificationRepository())->invalidateAllForUser($id);
+            (new \Tiralta\Auth\EmailVerificationRepository())->invalidateAllForUser($id);
 
             $pdo->commit();
         } catch (\Throwable $e) {

@@ -2,7 +2,7 @@
 declare(strict_types=1);
 
 /**
- * VELORA localized HTML front controller for cPanel/LiteSpeed.
+ * TIRALTA localized HTML front controller for cPanel/LiteSpeed.
  *
  * Locale contract: an explicit supported locale URL prefix is authoritative; for
  * ordinary unprefixed navigation, a signed-in user's saved preference
@@ -81,7 +81,7 @@ $refreshToken = $_COOKIE['__Host-velora_refresh'] ?? null;
 if (is_string($refreshToken) && $refreshToken !== '' && strlen($refreshToken) <= 128) {
     try {
         require_once $root . '/api/src/bootstrap.php';
-        $pdo = \Velora\Core\Database::connection();
+        $pdo = \Tiralta\Core\Database::connection();
         $stmt = $pdo->prepare(
             'SELECT s.id, u.id AS user_id, u.role
                FROM user_sessions s INNER JOIN users u ON u.id = s.user_id

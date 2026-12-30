@@ -2,16 +2,16 @@
 
 declare(strict_types=1);
 
-namespace Velora\Admin;
+namespace Tiralta\Admin;
 
-use Velora\Core\Request;
-use Velora\Core\Response;
-use Velora\Core\Exceptions\NotFoundException;
-use Velora\Core\Exceptions\ValidationException;
-use Velora\Core\RateLimiter;
-use Velora\Core\Validation;
-use Velora\Auth\Role;
-use Velora\Trades\TradeRepository;
+use Tiralta\Core\Request;
+use Tiralta\Core\Response;
+use Tiralta\Core\Exceptions\NotFoundException;
+use Tiralta\Core\Exceptions\ValidationException;
+use Tiralta\Core\RateLimiter;
+use Tiralta\Core\Validation;
+use Tiralta\Auth\Role;
+use Tiralta\Trades\TradeRepository;
 
 /**
  * Protected Admin user-management actions (Module B / Module C).

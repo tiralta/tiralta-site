@@ -43,11 +43,11 @@ file_put_contents($root . '/config/velora.env', implode("\n", [
 ]) . "\n");
 require dirname(__DIR__, 2) . '/api/src/bootstrap.php';
 
-use Velora\Core\Database;
-use Velora\Trades\MarketSessionSpec;
-use Velora\Trades\SessionWindow;
-use Velora\Trades\TradingSessionEngine;
-use Velora\Trades\TradeService;
+use Tiralta\Core\Database;
+use Tiralta\Trades\MarketSessionSpec;
+use Tiralta\Trades\SessionWindow;
+use Tiralta\Trades\TradingSessionEngine;
+use Tiralta\Trades\TradeService;
 
 // ---------------------------------------------------------------------------
 // G1/G2: production stays UNCONFIGURED — no active labels.

@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 /**
- * VELORA — ابزار تشخیصی (diag)
+ * TIRALTA — ابزار تشخیصی (diag)
  * این فایل را کنار index.php در پوشه api/ آپلود کنید و در مرورگر باز کنید.
  * خروجی آن را کپی کنید و برای من بفرستید.
  *
@@ -33,7 +33,7 @@ echo "   getenv بعد از putenv: '" . (getenv('VELORA_TEST') ?: 'خالی') .
 
 // 3) مقادیری که کد واقعاً استفاده می‌کند
 require $apiRoot . '/src/bootstrap.php';
-$cfg = \Velora\Core\Config::get('db', []);
+$cfg = \Tiralta\Core\Config::get('db', []);
 echo "\n3) مقادیر دیتابیس که کد استفاده می‌کند:\n";
 foreach ($cfg as $k => $v) {
     if ($k === 'pass') { $v = '********'; }
@@ -43,7 +43,7 @@ foreach ($cfg as $k => $v) {
 // 4) تست اتصال واقعی
 echo "\n4) تست اتصال به دیتابیس:\n";
 try {
-    $pdo = \Velora\Core\Database::connection();
+    $pdo = \Tiralta\Core\Database::connection();
     echo "   اتصال برقرار شد ✅\n";
     $tables = $pdo->query("SHOW TABLES")->fetchAll(PDO::FETCH_COLUMN);
     echo "   جدول‌ها: " . (count($tables) ? implode(', ', $tables) : "(هیچ جدولی نیست — schema.sql را import کنید)") . "\n";

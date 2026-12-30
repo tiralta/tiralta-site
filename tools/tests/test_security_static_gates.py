@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""VELORA — static security/enforcement gates (G10/G11/G12, static-verified).
+"""TIRALTA — static security/enforcement gates (G10/G11/G12, static-verified).
 
 These gates are static evidence ONLY. They never claim runtime security:
 runtime IDOR / RBAC / live-MetaAPI verification is reported separately in the

@@ -3,12 +3,12 @@
   "doc": "Runtime locale integrity allowlist. Values legitimately NOT localized, matched against application-owned UI text/attributes only. match: 'exact' (default) compares the whole trimmed value; 'regex' searches; contains:true allows a token inside a longer value. Every entry needs a category and a reason. NO broad bypasses (no 'allow all English/Persian', no per-file/per-route blanket rules).",
   "tokens": [
     {
-      "value": "VELORA",
+      "value": "TIRALTA",
       "category": "brand-name",
       "reason": "Product wordmark (rendered latin in both locales, per real veloratrade.ir brand)."
     },
     {
-      "value": "Velora",
+      "value": "Tiralta",
       "category": "brand-name",
       "reason": "Product name in copy."
     },
@@ -111,7 +111,7 @@
       "reason": "Raw backend plan enums rendered as data chips."
     },
     {
-      "value": "Velora — Trading OS",
+      "value": "Tiralta — Trading OS",
       "category": "brand-name",
       "reason": "Brand aria-label on the logo block (PR #124 real brand); latin brand in both locales."
     },

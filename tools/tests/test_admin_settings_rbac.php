@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-use Velora\Admin\SettingsController;
-use Velora\Auth\AuthMiddleware;
-use Velora\Auth\Role;
-use Velora\Auth\UserRepository;
-use Velora\Core\Exceptions\ApiException;
-use Velora\Core\PlatformSettings;
-use Velora\Core\RateLimiter;
-use Velora\Core\Request;
+use Tiralta\Admin\SettingsController;
+use Tiralta\Auth\AuthMiddleware;
+use Tiralta\Auth\Role;
+use Tiralta\Auth\UserRepository;
+use Tiralta\Core\Exceptions\ApiException;
+use Tiralta\Core\PlatformSettings;
+use Tiralta\Core\RateLimiter;
+use Tiralta\Core\Request;
 
 /**
  * Phase 8 (8a) — Settings Write RBAC + behavior harness.
@@ -158,7 +158,7 @@ putenv('DB_DATABASE=' . $ROOTC . '/data/velora.sqlite');
 putenv('PLATFORM_DEFAULT_LOCALE');
 require dirname(__DIR__, 2) . '/api/src/bootstrap.php';
 
-$pdo = \Velora\Core\Database::connection();
+$pdo = \Tiralta\Core\Database::connection();
 $pdo->setAttribute(\PDO::ATTR_ERRMODE, \PDO::ERRMODE_EXCEPTION);
 
 function deny(callable $fn): void
@@ -167,9 +167,9 @@ function deny(callable $fn): void
         $fn();
         echo json_encode(['ok' => true]);
     } catch (\Throwable $e) {
-        http_response_code($e instanceof \Velora\Core\Exceptions\ApiException ? $e->httpStatus() : 500);
+        http_response_code($e instanceof \Tiralta\Core\Exceptions\ApiException ? $e->httpStatus() : 500);
         echo json_encode(['error' => [
-            'code' => $e instanceof \Velora\Core\Exceptions\ApiException ? $e->errorCode() : 'X',
+            'code' => $e instanceof \Tiralta\Core\Exceptions\ApiException ? $e->errorCode() : 'X',
             'class' => get_class($e),
         ]]);
     }
@@ -223,7 +223,7 @@ switch ($case) {
     case 'put_bad_value': deny(fn () => $ctrl->update(mkRequest('/api/v1/admin/settings/platform.default_locale', [], 'super_admin', 1, ['value' => 'de'], 'PUT'), ['key' => 'platform.default_locale'])); break;
     case 'put_managed_elsewhere': deny(fn () => $ctrl->update(mkRequest('/api/v1/admin/settings/mail.driver', [], 'super_admin', 1, ['value' => 'smtp'], 'PUT'), ['key' => 'mail.driver'])); break;
     case 'env_semantics': {
-        $repo = new \Velora\Core\IntegrationSettingsRepository();
+        $repo = new \Tiralta\Core\IntegrationSettingsRepository();
         $out = [];
         $out['d_default'] = PlatformSettings::defaultLocale();
         $repo->set('platform.default_locale', 'en', 1);
@@ -243,7 +243,7 @@ switch ($case) {
         break;
     }
     case 'user_repo_identity': {
-        $repo = new \Velora\Core\IntegrationSettingsRepository();
+        $repo = new \Tiralta\Core\IntegrationSettingsRepository();
         $users = new UserRepository();
         $id1 = $users->create(['email' => 'p8a@velora.test', 'password_hash' => 'x', 'full_name' => 'A', 'timezone' => 'UTC']);
         $l1 = (string) $pdo->query("SELECT locale FROM users WHERE id=$id1")->fetchColumn();
@@ -255,7 +255,7 @@ switch ($case) {
         echo json_encode(['locale_unset' => $l1, 'locale_set' => $l2, 'locale_explicit' => $l3]);
         break;
     }
-    case 'stage_fa': (new \Velora\Core\IntegrationSettingsRepository())->set('platform.default_locale', 'fa', 0); echo json_encode(['ok' => true]); break;
+    case 'stage_fa': (new \Tiralta\Core\IntegrationSettingsRepository())->set('platform.default_locale', 'fa', 0); echo json_encode(['ok' => true]); break;
     case 'reset_super_ok': (function () use ($adminOnly, $managePerm, $ctrl) { $r = mkRequest('/api/v1/admin/settings/platform.default_locale', [], 'super_admin', 1, [], 'DELETE'); $adminOnly($r); $managePerm($r); $ctrl->reset($r, ['key' => 'platform.default_locale']); })(); break;
     case 'audit_rows': {
         $upd = $pdo->query("SELECT metadata_json FROM admin_audit_logs WHERE action='settings.updated' ORDER BY id DESC LIMIT 1")->fetch();
@@ -277,7 +277,7 @@ switch ($case) {
         // NOTE: not via the controller — Response::json exits inside ob_ buffers.
         // The envelope path is proven by the get_admin_ok case; here we prove the
         // service inventory content + secret sweep.
-        $svc = new \Velora\Admin\AdminSettingsService();
+        $svc = new \Tiralta\Admin\AdminSettingsService();
         $settings = $svc->inventory();
         $payload = (string) json_encode($settings);
         $sweep = preg_replace('/platform\.default_locale|ai_route_default|metaapi\.base_url|mail\.[a-z_]+/', '', $payload) ?: '';

@@ -20,7 +20,7 @@ name: App Schema Migration (Staging) — v1.7 auth_events + v1.8 support tickets
 # modes:
 #   check -> strictly read-only schema verification (no backup required);
 #   apply -> BACKUP GATE (fresh INTEGRITY_VERIFIED staging backup via the
-#            reusable velora-db-backup-staging.yml + ops/velora-mgmt/
+#            reusable tiralta-db-backup-staging.yml + ops/tiralta-mgmt/
 #            backup_gate.py) -> exact confirmation phrase -> allowlisted SQL
 #            executed in order -> post-apply schema verification (fail-closed).
 #   NO VERIFIED BACKUP -> NO APPLY. No skip/bypass/force flags exist.
@@ -80,7 +80,7 @@ jobs:
   backup:
     if: ${{ (inputs.mode || github.event.inputs.mode) == 'apply' }}
     secrets: inherit
-    uses: ./.github/workflows/velora-db-backup-staging.yml
+    uses: ./.github/workflows/tiralta-db-backup-staging.yml
 
   migrate:
     name: App-schema (v1.7/v1.8) check/apply on STAGING
@@ -120,7 +120,7 @@ jobs:
           set -euo pipefail
           # Canonical gate implementation: the mutating probe below may only run
           # when THIS step proves a fresh INTEGRITY_VERIFIED backup exists.
-          python3 ops/velora-mgmt/backup_gate.py
+          python3 ops/tiralta-mgmt/backup_gate.py
 
       - name: Install lftp
         run: |
@@ -191,7 +191,7 @@ jobs:
           )"
           python3 - <<'PY'
           import os, pathlib
-          tpl = pathlib.Path('ops/velora-mgmt/probe/app_schema_migration_probe.php.tmpl').read_text()
+          tpl = pathlib.Path('ops/tiralta-mgmt/probe/app_schema_migration_probe.php.tmpl').read_text()
           tpl = (tpl.replace('__HASH__', os.environ['HASH'])
                      .replace('__MODE__', os.environ['INPUT_MODE'])
                      .replace('__ENV__', 'staging')

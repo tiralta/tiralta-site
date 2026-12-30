@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /**
- * VELORA v0.4-v0.5 AI Foundation migration runner — staging verification.
+ * TIRALTA v0.4-v0.5 AI Foundation migration runner — staging verification.
  * CLI only, no secrets in output, idempotent.
  *
  * Usage:
@@ -23,7 +23,7 @@ if (PHP_SAPI !== 'cli') {
 
 require dirname(__DIR__) . '/src/bootstrap.php';
 
-use Velora\Core\Database;
+use Tiralta\Core\Database;
 
 $mode = $argv[1] ?? '--check';
 $isApply = $mode === '--apply' || in_array('--apply', $argv, true);
@@ -64,8 +64,8 @@ function countRows(PDO $pdo, string $table): int
 try {
     $pdo = Database::connection();
     $driver = $pdo->getAttribute(PDO::ATTR_DRIVER_NAME);
-    echo "[VELORA AI MIGRATION] Driver: $driver\n";
-    echo "[VELORA AI MIGRATION] Mode: " . ($isApply ? 'APPLY' : 'CHECK') . "\n";
+    echo "[TIRALTA AI MIGRATION] Driver: $driver\n";
+    echo "[TIRALTA AI MIGRATION] Mode: " . ($isApply ? 'APPLY' : 'CHECK') . "\n";
 
     $expectedTables = $isV05
         ? ['ai_requests', 'ai_feature_flags', 'ai_audit_logs', 'ai_feedback']
@@ -203,7 +203,7 @@ try {
     echo "RESULT: AI foundation migration applied and verified.\n";
     exit(0);
 } catch (Throwable $e) {
-    fwrite(STDERR, "[VELORA AI MIGRATION] FAILED: " . $e->getMessage() . "\n");
+    fwrite(STDERR, "[TIRALTA AI MIGRATION] FAILED: " . $e->getMessage() . "\n");
     // Never log credentials, DSN, or full stack in production
     error_log('[VELORA_AI_MIGRATION] failed: ' . $e->getMessage());
     exit(1);

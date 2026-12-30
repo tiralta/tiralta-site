@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Velora\Core\Locale;
+namespace Tiralta\Core\Locale;
 
-use Velora\Core\Request;
+use Tiralta\Core\Request;
 
 /**
- * VELORA — Locale Middleware
+ * TIRALTA — Locale Middleware
  * 
  * This middleware initializes the localization system for every request.
  * It detects the user's language and makes it available throughout the application.
@@ -16,7 +16,7 @@ use Velora\Core\Request;
  * 1. User-selected language (from request header or query parameter)
  * 2. Language saved in user's account (database)
  * 3. Browser/system language (from Accept-Language header)
- * 4. Velora default language
+ * 4. Tiralta default language
  */
 class LocaleMiddleware
 {
@@ -86,7 +86,7 @@ class LocaleMiddleware
     private static function getUserLanguage(int $userId): ?string
     {
         try {
-            $db = \Velora\Core\Database::getInstance();
+            $db = \Tiralta\Core\Database::getInstance();
             $stmt = $db->prepare('SELECT language FROM users WHERE id = ?');
             $stmt->execute([$userId]);
             $result = $stmt->fetch();
@@ -102,7 +102,7 @@ class LocaleMiddleware
     public static function updateUserLanguage(int $userId, string $language): bool
     {
         try {
-            $db = \Velora\Core\Database::getInstance();
+            $db = \Tiralta\Core\Database::getInstance();
             $stmt = $db->prepare('UPDATE users SET language = ? WHERE id = ?');
             return $stmt->execute([$language, $userId]);
         } catch (\Exception $e) {

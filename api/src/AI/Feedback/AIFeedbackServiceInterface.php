@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Velora\AI\Feedback;
+namespace Tiralta\AI\Feedback;
 
 /**
  * P1 placeholder — Feedback loop for future training.

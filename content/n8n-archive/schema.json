@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://veloratrade.ir/schemas/n8n-archive-snapshot.json",
-  "title": "Velora n8n archive snapshot (safe public export)",
+  "title": "Tiralta n8n archive snapshot (safe public export)",
   "type": "object",
   "additionalProperties": false,
   "required": [

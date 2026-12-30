@@ -143,11 +143,11 @@ if (!is_file($ROOT . '/config/velora.env')) {
 ini_set('error_log', $ROOT . '/logs/php-error.log');
 require dirname(__DIR__, 2) . '/api/src/bootstrap.php';
 
-use Velora\Admin\AIConfigController;
-use Velora\Admin\IntegrationConnectivityProbe;
-use Velora\AI\Providers\GeminiCredentialVerifier;
-use Velora\AI\Services\ProviderVerifierRegistry;
-use Velora\Core\Request;
+use Tiralta\Admin\AIConfigController;
+use Tiralta\Admin\IntegrationConnectivityProbe;
+use Tiralta\AI\Providers\GeminiCredentialVerifier;
+use Tiralta\AI\Services\ProviderVerifierRegistry;
+use Tiralta\Core\Request;
 
 $pdo = new PDO('sqlite:' . $ROOT . '/data/velora.sqlite');
 $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
@@ -189,9 +189,9 @@ switch ($case) {
     case 'verify_as_user':
         // No middleware in unit path; assert the middleware itself denies when role is user.
         $r = new ReflectionMethod($controller, 'verifyCredential');
-        $mm = new \Velora\Auth\AuthMiddleware();
+        $mm = new \Tiralta\Auth\AuthMiddleware();
         // Simulate: call the permission check directly.
-        $allowed = \Velora\Auth\Role::can('user', \Velora\Auth\Role::P_INTEGRATIONS_MANAGE);
+        $allowed = \Tiralta\Auth\Role::can('user', \Tiralta\Auth\Role::P_INTEGRATIONS_MANAGE);
         echo $allowed ? 'ALLOWED' : 'ADMIN_REQUIRED';
         exit(0);
     case 'verify_as_admin':

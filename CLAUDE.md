@@ -1,9 +1,9 @@
-# CLAUDE.md — Velora i18n contributor contract
+# CLAUDE.md — Tiralta i18n contributor contract
 
-Velora is a **bilingual** product: **Persian (`fa`)** and **English (`en`)**.
+Tiralta is a **bilingual** product: **Persian (`fa`)** and **English (`en`)**.
 This file is the mandatory i18n contract for AI assistants and code contributors.
 It does **not** create a new translation system; it documents and reinforces the
-existing Velora localization architecture.
+existing Tiralta localization architecture.
 
 ## Non-negotiable rules
 
@@ -100,7 +100,7 @@ python -m unittest tools.localization.test_report_orphan_catalog_keys -v
 
 ## What CI already enforces
 
-Velora already has existing localization validators and quality gates. Contributors
+Tiralta already has existing localization validators and quality gates. Contributors
 must reuse them, not duplicate them:
 
 - `validate_localization.py`

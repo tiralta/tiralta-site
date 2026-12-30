@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 /**
- * VELORA — نصب‌کننده خودکار کامل (install.php)
+ * TIRALTA — نصب‌کننده خودکار کامل (install.php)
  * ============================================
  * فقط یک بار در cPanel یک «کاربر MySQL» بسازید (۲ دقیقه) — این کار را نمی‌توان
  * خودکار کرد. بعد این فایل را باز کنید؛ خودش انجام می‌دهد:
@@ -117,7 +117,7 @@ function seedUsers(PDO $pdo): array
 
 function writeEnv(array $cfg): ?string
 {
-    $content = "# VELORA .env (تولید خودکار توسط install.php)\n"
+    $content = "# TIRALTA .env (تولید خودکار توسط install.php)\n"
         . "APP_ENV=prod\nAPP_DEBUG=false\n\n"
         . "JWT_SECRET=" . $cfg['jwt'] . "\n"
         . "APP_ENCRYPTION_KEY=" . $cfg['enc'] . "\n\n"
@@ -259,7 +259,7 @@ if ($step === 'install') {
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>نصب خودکار VELORA</title>
+<title>نصب خودکار TIRALTA</title>
 <style>
   body { font-family: Tahoma, Vazirmatn, sans-serif; background:#0a0e17; color:#e6e9f0; margin:0; padding:24px; }
   .box { max-width:640px; margin:0 auto; background:#121826; border:1px solid #232c42; border-radius:14px; padding:28px; }
@@ -282,7 +282,7 @@ if ($step === 'install') {
 </head>
 <body>
 <div class="box">
-  <h1>⚙️ نصب خودکار VELORA</h1>
+  <h1>⚙️ نصب خودکار TIRALTA</h1>
   <p class="sub">این فرم فقط <b>نام کاربر و رمز MySQL</b> را می‌گیرد — دیتابیس، جدول‌ها، کاربران و فایل .env را <b>خودش</b> می‌سازد.</p>
 
   <?php if ($step === 'form'): ?>

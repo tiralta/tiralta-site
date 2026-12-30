@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * VELORA — Phase 3F frontend canonical-time contract.
+ * TIRALTA — Phase 3F frontend canonical-time contract.
  *
  * Pure-node regression over public/assets/velora-time.js (+ static assertions
  * on the shipped pages/assets). Pins the safety rules:

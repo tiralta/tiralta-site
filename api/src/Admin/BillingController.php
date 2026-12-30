@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Velora\Admin;
+namespace Tiralta\Admin;
 
-use Velora\Core\Request;
-use Velora\Core\Response;
+use Tiralta\Core\Request;
+use Tiralta\Core\Response;
 
 /**
  * Phase G — Billing + Subscription read-only control plane.

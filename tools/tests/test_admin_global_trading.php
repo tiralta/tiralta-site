@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-use Velora\Admin\GlobalTradingController;
-use Velora\Auth\AuthMiddleware;
-use Velora\Auth\Role;
-use Velora\Core\Request;
+use Tiralta\Admin\GlobalTradingController;
+use Tiralta\Auth\AuthMiddleware;
+use Tiralta\Auth\Role;
+use Tiralta\Core\Request;
 
 /**
  * Phase 4 — Global Trading Accounts + Global Trades: backend, authorization,
@@ -202,7 +202,7 @@ putenv('DB_DRIVER=sqlite');
 putenv('DB_DATABASE=' . $ROOTC . '/data/velora.sqlite');
 require dirname(__DIR__, 2) . '/api/src/bootstrap.php';
 
-$pdo = \Velora\Core\Database::connection();
+$pdo = \Tiralta\Core\Database::connection();
 $pdo->setAttribute(\PDO::ATTR_ERRMODE, \PDO::ERRMODE_EXCEPTION);
 
 function deny(callable $fn): void
@@ -211,9 +211,9 @@ function deny(callable $fn): void
         $fn();
         echo json_encode(['ok' => true]);
     } catch (\Throwable $e) {
-        http_response_code($e instanceof \Velora\Core\Exceptions\ApiException ? $e->httpStatus() : 500);
+        http_response_code($e instanceof \Tiralta\Core\Exceptions\ApiException ? $e->httpStatus() : 500);
         echo json_encode(['error' => [
-            'code' => $e instanceof \Velora\Core\Exceptions\ApiException ? $e->errorCode() : 'X',
+            'code' => $e instanceof \Tiralta\Core\Exceptions\ApiException ? $e->errorCode() : 'X',
             'class' => get_class($e),
         ]]);
     }
@@ -329,13 +329,13 @@ switch ($case) {
     case 'accounts_rbac': deny(fn () => (AuthMiddleware::requirePermission(Role::P_USERS_VIEW))(mkRequest('/api/v1/admin/trading-accounts', [], 'user', 2))); break;
     case 'accounts_admin_view': $ctrl->accounts(mkRequest('/api/v1/admin/trading-accounts', [], 'admin', 3)); break;
     case 'legacy_per_user': {
-        $repo = new \Velora\Trades\TradeRepository();
+        $repo = new \Tiralta\Trades\TradeRepository();
         $res = $repo->search(['user_id' => 4], ['limit' => 10, 'offset' => 0, 'order' => 'close_time']);
         $allOwned = true;
         foreach ($res['items'] as $row) {
             $allOwned = $allOwned && (int) $row['user_id'] === 4;
         }
-        $accounts = (new \Velora\Accounts\AccountRepository())->listByUser(4);
+        $accounts = (new \Tiralta\Accounts\AccountRepository())->listByUser(4);
         echo json_encode(['searchTotal' => $res['total'], 'allOwned' => $allOwned, 'accountsForUser' => count($accounts)]);
         break;
     }

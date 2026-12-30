@@ -15,8 +15,8 @@ declare(strict_types=1);
 
 require dirname(__DIR__, 2) . '/api/src/bootstrap.php';
 
-use Velora\Trades\TradeTimeNormalizer as N;
-use Velora\Trades\NormalizedTime;
+use Tiralta\Trades\TradeTimeNormalizer as N;
+use Tiralta\Trades\NormalizedTime;
 
 $failures = 0;
 function check(string $name, bool $ok, string $detail = ''): void

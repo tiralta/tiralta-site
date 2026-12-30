@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Velora\AI\Providers;
+namespace Tiralta\AI\Providers;
 
-use Velora\AI\DTOs\AIRequestDTO;
-use Velora\AI\DTOs\AIResponseDTO;
-use Velora\AI\Extraction\ExtractedTradeData;
+use Tiralta\AI\DTOs\AIRequestDTO;
+use Tiralta\AI\DTOs\AIResponseDTO;
+use Tiralta\AI\Extraction\ExtractedTradeData;
 
 /**
  * Generic provider abstraction for all AI capabilities.
@@ -34,7 +34,7 @@ interface AIProviderInterface
      * @param array<string,mixed> $options timeout, temperature, model, deadline, etc.
      * @return AIResponseDTO Normalized response
      *
-     * @throws \Velora\AI\Exceptions\AIException
+     * @throws \Tiralta\AI\Exceptions\AIException
      */
     public function generate(string $prompt, array $context = [], array $options = []): AIResponseDTO;
 

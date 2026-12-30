@@ -59,10 +59,10 @@ $missing = array_values(array_filter($htmlKeys, fn (string $k): bool => !isset($
 check($missing === [], 'every data-i18n key on the page exists in BOTH catalogs (' . count($missing) . ' missing)');
 
 /* Canonical chunk-coverage contract: dynamic-UI keys live as literals in the
- * TEMPLATE (inline VeloraAdminAIKeys map); the external asset resolves them
+ * TEMPLATE (inline TiraltaAdminAIKeys map); the external asset resolves them
  * through K('stem') — never by embedding key literals. */
-preg_match("/window\.VeloraAdminAIKeys = \{(.*?)\};/s", $html, $mapMatch);
-check(!empty($mapMatch[1]), 'inline VeloraAdminAIKeys map present in template');
+preg_match("/window\.TiraltaAdminAIKeys = \{(.*?)\};/s", $html, $mapMatch);
+check(!empty($mapMatch[1]), 'inline TiraltaAdminAIKeys map present in template');
 $keyMap = [];
 if (!empty($mapMatch[1])) {
     preg_match_all("/'([^']+)':\s*'(admin\.(?:ai|relay)\.[A-Za-z0-9_.]+)'/", $mapMatch[1], $mm, PREG_SET_ORDER);

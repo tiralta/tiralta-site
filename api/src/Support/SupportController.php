@@ -2,18 +2,18 @@
 
 declare(strict_types=1);
 
-namespace Velora\Support;
+namespace Tiralta\Support;
 
-use Velora\Auth\Role;
-use Velora\Core\Exceptions\ApiException;
-use Velora\Core\Exceptions\NotFoundException;
-use Velora\Core\RateLimiter;
-use Velora\Core\Request;
-use Velora\Core\Response;
-use Velora\Support\SupportCopilotService;
-use Velora\Support\SupportRepository;
-use Velora\Support\SupportService;
-use Velora\Support\SupportTranslationService;
+use Tiralta\Auth\Role;
+use Tiralta\Core\Exceptions\ApiException;
+use Tiralta\Core\Exceptions\NotFoundException;
+use Tiralta\Core\RateLimiter;
+use Tiralta\Core\Request;
+use Tiralta\Core\Response;
+use Tiralta\Support\SupportCopilotService;
+use Tiralta\Support\SupportRepository;
+use Tiralta\Support\SupportService;
+use Tiralta\Support\SupportTranslationService;
 
 /**
  * Phase 9A — Support Inbox API controller.

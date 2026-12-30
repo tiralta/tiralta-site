@@ -37,8 +37,8 @@ file_put_contents($root . '/config/velora.env', implode("\n", [
 
 require dirname(__DIR__, 2) . '/api/src/bootstrap.php';
 
-use Velora\AI\Extraction\ExtractedTradeData;
-use Velora\AI\Prompts\PromptManager;
+use Tiralta\AI\Extraction\ExtractedTradeData;
+use Tiralta\AI\Prompts\PromptManager;
 
 $failures = 0;
 function check(string $name, bool $ok, string $detail = ''): void

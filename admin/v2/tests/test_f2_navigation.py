@@ -75,7 +75,7 @@ try:
                 bad.append((rt,"page",st))
             if not st["crumb"].strip().endswith(lbl[rt]) and rt!="overview":
                 bad.append((rt,"crumb:"+st["crumb"]))
-            if not st["title"].endswith("VELORA ADMIN"):
+            if not st["title"].endswith("TIRALTA ADMIN"):
                 bad.append((rt,"title:"+st["title"]))
         OUT["B_bad"]=bad
         OUT["B_events"]=pg.evaluate("()=>window.__rt.length")>=32

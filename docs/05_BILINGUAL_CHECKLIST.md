@@ -1,4 +1,4 @@
-# VELORA — Bilingual Checklist (fa/en)
+# TIRALTA — Bilingual Checklist (fa/en)
 
 ## 0. Non-Negotiable Bilingual Development Rules
 
@@ -68,7 +68,7 @@
 
 ---
 
-> **Purpose:** the human-side governance checklist for the Velora bilingual system.
+> **Purpose:** the human-side governance checklist for the Tiralta bilingual system.
 > The automated gates catch regressions in CI; this document is the manual surface
 > every release and every new user-facing feature must pass.
 >
@@ -145,7 +145,7 @@ Every new user-facing feature must verify, **in the same PR**:
 - [ ] **Glossary terms** reviewed against the financial glossary
       (e.g. Drawdown/افت سرمایه, Equity/ارزش ویژه, Profit Factor/فاکتور سود, Win Rate/نرخ برد)
 - [ ] **Do-not-translate terms** left untranslated
-      (`AI`, `API`, `MT4`, `MT5`, `MetaAPI`, `VELORA`, `Stripe`, `CSP`, `JWT`, ticker symbols)
+      (`AI`, `API`, `MT4`, `MT5`, `MetaAPI`, `TIRALTA`, `Stripe`, `CSP`, `JWT`, ticker symbols)
 - [ ] **Localization validation** green — TEST-19 parity, TEST-20 fallback,
       PR-01 V-3/V-4 freeze checks, and chunk coverage all pass
 

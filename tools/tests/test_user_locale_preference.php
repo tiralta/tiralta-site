@@ -96,8 +96,8 @@ file_put_contents($root . '/config/velora.env', implode("\n", [
 
 require $repoRoot . '/api/src/bootstrap.php';
 
-use Velora\Auth\UserRepository;
-use Velora\Core\Database;
+use Tiralta\Auth\UserRepository;
+use Tiralta\Core\Database;
 
 $pdo = Database::connection();
 $pdo->exec("CREATE TABLE users (

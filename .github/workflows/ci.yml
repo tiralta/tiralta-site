@@ -1,4 +1,4 @@
-name: Velora CI
+name: Tiralta CI
 
 on:
   push:

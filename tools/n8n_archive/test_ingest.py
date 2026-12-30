@@ -90,7 +90,7 @@ def run(label, body, *, expect_ok, expect_code=None, extra=None, github=None, re
 class MockGitHub(GitHubAppWriter):
     def __init__(self):
         self.calls: list[tuple[str, str]] = []
-        super().__init__(owner="veloratrade", repo="veloratrade", token="t", http=self._http)
+        super().__init__(owner="tiralta", repo="tiralta-site", token="t", http=self._http)
         self.files: dict[str, str] = {}
         self.branches = {"main": "abc123"}
         self.prs: list[dict] = []
@@ -99,7 +99,7 @@ class MockGitHub(GitHubAppWriter):
         self.calls.append((method, url))
         path = url.split("github.com")[-1]
         payload = json.loads(body.decode()) if body else {}
-        if method == "GET" and path.endswith("/veloratrade/veloratrade"):
+        if method == "GET" and path.endswith("/tiralta/tiralta-site"):
             return 200, {"default_branch": "main"}
         if method == "GET" and "/git/ref/heads/main" in path:
             return 200, {"object": {"sha": "abc123"}}
@@ -111,7 +111,7 @@ class MockGitHub(GitHubAppWriter):
             self.files[path] = payload.get("content", "")
             return 201, {"content": {"path": "ok"}}
         if method == "POST" and path.endswith("/pulls"):
-            pr = {"html_url": "https://github.com/veloratrade/veloratrade/pull/999", "number": 999}
+            pr = {"html_url": "https://github.com/tiralta/tiralta-site/pull/999", "number": 999}
             self.prs.append(pr)
             return 201, pr
         return 500, {"message": "unhandled " + method + path}

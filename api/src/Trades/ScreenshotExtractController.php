@@ -2,20 +2,20 @@
 
 declare(strict_types=1);
 
-namespace Velora\Trades;
+namespace Tiralta\Trades;
 
-use Velora\AI\Exceptions\AIConsentRequiredException;
-use Velora\AI\Exceptions\AIException;
-use Velora\AI\Extraction\ExtractedTradeData;
-use Velora\AI\Extraction\ScreenshotExtractor;
-use Velora\AI\Providers\TesseractProvider;
-use Velora\AI\Repositories\AIAuditLogRepository;
-use Velora\AI\Repositories\AIExtractionRepository;
-use Velora\AI\Repositories\AIFeatureFlagRepository;
-use Velora\AI\Services\AIManager;
-use Velora\Core\RateLimiter;
-use Velora\Core\Request;
-use Velora\Core\Response;
+use Tiralta\AI\Exceptions\AIConsentRequiredException;
+use Tiralta\AI\Exceptions\AIException;
+use Tiralta\AI\Extraction\ExtractedTradeData;
+use Tiralta\AI\Extraction\ScreenshotExtractor;
+use Tiralta\AI\Providers\TesseractProvider;
+use Tiralta\AI\Repositories\AIAuditLogRepository;
+use Tiralta\AI\Repositories\AIExtractionRepository;
+use Tiralta\AI\Repositories\AIFeatureFlagRepository;
+use Tiralta\AI\Services\AIManager;
+use Tiralta\Core\RateLimiter;
+use Tiralta\Core\Request;
+use Tiralta\Core\Response;
 
 /**
  * Screenshot extraction controller — now uses AI module with Tesseract fallback.
@@ -44,7 +44,7 @@ final class ScreenshotExtractController
             if (!$flagRepo->isEnabled('ai_screenshot_extraction', $userId)) {
                 Response::error('AI screenshot extraction is disabled.', 403, 'AI_FEATURE_DISABLED', null, 'errors.ai.featureDisabled');
             }
-        } catch (\Velora\Core\Exceptions\ApiException $e) {
+        } catch (\Tiralta\Core\Exceptions\ApiException $e) {
             throw $e;
         } catch (\Throwable $e) {
             // If flag table missing, fail open for extraction (backward compat) — log only

@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Velora\AI\Reports;
+namespace Tiralta\AI\Reports;
 
 /**
  * DTO for weekly/monthly AI reports.

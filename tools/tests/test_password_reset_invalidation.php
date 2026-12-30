@@ -67,7 +67,7 @@ try {
         ->execute([$email, password_hash($oldPassword, PASSWORD_BCRYPT), 'Reset State', gmdate('Y-m-d H:i:s')]);
     $userId = (int) $pdo->lastInsertId();
 
-    $auth = new Velora\Auth\AuthService();
+    $auth = new Tiralta\Auth\AuthService();
 
     // Baseline: old password authenticates before the reset.
     $baseline = $auth->login(['email' => $email, 'password' => $oldPassword], '10.0.0.1', 'TestAgent/1.0');
@@ -77,13 +77,13 @@ try {
     $resetToken = bin2hex(random_bytes(32));
     $pdo->prepare('INSERT INTO password_resets (user_id,token_hash,expires_at) VALUES (?,?,?)')
         ->execute([$userId, hash('sha256', $resetToken), gmdate('Y-m-d H:i:s', time() + 3600)]);
-    (new Velora\Auth\PasswordService())->resetPassword(['token' => $resetToken, 'newPassword' => $newPassword]);
+    (new Tiralta\Auth\PasswordService())->resetPassword(['token' => $resetToken, 'newPassword' => $newPassword]);
 
     // STATE level: old password must now fail at the authentication layer.
     $oldLoginRejected = false;
     try {
         $auth->login(['email' => $email, 'password' => $oldPassword], '10.0.0.1', 'TestAgent/1.0');
-    } catch (Velora\Core\Exceptions\UnauthorizedException $e) {
+    } catch (Tiralta\Core\Exceptions\UnauthorizedException $e) {
         $oldLoginRejected = $e->errorCode() === 'INVALID_CREDENTIALS';
     }
     $expect($oldLoginRejected, 'login with the OLD password must fail with INVALID_CREDENTIALS after reset');

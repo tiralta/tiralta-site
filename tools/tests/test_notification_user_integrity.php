@@ -66,7 +66,7 @@ try {
         ->execute(['real@example.test', password_hash('Secret123', PASSWORD_BCRYPT), 'Real User', gmdate('Y-m-d H:i:s')]);
     $realId = (int) $pdo->lastInsertId();
 
-    $repo = new Velora\Core\EmailNotificationRepository();
+    $repo = new Tiralta\Core\EmailNotificationRepository();
 
     // Control: a valid user reference must be persisted.
     $repo->log($realId, 'real@example.test', 'VERIFICATION_EMAIL', 'control');

@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Velora\AI\Exceptions;
+namespace Tiralta\AI\Exceptions;
 
 /**
  * User consent required for external AI processing.

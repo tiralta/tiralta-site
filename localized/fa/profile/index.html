@@ -6,7 +6,7 @@
 <script src="/public/assets/velora-latin-digits.js?v=2026.08.30.8"></script><script src="/public/assets/velora-locale-bootstrap.js?v=2026.08.30.2"></script><link href="/public/assets/velora-localization.css?v=2026.08.30.2" rel="stylesheet"/><script src="/public/assets/velora-localization.js?v=2026.08.30.2"></script><script src="/public/assets/velora-data.js?v=2026.08.30.2"></script><script defer="" src="/public/assets/velora-dynamic-content.js?v=2026.08.30.2"></script>
 <meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0" name="viewport"/>
 <meta content="#060A14" name="theme-color"/>
-<title data-i18n="pages.profile.profile.velora.f252884a">پروفایل | VELORA</title>
+<title data-i18n="pages.profile.profile.velora.f252884a">پروفایل | TIRALTA</title>
 <link href="/favicon-32.png" rel="icon" sizes="32x32" type="image/png"/>
 <style>
   :root{--bg:#060A14;--card:#0E1A33;--card2:#12203F;--border:rgba(255,255,255,0.07);--gold:#d4af37;--gold-l:#fce38a;--gold-d:#b88d1d;--txt:#EAF0FA;--muted:#8FA0C0;--faint:#5E6F92;--green:#4CD39A;--red:#FF6B6B;--blue:#3B82F6;--violet:#8B5CF6;}
@@ -328,8 +328,8 @@ body{background:radial-gradient(circle at 9% 28%,#3a352c55,transparent 33%),radi
 </style>
 <script>
 function toggleMobileSidebar() {
-  var s = document.getElementById('veloraSidebar');
-  var o = document.getElementById('veloraSidebarOverlay');
+  var s = document.getElementById('tiraltaSidebar');
+  var o = document.getElementById('tiraltaSidebarOverlay');
   if (!s || !o) return;
   s.classList.toggle('drawer-open');
   o.classList.toggle('open');
@@ -337,14 +337,14 @@ function toggleMobileSidebar() {
 </script>
 <script data-velora-user-sync="1">
 (function(){
-  function syncVeloraUser() {
+  function syncTiraltaUser() {
     try {
-      var u = window.VeloraData ? VeloraData.getUser() : null;
+      var u = window.TiraltaData ? TiraltaData.getUser() : null;
       if (!u || !u.fullName || u.email === 'ali.rezaei@velora.app') {
         
         u = null;
       }
-      var name = (u && u.fullName) ? u.fullName : VeloraLocale.t('common.user');
+      var name = (u && u.fullName) ? u.fullName : TiraltaLocale.t('common.user');
       var email = (u && u.email) ? u.email : '';
       var av = name.trim().charAt(0) || 'V';
 
@@ -361,7 +361,7 @@ function toggleMobileSidebar() {
       if (elEmail) elEmail.textContent = email;
 
       var elGreet = document.getElementById('greetName');
-      if (elGreet) elGreet.textContent = name.split(' ')[0] || VeloraLocale.t('common.trader');
+      if (elGreet) elGreet.textContent = name.split(' ')[0] || TiraltaLocale.t('common.trader');
 
       var elPName = document.getElementById('pName');
       if (elPName) elPName.textContent = name;
@@ -370,10 +370,10 @@ function toggleMobileSidebar() {
       if (elPMail) elPMail.textContent = email;
     } catch(e) {}
   }
-  if (window.VeloraLocale && VeloraLocale.ready) {
-    VeloraLocale.ready.then(syncVeloraUser).catch(function () {});
-    document.addEventListener('velora:locale-change', syncVeloraUser);
-    window.addEventListener('velora:session', syncVeloraUser);
+  if (window.TiraltaLocale && TiraltaLocale.ready) {
+    TiraltaLocale.ready.then(syncTiraltaUser).catch(function () {});
+    document.addEventListener('velora:locale-change', syncTiraltaUser);
+    window.addEventListener('velora:session', syncTiraltaUser);
   }
 })();
 </script>
@@ -549,8 +549,8 @@ function toggleMobileSidebar() {
 <body>
 <div class="bgfx"></div>
 <div class="shell">
-<aside class="sidebar" id="veloraSidebar">
-<div class="sb-logo"><img alt="V" src="/velora-logo.svg"/><span data-i18n="common.velora.2e043621">VELORA</span></div>
+<aside class="sidebar" id="tiraltaSidebar">
+<div class="sb-logo"><img alt="V" src="/velora-logo.svg"/><span data-i18n="common.velora.2e043621">TIRALTA</span></div>
 <nav class="sb-nav">
 <a class="sb-item" href="/dashboard/index.html"><i class="ico">⌂</i><span data-i18n="common.dashboard.2aea7aaf">داشبورد</span></a>
 <a class="sb-item" href="/markets/index.html"><i class="ico">⌁</i><span data-i18n="common.markets.9f1cdf65">بازارها</span></a>
@@ -577,7 +577,7 @@ function toggleMobileSidebar() {
 </button>
 </div>
 </aside>
-<div class="sidebar-overlay" id="veloraSidebarOverlay" onclick="toggleMobileSidebar()"></div>
+<div class="sidebar-overlay" id="tiraltaSidebarOverlay" onclick="toggleMobileSidebar()"></div>
 <main class="main">
 <div class="velora-top-nav-bar">
 <div class="velora-nav-left">
@@ -642,8 +642,8 @@ function toggleMobileSidebar() {
 <script data-velora-early="1">
 (function(){
   document.addEventListener('DOMContentLoaded', function () {
-    if (!window.VeloraData) { window.location.replace('/login'); return; }
-    VeloraData.requireSession('/login').catch(function () { window.location.replace('/login'); });
+    if (!window.TiraltaData) { window.location.replace('/login'); return; }
+    TiraltaData.requireSession('/login').catch(function () { window.location.replace('/login'); });
   });
 })();
 </script>
@@ -651,7 +651,7 @@ function toggleMobileSidebar() {
 (function(){
   function hideAdmin() {
     try {
-      var u = window.VeloraData ? VeloraData.getUser() : null;
+      var u = window.TiraltaData ? TiraltaData.getUser() : null;
       var isAdmin = u && u.role === 'admin';
       var nodes = document.querySelectorAll('[data-velora-adminhide-target="1"], #adminLinkSide, #adminLinkNav');
       for (var i = 0; i < nodes.length; i++) {
@@ -673,12 +673,12 @@ function toggleMobileSidebar() {
 (function () {
   'use strict';
   function $(id) { return document.getElementById(id); }
-  var t = VeloraLocale.t;
+  var t = TiraltaLocale.t;
   var user = null;
-  try { user = window.VeloraData ? VeloraData.getUser() : null; } catch (_) {}
+  try { user = window.TiraltaData ? TiraltaData.getUser() : null; } catch (_) {}
 
   async function loadUser() {
-    var data = await VeloraData.request('/api/v1/auth/me');
+    var data = await TiraltaData.request('/api/v1/auth/me');
     var value = data.user || user || {};
     var name = value.fullName || t('common.user');
     var first = name.charAt(0) || 'V';
@@ -690,7 +690,7 @@ function toggleMobileSidebar() {
     if ($('pRole')) $('pRole').textContent = t(value.role === 'admin' ? 'profile.role.admin' : 'profile.role.user');
     if ($('mRole')) $('mRole').textContent = t(value.role === 'admin' ? 'profile.role.admin' : 'profile.role.user');
     if ($('mTz')) $('mTz').textContent = value.timezone || 'UTC';
-    if ($('mCreated')) $('mCreated').textContent = VeloraLocale.date(value.createdAt);
+    if ($('mCreated')) $('mCreated').textContent = TiraltaLocale.date(value.createdAt);
     renderAiConsent(typeof value.aiConsent === 'boolean' ? value.aiConsent : false);
   }
 
@@ -777,13 +777,13 @@ function toggleMobileSidebar() {
     showAiConsentError(false);
     var saveFailed = false;
     try {
-      await VeloraData.request('/api/v1/auth/me/preferences', { method: 'PATCH', body: { ai_consent: next } });
+      await TiraltaData.request('/api/v1/auth/me/preferences', { method: 'PATCH', body: { ai_consent: next } });
     } catch (e) {
       saveFailed = true; 
     }
     
     try {
-      var me = await VeloraData.request('/api/v1/auth/me');
+      var me = await TiraltaData.request('/api/v1/auth/me');
       renderAiConsent(typeof (me.user || {}).aiConsent === 'boolean' ? me.user.aiConsent : false);
       if (saveFailed) showAiConsentError(true);
     } catch (e2) {
@@ -797,7 +797,7 @@ function toggleMobileSidebar() {
     aiConsentRefreshing = true;
     renderAiConsentState('loading');
     try {
-      var me = await VeloraData.request('/api/v1/auth/me');
+      var me = await TiraltaData.request('/api/v1/auth/me');
       renderAiConsent(typeof (me.user || {}).aiConsent === 'boolean' ? me.user.aiConsent : false);
     } catch (e) {
       renderAiConsentState('unavailable'); 
@@ -825,8 +825,8 @@ function toggleMobileSidebar() {
     function rerenderAiConsentLabels() {
       try { renderAiConsentState(aiConsentStateCurrent); } catch (_) {}
     }
-    if (window.VeloraLocale && VeloraLocale.ready && typeof VeloraLocale.ready.then === 'function') {
-      VeloraLocale.ready.then(rerenderAiConsentLabels).catch(function () {});
+    if (window.TiraltaLocale && TiraltaLocale.ready && typeof TiraltaLocale.ready.then === 'function') {
+      TiraltaLocale.ready.then(rerenderAiConsentLabels).catch(function () {});
     }
     document.addEventListener('velora:locale-change', rerenderAiConsentLabels);
   })();
@@ -850,17 +850,17 @@ function toggleMobileSidebar() {
     button.disabled = true;
     button.innerHTML = '<span class="btn-spinner"></span> ' + t('profile.changingPassword');
     try {
-      await VeloraData.request('/api/v1/auth/change-password', {
-        method: 'POST', body: { currentPassword: currentPassword, newPassword: newPassword, notificationLocale: VeloraLocale.locale }
+      await TiraltaData.request('/api/v1/auth/change-password', {
+        method: 'POST', body: { currentPassword: currentPassword, newPassword: newPassword, notificationLocale: TiraltaLocale.locale }
       });
       $('pwOk').textContent = t('profile.passwordChanged');
       $('pwOk').classList.add('show');
-      if (window.VeloraSound) VeloraSound.play('success');
+      if (window.TiraltaSound) TiraltaSound.play('success');
       $('curPw').value = '';
       $('newPw').value = '';
-      setTimeout(function () { VeloraData.logout().finally(function () { window.location.replace('/login'); }); }, 2500);
+      setTimeout(function () { TiraltaData.logout().finally(function () { window.location.replace('/login'); }); }, 2500);
     } catch (error) {
-      $('pwErr').textContent = VeloraLocale.errorMessage(error);
+      $('pwErr').textContent = TiraltaLocale.errorMessage(error);
       $('pwErr').classList.add('show');
       button.disabled = false;
       button.textContent = t('profile.changePassword');
@@ -868,11 +868,11 @@ function toggleMobileSidebar() {
   });
 
   var soundToggle = $('soundToggle');
-  function syncSoundToggle() { if (!soundToggle) return; var on = !window.VeloraSound || VeloraSound.enabled(); soundToggle.classList.toggle('on', on); soundToggle.setAttribute('aria-checked', String(on)); }
-  if (soundToggle) soundToggle.addEventListener('click', function () { if (window.VeloraSound) { VeloraSound.setEnabled(!VeloraSound.enabled()); VeloraSound.play('modal'); } syncSoundToggle(); });
+  function syncSoundToggle() { if (!soundToggle) return; var on = !window.TiraltaSound || TiraltaSound.enabled(); soundToggle.classList.toggle('on', on); soundToggle.setAttribute('aria-checked', String(on)); }
+  if (soundToggle) soundToggle.addEventListener('click', function () { if (window.TiraltaSound) { TiraltaSound.setEnabled(!TiraltaSound.enabled()); TiraltaSound.play('modal'); } syncSoundToggle(); });
   syncSoundToggle();
   try { $('devAgent').textContent = (navigator.userAgent || '').slice(0, 80); } catch (_) {}
-  function signOut() { VeloraData.logout().finally(function () { window.location.replace('/login'); }); }
+  function signOut() { TiraltaData.logout().finally(function () { window.location.replace('/login'); }); }
   if ($('logoutBtn')) $('logoutBtn').addEventListener('click', signOut);
   if ($('mUserAv')) $('mUserAv').addEventListener('click', signOut);
   loadUser().catch(function (error) {

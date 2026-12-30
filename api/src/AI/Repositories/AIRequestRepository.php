@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Velora\AI\Repositories;
+namespace Tiralta\AI\Repositories;
 
-use Velora\AI\DTOs\AIRequestDTO;
-use Velora\AI\DTOs\AIResponseDTO;
+use Tiralta\AI\DTOs\AIRequestDTO;
+use Tiralta\AI\DTOs\AIResponseDTO;
 
 /**
  * Repository for ai_requests — full audit of all AI calls.

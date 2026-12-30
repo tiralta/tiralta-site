@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-use Velora\Admin\GlobalTradingController;
-use Velora\Admin\SecurityAccessController;
-use Velora\Admin\UserManagementService;
-use Velora\Auth\AuthEventRepository;
-use Velora\Auth\AuthMiddleware;
-use Velora\Auth\AuthService;
-use Velora\Auth\Role;
-use Velora\Core\Request;
+use Tiralta\Admin\GlobalTradingController;
+use Tiralta\Admin\SecurityAccessController;
+use Tiralta\Admin\UserManagementService;
+use Tiralta\Auth\AuthEventRepository;
+use Tiralta\Auth\AuthMiddleware;
+use Tiralta\Auth\AuthService;
+use Tiralta\Auth\Role;
+use Tiralta\Core\Request;
 
 /**
  * Phase 6 — Global signup history/clusters + global login history: backend
@@ -202,7 +202,7 @@ putenv('DB_DRIVER=sqlite');
 putenv('DB_DATABASE=' . $ROOTC . '/data/velora.sqlite');
 require dirname(__DIR__, 2) . '/api/src/bootstrap.php';
 
-$pdo = \Velora\Core\Database::connection();
+$pdo = \Tiralta\Core\Database::connection();
 $pdo->setAttribute(\PDO::ATTR_ERRMODE, \PDO::ERRMODE_EXCEPTION);
 
 function deny(callable $fn): void
@@ -211,9 +211,9 @@ function deny(callable $fn): void
         $fn();
         echo json_encode(['ok' => true]);
     } catch (\Throwable $e) {
-        http_response_code($e instanceof \Velora\Core\Exceptions\ApiException ? $e->httpStatus() : 500);
+        http_response_code($e instanceof \Tiralta\Core\Exceptions\ApiException ? $e->httpStatus() : 500);
         echo json_encode(['error' => [
-            'code' => $e instanceof \Velora\Core\Exceptions\ApiException ? $e->errorCode() : 'X',
+            'code' => $e instanceof \Tiralta\Core\Exceptions\ApiException ? $e->errorCode() : 'X',
             'class' => get_class($e),
         ]]);
     }
@@ -322,7 +322,7 @@ switch ($case) {
         $svc->register(['email' => 'phase6new@example.com', 'password' => 'Phase6Pass!1', 'full_name' => 'Phase Six New', 'timezone' => 'UTC'], '203.0.114.9', 'RegisterUA/6');
         $rows = (new AuthEventRepository())->listGlobal(1, 100, null, null, null, null)['items'];
         $mine = array_values(array_filter($rows, static fn (array $r): bool => $r['eventType'] === 'signup' && ($r['userId'] ?? 0) === 8));
-        $db = \Velora\Core\Database::connection();
+        $db = \Tiralta\Core\Database::connection();
         $got = $db->query("SELECT result, ip_address FROM auth_events WHERE event_type='signup' AND user_id=8")->fetchAll();
         echo json_encode(['signup_events' => count($got), 'result' => $got[0]['result'] ?? '', 'ip' => $got[0]['ip_address'] ?? '']);
         break;
@@ -333,7 +333,7 @@ switch ($case) {
             $svc->register(['email' => 'carol@example.com', 'password' => 'CarolPass!1', 'full_name' => 'Carol Dup', 'timezone' => 'UTC'], '203.0.114.10', 'RegisterUA/7');
             echo json_encode(['conflict' => false]);
         } catch (\Throwable $e) {
-            $db = \Velora\Core\Database::connection();
+            $db = \Tiralta\Core\Database::connection();
             $n = (int) $db->query("SELECT COUNT(*) AS n FROM auth_events WHERE event_type='signup' AND user_id=4")->fetch()['n'];
             echo json_encode(['conflict' => true, 'signup_events' => $n]);
         }

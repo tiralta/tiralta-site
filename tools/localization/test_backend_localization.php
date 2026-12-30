@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-use Velora\Core\EmailTemplate;
-use Velora\Core\Locale\ContentTranslationRepository;
-use Velora\Core\Locale\LocaleManager;
+use Tiralta\Core\EmailTemplate;
+use Tiralta\Core\Locale\ContentTranslationRepository;
+use Tiralta\Core\Locale\LocaleManager;
 
 spl_autoload_register(static function (string $class): void {
-    $prefix = 'Velora\\';
+    $prefix = 'Tiralta\\';
     if (!str_starts_with($class, $prefix)) {
         return;
     }

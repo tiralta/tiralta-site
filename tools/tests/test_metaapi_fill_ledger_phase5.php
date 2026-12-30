@@ -47,10 +47,10 @@ file_put_contents($root . '/config/velora.env', implode("\n", [
 ]) . "\n");
 require dirname(__DIR__, 2) . '/api/src/bootstrap.php';
 
-use Velora\Accounts\MetaApiService;
-use Velora\Accounts\MetaApiFillRepository;
-use Velora\Accounts\SyncJobRepository;
-use Velora\Core\Database;
+use Tiralta\Accounts\MetaApiService;
+use Tiralta\Accounts\MetaApiFillRepository;
+use Tiralta\Accounts\SyncJobRepository;
+use Tiralta\Core\Database;
 
 $pdo = Database::connection();
 $pdo->exec("CREATE TABLE users (id INTEGER PRIMARY KEY, email TEXT, timezone TEXT DEFAULT 'UTC', locale TEXT DEFAULT 'fa', full_name TEXT DEFAULT '')");

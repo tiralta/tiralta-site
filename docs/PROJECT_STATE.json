@@ -12,7 +12,7 @@
     "contains_secrets": false
   },
   "repository": {
-    "name": "veloratrade/veloratrade",
+    "name": "tiralta/tiralta-site",
     "private": false,
     "visibility": "public",
     "branch": "main",
@@ -39,8 +39,8 @@
       "contains_secrets": false
     },
     "project_core": {
-      "name": "Velora Trade",
-      "repository": "veloratrade/veloratrade",
+      "name": "Tiralta Trade",
+      "repository": "tiralta/tiralta-site",
       "architecture": "Static/generated HTML + Vanilla JS/CSS + PHP/PDO API",
       "operating_model": "staging-first",
       "documentation_order": [
@@ -73,7 +73,7 @@
         "دو Artifact قدیمی حذف و فقط آخرین بکاپ واقعی Production حدود ۴۹ MB نگهداری شد",
         "Zero-cost guard اضافه شد: بدون larger runner، schedule، cache، packages-write؛ retention حداکثر ۱۴ روز و بدون artifact در dry-run",
         "قالب منتخب Midnight Gold Classic با کارت محتوای Gold Outline در EmailTemplate پیاده‌سازی شد",
-        "لوگوی واقعی VELORA به PNG شفاف ۱۹۲×۱۹۲ و Email-safe تبدیل و به public/assets اضافه شد",
+        "لوگوی واقعی TIRALTA به PNG شفاف ۱۹۲×۱۹۲ و Email-safe تبدیل و به public/assets اضافه شد",
         "لینک کمکی زیر CTA در ساختار وجود ندارد و URL دکمه دقیقاً یک‌بار رندر می‌شود",
         "EmailTemplate Gold Outline contract با ۲۱ assertion و Resend mock با ۲۶ assertion موفق شدند",
         "Gold Outline و لوگوی محیط‌محور روی Staging در run 32312976423 منتشر شدند",
@@ -351,7 +351,7 @@
         "status": "completed",
         "conclusion": "success",
         "head_sha": "845bce1",
-        "url": "https://github.com/veloratrade/veloratrade/actions/runs/32286419927"
+        "url": "https://github.com/tiralta/tiralta-site/actions/runs/32286419927"
       }
     },
     "csp-guard.yml": {
@@ -364,7 +364,7 @@
         "status": "completed",
         "conclusion": "success",
         "head_sha": "845bce1",
-        "url": "https://github.com/veloratrade/veloratrade/actions/runs/32286419877"
+        "url": "https://github.com/tiralta/tiralta-site/actions/runs/32286419877"
       }
     },
     "deploy-staging.yml": {
@@ -377,7 +377,7 @@
         "status": "completed",
         "conclusion": "success",
         "head_sha": "33b9b8a",
-        "url": "https://github.com/veloratrade/veloratrade/actions/runs/32315509808"
+        "url": "https://github.com/tiralta/tiralta-site/actions/runs/32315509808"
       }
     },
     "deploy.yml": {
@@ -390,7 +390,7 @@
         "status": "completed",
         "conclusion": "success",
         "head_sha": "4d0e5dc",
-        "url": "https://github.com/veloratrade/veloratrade/actions/runs/32319549527"
+        "url": "https://github.com/tiralta/tiralta-site/actions/runs/32319549527"
       }
     },
     "email-status-staging.yml": {
@@ -403,7 +403,7 @@
         "status": "completed",
         "conclusion": "success",
         "head_sha": "3fa183f",
-        "url": "https://github.com/veloratrade/veloratrade/actions/runs/32279188280"
+        "url": "https://github.com/tiralta/tiralta-site/actions/runs/32279188280"
       }
     },
     "error-log-staging.yml": {
@@ -416,7 +416,7 @@
         "status": "completed",
         "conclusion": "success",
         "head_sha": "8fdaff1",
-        "url": "https://github.com/veloratrade/veloratrade/actions/runs/32275817162"
+        "url": "https://github.com/tiralta/tiralta-site/actions/runs/32275817162"
       }
     },
     "frontend-url-guard.yml": {
@@ -429,7 +429,7 @@
         "status": "completed",
         "conclusion": "success",
         "head_sha": "6769bed",
-        "url": "https://github.com/veloratrade/veloratrade/actions/runs/32088159459"
+        "url": "https://github.com/tiralta/tiralta-site/actions/runs/32088159459"
       }
     },
     "healthcheck-production.yml": {
@@ -447,7 +447,7 @@
         "status": "completed",
         "conclusion": "success",
         "head_sha": "e52ecc7",
-        "url": "https://github.com/veloratrade/veloratrade/actions/runs/32282465876"
+        "url": "https://github.com/tiralta/tiralta-site/actions/runs/32282465876"
       }
     },
     "healthcheck-suite.yml": {
@@ -465,7 +465,7 @@
         "status": "completed",
         "conclusion": "failure",
         "head_sha": "96d5937",
-        "url": "https://github.com/veloratrade/veloratrade/actions/runs/32204587673"
+        "url": "https://github.com/tiralta/tiralta-site/actions/runs/32204587673"
       }
     },
     "notification-email-suite-staging.yml": {
@@ -478,7 +478,7 @@
         "status": "completed",
         "conclusion": "success",
         "head_sha": "0d29f3c",
-        "url": "https://github.com/veloratrade/veloratrade/actions/runs/32317939080"
+        "url": "https://github.com/tiralta/tiralta-site/actions/runs/32317939080"
       }
     },
     "register-e2e-staging.yml": {
@@ -491,7 +491,7 @@
         "status": "completed",
         "conclusion": "success",
         "head_sha": "9772465",
-        "url": "https://github.com/veloratrade/veloratrade/actions/runs/32278095459"
+        "url": "https://github.com/tiralta/tiralta-site/actions/runs/32278095459"
       }
     },
     "resend-diagnostics-staging.yml": {
@@ -504,7 +504,7 @@
         "status": "completed",
         "conclusion": "success",
         "head_sha": "b8822a2",
-        "url": "https://github.com/veloratrade/veloratrade/actions/runs/32270666565"
+        "url": "https://github.com/tiralta/tiralta-site/actions/runs/32270666565"
       }
     },
     "resend-message-status.yml": {
@@ -517,7 +517,7 @@
         "status": "completed",
         "conclusion": "failure",
         "head_sha": "d6b172d",
-        "url": "https://github.com/veloratrade/veloratrade/actions/runs/32317561161"
+        "url": "https://github.com/tiralta/tiralta-site/actions/runs/32317561161"
       }
     },
     "setup-production-resend.yml": {
@@ -530,7 +530,7 @@
         "status": "completed",
         "conclusion": "success",
         "head_sha": "845bce1",
-        "url": "https://github.com/veloratrade/veloratrade/actions/runs/32291424454"
+        "url": "https://github.com/tiralta/tiralta-site/actions/runs/32291424454"
       }
     },
     "setup-staging-private.yml": {
@@ -543,7 +543,7 @@
         "status": "completed",
         "conclusion": "success",
         "head_sha": "3ebeb50",
-        "url": "https://github.com/veloratrade/veloratrade/actions/runs/32268203145"
+        "url": "https://github.com/tiralta/tiralta-site/actions/runs/32268203145"
       }
     },
     "smtp-diagnostics-staging.yml": {
@@ -556,7 +556,7 @@
         "status": "completed",
         "conclusion": "failure",
         "head_sha": "ca80a1b",
-        "url": "https://github.com/veloratrade/veloratrade/actions/runs/32256721054"
+        "url": "https://github.com/tiralta/tiralta-site/actions/runs/32256721054"
       }
     },
     "user-journey.yml": {
@@ -569,7 +569,7 @@
         "status": "completed",
         "conclusion": "failure",
         "head_sha": "cd9034b",
-        "url": "https://github.com/veloratrade/veloratrade/actions/runs/32174695970"
+        "url": "https://github.com/tiralta/tiralta-site/actions/runs/32174695970"
       }
     }
   },

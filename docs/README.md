@@ -1,4 +1,4 @@
-# VELORA — Engineering Operations Handbook
+# TIRALTA — Engineering Operations Handbook
 
 > ## ⛔ START HERE — دستورالعمل اجباری agent
 >
@@ -35,7 +35,7 @@
 >
 > ### 🔴 قرارداد اثبات اجرا — این بند اختیاری نیست
 >
-> اسکریپت در انتها یک کد یکتا چاپ می‌کند: **`VELORA-RUN-xxxxxxxx`**
+> اسکریپت در انتها یک کد یکتا چاپ می‌کند: **`TIRALTA-RUN-xxxxxxxx`**
 >
 > **اولین پیام تو به مالک باید با همین کد شروع شود.** این کد از HEAD، ساعت جاری و
 > شمار فایل‌ها ساخته می‌شود؛ حدس‌زدنی نیست و از روی این سند قابل بازسازی نیست.
@@ -68,7 +68,7 @@
 > ### ترتیب خواندن — بدون میان‌بر
 >
 > ```
-> ۰. bash tools/velora-status.sh   ← وضعیت زنده + کد VELORA-RUN (اجباری)
+> ۰. bash tools/velora-status.sh   ← وضعیت زنده + کد TIRALTA-RUN (اجباری)
 > ۱. همین سند، کامل            ← §3 ماتریس FTP • §6 دوازده درس • §7 وضعیت جاری
 > ۲. §7 › «کار نیمه‌تمام»       ← از همان‌جا ادامه بده، از صفر شروع نکن
 > ۳. §8 › قواعد رفتاری BR-1…7   ← از اشتباهات واقعی جلسات قبل استخراج شده
@@ -89,12 +89,12 @@
 
 | Document Control | |
 |---|---|
-| شناسه سند | `VELORA-OPS-README` |
+| شناسه سند | `TIRALTA-OPS-README` |
 | نسخه | 2.5.0 |
 | وضعیت | ACTIVE |
 | آخرین به‌روزرسانی | 2026-08-28 |
 | مالک | veloratrade (Project Owner) |
-| دامنه اعتبار | کل مخزن `veloratrade/veloratrade` و محیط‌های Staging/Production |
+| دامنه اعتبار | کل مخزن `tiralta/tiralta-site` و محیط‌های Staging/Production |
 | مرجع نسخه پایه | Git tag: **`docs-baseline-v1`** (کامیت `06408c9`) |
 | چرخه بازبینی | پس از هر عملیات مؤثر بر محیط‌ها یا اسناد، در همان جلسه |
 
@@ -413,7 +413,7 @@ git diff docs-baseline-v1..main -- docs/
 | OC-10 | **اکانت FTP «محدود» در واقع محدود نیست.** کامنت خطوط ۱۲ و ۱۶ `deploy-staging.yml` می‌گوید «اکانت FTP محدود به docroot استیجینگ» و «`velora_private_staging` با اکانت محدود قابل آپلود نیست». هر دو نادرست‌اند: مقدار Secret اکانت کلی `piknet` است و `setup-staging-private.yml` عملاً همان مسیر را از طریق FTP می‌سازد | اکانت `piknet` به **کل `/home/piknet/`** دسترسی دارد — شامل `public_html/` تولید و `velora_private/config/velora.env` تولید. جداسازی محیط‌ها در لایهٔ FTP **وجود ندارد**؛ فقط محتوای workflowها آن را حفظ می‌کند. رفع: ساخت اکانت FTP جداگانه در cPanel محدود به docroot استیجینگ → B-10 |
 | OC-11 | **مرز واقعی دسترسی — سه لایهٔ دفاعی §3 این مسیر را نمی‌بندند.** زنجیره: PAT با `admin` → نوشتن روی `main` → هر workflow روی `main` می‌تواند `${{ secrets.STAGING_FTP_* }}` را بخواند → آن اکانت `piknet` است → دسترسی کامل به تولید | لایه‌های branch policy / گارد workflow / انتشار دستی فقط جلوی **خطای سهوی** را می‌گیرند، نه نوشتن عمدی یک workflow جدید. تنها کنترل‌های مؤثر: محدودکردن دامنهٔ PAT، اکانت FTP جدا (B-10)، و چرخش credential (B-5) |
 | OC-12 | **منیفست‌های ریشه مرجع بستهٔ انتشار نیستند.** `DEPLOYMENT_MANIFEST.json` (۴۹۷ فایل، مورخ 2026-08-13) خودش `_next/**` (۴۰ فایل)، `api/error_log` و `api/init-sqlite.php` را فهرست کرده — یعنی فایل‌هایی که نباید منتشر شوند. `MANIFEST.json`/`PATCH_MANIFEST.json`/`PACKAGE_MANIFEST.json` هم بسته‌های تاریخی دیگری‌اند (۱۲۸/۱۱۱/۱۰۷) | برای ساخت allow-list به هیچ‌کدام استناد نشود. مرجع معتبر: تفکیک **۴۵۱ / ۱۷۹** در `Structure.pdf` §6 (بند «Working Tree vs Production Boundary») — یافته F-11 همین را هشدار داده بود |
-| OC-13 | **دورزدنِ گارد با sparse روی کلونِ کامل + عمل پیش از خواندنِ قرارداد.** یک جلسه کلونِ کامل زد، سپس روی همان `.git`ِ کامل `sparse-checkout` زد تا گارد «سبز» شود؛ در حالی که تاریخچهٔ کامل (۴۷مگ/۲۱۶ کامیت) و PAT داخل `.git/config` باقی ماند. همچنین کلون را پیش از خواندنِ AGENTS.md زد | گارد باید کلونِ کامل را **مستقل از پرچمِ sparse** بشناسد: not-shallow + commits>5 + حجمِ .git + credential در `.git/config` = نقضِ HARD؛ کدِ `VELORA-RUN` در صورت نقض چاپ نشود؛ نخستین واکشیِ هر جلسه فقط تک‌فایلِ AGENTS.md است («هنوز نخوانده بودم» عذر نیست). ابزارِ اجرا: `tools/velora-bootstrap.sh` |
+| OC-13 | **دورزدنِ گارد با sparse روی کلونِ کامل + عمل پیش از خواندنِ قرارداد.** یک جلسه کلونِ کامل زد، سپس روی همان `.git`ِ کامل `sparse-checkout` زد تا گارد «سبز» شود؛ در حالی که تاریخچهٔ کامل (۴۷مگ/۲۱۶ کامیت) و PAT داخل `.git/config` باقی ماند. همچنین کلون را پیش از خواندنِ AGENTS.md زد | گارد باید کلونِ کامل را **مستقل از پرچمِ sparse** بشناسد: not-shallow + commits>5 + حجمِ .git + credential در `.git/config` = نقضِ HARD؛ کدِ `TIRALTA-RUN` در صورت نقض چاپ نشود؛ نخستین واکشیِ هر جلسه فقط تک‌فایلِ AGENTS.md است («هنوز نخوانده بودم» عذر نیست). ابزارِ اجرا: `tools/velora-bootstrap.sh` |
 | OC-14 | **فرضِ مکانِ سورس بدونِ structure baseline باطل است.** یک جلسه فایل‌هایِ `_next/` (که legacy/inactive‌اند) را فرانت‌eadِ واقعی پنداشت و چون `package.json`/`.tsx` وجود نداشت، اعلام کرد «سورسِ فرانت‌ead موجود نیست/غیرقابل‌تعمیر» — در حالی که پروژه vanilla JS + HTML است و سورس (قالب‌هایِ ریشهٔ مخزن + `public/assets/*.js`) در همان مخزن حضور داشت | قبل از هر نتیجه‌گیریِ «قابل‌تعمیر نیست/سورس نیست»: (۱) مکان را از `docs/03_PROJECT_STRUCTURE_BASELINE.md` (§3 و §7) بیاب، (۲) وجودِ فیزیکیِ فایل را راستی‌آزمایی کن. نبودِ فایل‌هایِ framework برایِ پروژهٔ بدون-bundler دلیلِ «نبودِ سورس» نیست. تست: `tools/tests/test_structure_source_locator.py` |
 
 ## 7. وضعیت جاری و کارهای باز (Living Section)
@@ -426,7 +426,7 @@ git diff docs-baseline-v1..main -- docs/
 - 🎨 **قالب منتخب Gold Outline روی Staging منتشر و Live-verified شد؛ Production هنوز تغییر نکرده:** انتخاب مالک `Midnight Gold Classic + Gold Outline` در `api/src/Core/EmailTemplate.php` پیاده‌سازی شد (`4ef2432` + fix محیط‌محور لوگو `617213b`): کارت table-based با قاب طلایی دولایه، هدر/فوتر ثابت، CTA اصلی بدون لینک کمکی و لوگوی واقعی PNG. Deploy Staging `32312976423` ✅. تست ایمیل واقعی: تحویل ۱۰ ثانیه، From صحیح، outer `#9b782e`، inner `#3b465a`، لوگوی Staging HTTP 200/image/png، نبود helper link و CTA اصلی همگی PASS. قرارداد قالب `22/22` و Resend mock `26/26` سبز است. Actions پس از تست دوباره غیرفعال شد؛ Production همچنان قالب قبلی را دارد.
 - 💸 **قفل هزینه GitHub فعال شد:** مخزن Public و Actions در سطح Repository با API غیرفعال است (`enabled=false`)؛ active/queued برابر صفر. ۷ Dashboard browser job گیرکرده با مجموع ۱۳۵۳ runner-minute Cancel شدند. ریشه در `6b8929a` رفع شد: concurrency/cancel-in-progress، timeout دوازده‌دقیقه‌ای Job، timeout سه‌دقیقه‌ای Node، خروج صریح Playwright و توقف PHP server. ممیزی ۱۸ Workflow/۲۱ Runner: همگی Standard Ubuntu؛ بدون larger/macOS/Windows/self-hosted، schedule، cache یا packages-write. `tools/check_github_cost_guard.py` این قرارداد را enforce می‌کند. دو Artifact قدیمی حذف شدند؛ فقط آخرین بکاپ واقعی Production ≈۴۹ MB باقی مانده. Dry-run دیگر Artifact نمی‌سازد و retention انتشار واقعی ۱۴ روز است. مالک Billing را بررسی و بدون مشکل اعلام کرد.
 - 🚀 **Production با تأیید صریح مالک منتشر و Live-verified شد:** Dry-run `32286432535` ✅ (allow-list=۴۷۰، بکاپ=۶۵۰، صفر نوشتن)، Deploy Production `32288226521` ✅ (بکاپ Artifact + آپلود + Health Check خواندنی)، Setup Production Resend `32291424454` ✅ (بکاپ server-side از env، overlay و equality verification بدون نمایش Secret). تست مستقیم خارج از Actions: register=201، تحویل ایمیل در ۱۰ ثانیه، From دقیق، صفحه تأیید=200، API تأیید=200، Token از history پاک، UI موفق و login=200؛ `PRODUCTION_EMAIL_VERIFICATION=PASS`. برای حفظ سهمیه (مصرف ۹۰٪)، تست نهایی بدون Workflow جدید انجام شد. کلید Resend فعلاً بین Staging/Production مشترک است و جداسازی/rotation توصیه می‌شود.
-- ✉️ **Resend روی Staging کاملاً تأیید شد:** Transport `resend` با PHP cURL، بدون Composer و با From ثابت `VELORA TRADE <no-reply@veloratrade.ir>` فعال است. Resend Diagnostics `32270666565` ✅ (تحویل ۱۰ ثانیه + Message ID امن)، Transactional Suite `32274251200` ✅ (هر ۷ قالب: verification/welcome/password-reset/password-changed/new-device/first-trade/achievement، تحویل `7/7` و From صحیح)، Register E2E `32278095459` ✅ (۱۱/۱۱ گام register→verify→login→forgot→reset→login جدید→اعلان تغییر رمز). دو باگ مستقل کشف و رفع شدند: duplicate named placeholder در native MySQL برای verification/reset token و فراخوانی متد ناموجود `markUsed()` پس از تغییر رمز؛ Regression integration `14/14` سبز است. Email Status `32279188280` ✅ مستقیماً MySQL را خواند: ۱۱ رویداد اخیر شامل `VERIFICATION_EMAIL`، `WELCOME_EMAIL`، `ACHIEVEMENT_UNLOCKED`، `PASSWORD_RESET_LINK` و `PASSWORD_CHANGED` همگی `sent` و بدون error. Health Check `32278229003` ✅ و CSP Guard `32279176101` ✅؛ این شواهد مبنای انتشار تأییدشده Production بودند.
+- ✉️ **Resend روی Staging کاملاً تأیید شد:** Transport `resend` با PHP cURL، بدون Composer و با From ثابت `TIRALTA TRADE <no-reply@veloratrade.ir>` فعال است. Resend Diagnostics `32270666565` ✅ (تحویل ۱۰ ثانیه + Message ID امن)، Transactional Suite `32274251200` ✅ (هر ۷ قالب: verification/welcome/password-reset/password-changed/new-device/first-trade/achievement، تحویل `7/7` و From صحیح)، Register E2E `32278095459` ✅ (۱۱/۱۱ گام register→verify→login→forgot→reset→login جدید→اعلان تغییر رمز). دو باگ مستقل کشف و رفع شدند: duplicate named placeholder در native MySQL برای verification/reset token و فراخوانی متد ناموجود `markUsed()` پس از تغییر رمز؛ Regression integration `14/14` سبز است. Email Status `32279188280` ✅ مستقیماً MySQL را خواند: ۱۱ رویداد اخیر شامل `VERIFICATION_EMAIL`، `WELCOME_EMAIL`، `ACHIEVEMENT_UNLOCKED`، `PASSWORD_RESET_LINK` و `PASSWORD_CHANGED` همگی `sent` و بدون error. Health Check `32278229003` ✅ و CSP Guard `32279176101` ✅؛ این شواهد مبنای انتشار تأییدشده Production بودند.
 - 🔗 **کلیک لینک تأیید ایمیل روی Staging رفع و Live-verified شد:** ریشه: Backend لینک امن `#token=...` تولید می‌کرد، اما Frontend فقط `location.search` را می‌خواند و سپس Token خالی در JSON body می‌فرستاد. در `e52ecc7` صفحه حالا fragment را با اولویت می‌خواند، legacy query را فقط برای سازگاری می‌پذیرد، Token را فوراً از browser history حذف می‌کند و `POST /api/v1/auth/verify-email` را با body واقعی می‌فرستد. خروجی‌های FA/EN فقط از Builder بازتولید و CSP release `2026.08.19.1` شد. Deploy Staging `32281002043` ✅؛ HTML منتشرشده قرارداد JS را `9/9` پاس کرد و تست live با ایمیل و Token واقعی: `page=200`، `api=200`، `token_cleared=true`، `success_ui=true` ✅. Health Check `32282465876` ✅؛ همان fix در Production نیز Live-verified شد.
 - 🧭 **ارتقای Session Bootstrap — commit `a5bf75a`:** `tools/velora-status.sh` بدون حذف قابلیت‌های قبلی به گزارش یکپارچهٔ Git محلی/remote، Run ID و SHA workflowها، مأموریت فعال، تشخیص drift، مرز اختیار و حالت‌های `--offline`/`--check`/`--context` ارتقا یافت. حافظهٔ تحویل ساختاریافته در `docs/SESSION_STATE.json` اضافه شد؛ خروجی‌های `.session/SESSION_CONTEXT.{md,json}` ignored هستند. قرارداد آفلاین با ۴ تست در `tools/tests/test_velora_status.py` پوشش داده شد. تغییر ابزار در `a5bf75a` ثبت و روی `main` منتشر شده است؛ خود Bootstrap هیچ عملیات Production انجام نمی‌دهد.
 - ✉️ **اصلاح ساختار ایمیل و ارتقای تحویل‌پذیری (Deliverability):** مشکل عدم تحویل ایمیل‌های قالب‌دار به کلاینت‌های خارجی (نظیر Gmail و Outlook) با وجود وضعیت `Sent` در هاست، با ۵ اصلاح کلیدی در `api/src/Core/Mailer.php` و `api/src/Core/EmailTemplate.php` برطرف شد:
@@ -443,7 +443,7 @@ git diff docs-baseline-v1..main -- docs/
 
 - 📘 **قاعدهٔ رفتاری BR-10 افزوده شد (۲۰۲۶-۰۸-۲۸ — جلسهٔ agent):** «وقتی سند می‌گوید مالک می‌تواند ورودی‌ای بدهد، همان‌جا صریح درخواست کن» — در AGENTS.md §2 (گام ۸) و README §8 ثبت شد. ریشه: جلسه‌ای که پس از خواندن اسناد n8n، نیاز به آدرس/کلید n8n را بلافاصله اعلام نکرد. فقط docs؛ بدون تغییر کد/محیط/Deploy.
 
-- 🛡️ **سخت‌شدن Bootstrap در برابر واکشی کامل (۲۰۲۶-۰۸-۲۸ — جلسهٔ agent):** در AGENTS.md §13.1 صریح شد که ممنوعیت Clone کامل شامل tarball/zip/اکسترکت کامل هم می‌شود (حفرهٔ «دانلود کامل درخت که git clone نیست»)؛ و در §2.1 صریح شد که هر نقض §13.1 در همان جلسه — حتی اگر حذف و گزارش شده باشد — یعنی Bootstrap ناموفق و چاپ `VELORA-RUN-*` ممنوع. فقط docs؛ بدون تغییر کد/محیط/Deploy.
+- 🛡️ **سخت‌شدن Bootstrap در برابر واکشی کامل (۲۰۲۶-۰۸-۲۸ — جلسهٔ agent):** در AGENTS.md §13.1 صریح شد که ممنوعیت Clone کامل شامل tarball/zip/اکسترکت کامل هم می‌شود (حفرهٔ «دانلود کامل درخت که git clone نیست»)؛ و در §2.1 صریح شد که هر نقض §13.1 در همان جلسه — حتی اگر حذف و گزارش شده باشد — یعنی Bootstrap ناموفق و چاپ `TIRALTA-RUN-*` ممنوع. فقط docs؛ بدون تغییر کد/محیط/Deploy.
 
 - 🧭 **گسترش Silent Bootstrap به اسناد n8n (۲۰۲۶-۰۸-۲۸ — جلسهٔ agent):** در AGENTS.md §2.1 صریح شد که «ایجنت بخون» باید همهٔ اسناد n8n (`docs/N8N_ARCHIVE_AGENT.md`، `N8N_ARCHIVE_INGEST.md`، `N8N_INSTANCE_MIGRATION.md`، `N8N_INTEGRATION_FOUNDATION.md`) و وضعیت آرشیو `content/n8n-archive/` را هم بخواند؛ و در چک‌لیست Bootstrap آیتم «n8n خوانده شد + درخواست ورودی لازم طبق BR-10» افزوده شد. فقط docs؛ بدون تغییر کد/محیط/Deploy.
 
@@ -616,7 +616,7 @@ git نمی‌تواند «قبل/بعد از ممیزی» را تفکیک کند
 پس خودِ نخستین دستور باید آن را الزام کند. در هر چتِ جدید یکسان Paste شود:
 
 ```
-مخزن: Veloratrade/veloratrade (عمومی).
+مخزن: tiralta/tiralta-site (عمومی).
 اول فقط tools/velora-bootstrap.sh (یا AGENTS.md) را تک‌فایل از API واکشی کن و اجرا کن.
 هیچ کلونِ کاملی نزن؛ برای هر مأموریت فقط فایل‌های همان قسمت را sparse بیاور و پس از کار پاک کن.
 خواندن ناشناس است؛ برای push از deploy key استفاده کن و هرگز credential را در URL کلون نگذار.
@@ -625,7 +625,7 @@ git نمی‌تواند «قبل/بعد از ممیزی» را تفکیک کند
 ### گام‌های agent
 
 ```
-0. **`bash tools/velora-status.sh` را اجرا کن و کد `VELORA-RUN-…` را یادداشت کن.**
+0. **`bash tools/velora-status.sh` را اجرا کن و کد `TIRALTA-RUN-…` را یادداشت کن.**
    این کد باید در اولین پیام به مالک بیاید — بدون آن گزارش بی‌اعتبار است.
 1. clone مخزن → خواندن کامل این سند
 2. خواندن §3 (ماتریس محیط‌ها + ماتریس اتصال FTP + دفاع لایه‌ای)

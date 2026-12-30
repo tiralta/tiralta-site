@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Velora\Trades;
+namespace Tiralta\Trades;
 
-use Velora\Core\Config;
-use Velora\Core\Request;
-use Velora\Core\Response;
-use Velora\Core\Validation;
+use Tiralta\Core\Config;
+use Tiralta\Core\Request;
+use Tiralta\Core\Response;
+use Tiralta\Core\Validation;
 
 /**
  * HTTP layer for /api/v1/trades (GET/POST/PUT/DELETE).

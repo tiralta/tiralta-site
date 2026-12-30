@@ -17,7 +17,7 @@ HTML = (
     "<p>" + ("Traders record process, not promised returns. " * 12) + "</p>"
     "<h2>Why journals matter</h2><p>Discipline and review.</p>"
     "<h2>What it is not</h2><p>Not a broker or signal service.</p>"
-    "<h2>Next step</h2><p>Keep a structured journal with Velora.</p>"
+    "<h2>Next step</h2><p>Keep a structured journal with Tiralta.</p>"
 )
 
 

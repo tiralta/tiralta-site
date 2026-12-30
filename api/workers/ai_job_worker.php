@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /**
- * Velora AI Jobs Worker — async processing for PHP-FPM (no Redis).
+ * Tiralta AI Jobs Worker — async processing for PHP-FPM (no Redis).
  * Uses MySQL lease pattern like metaapi_sync_worker.php (fenced queue).
  *
  * Usage:
@@ -20,9 +20,9 @@ if (PHP_SAPI !== 'cli') {
 
 require dirname(__DIR__) . '/src/bootstrap.php';
 
-use Velora\AI\Analysis\TradeAnalyzerService;
-use Velora\AI\Jobs\AIJobRepository;
-use Velora\AI\Reports\WeeklyReportService;
+use Tiralta\AI\Analysis\TradeAnalyzerService;
+use Tiralta\AI\Jobs\AIJobRepository;
+use Tiralta\AI\Reports\WeeklyReportService;
 
 $options = getopt('', ['max::', 'type::']);
 $max = max(1, min(100, (int) ($options['max'] ?? 10)));
@@ -83,7 +83,7 @@ for ($i = 0; $i < $max; $i++) {
     } catch (Throwable $e) {
         $failed++;
         $processed++;
-        $errorCode = $e instanceof \Velora\AI\Exceptions\AIException ? $e->errorCode() : 'FAILED';
+        $errorCode = $e instanceof \Tiralta\AI\Exceptions\AIException ? $e->errorCode() : 'FAILED';
         $delay = 60 * (int) ($job['attempts'] ?? 1);
         $repository->failJob($jobId, $errorCode, $delay);
         fwrite(STDERR, '[' . gmdate('c') . "] Job $jobId failed: " . $e->getMessage() . "\n");

@@ -4,7 +4,7 @@ Root cause this guards against (session 2026-08-31): native widgets
 (``type=number/date/time/datetime-local/month/week``) paint their glyphs with the
 BROWSER/OS locale engine — the DOM ``.value`` stays ASCII, but the user sees
 localized digits (e.g. Persian ۲۰۲۶/۰۸/۱۴) and no JavaScript patch, CSS rule or
-MutationObserver can reach inside the native widget painting. The Velora
+MutationObserver can reach inside the native widget painting. The Tiralta
 Latin-digit policy therefore requires that user-facing numeric/date/time entry
 uses plain ``type="text"`` controls (optionally with ``inputmode``), whose glyphs
 are the literal characters of ``.value`` and are already covered by

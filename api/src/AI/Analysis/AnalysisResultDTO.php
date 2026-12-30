@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Velora\AI\Analysis;
+namespace Tiralta\AI\Analysis;
 
 /**
  * DTO for trade analysis result.

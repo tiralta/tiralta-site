@@ -60,10 +60,10 @@ def main() -> None:
         elif template not in ("privacy/index.html", "terms/index.html"):
             assert f"velora-localization.js?v={VERSION}" in body, (template, locale)
         expected_localized_brand = 2 if locale == "fa" and template == "index.html" else 0
-        assert body.count("ولورا") == expected_localized_brand, (
+        assert body.count("تیرالتا") == expected_localized_brand, (
             template,
             locale,
-            body.count("ولورا"),
+            body.count("تیرالتا"),
             expected_localized_brand,
         )
 

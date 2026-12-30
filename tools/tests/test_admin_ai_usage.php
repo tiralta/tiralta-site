@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-use Velora\Admin\AiUsageController;
-use Velora\Auth\AuthMiddleware;
-use Velora\Auth\Role;
-use Velora\Core\Request;
+use Tiralta\Admin\AiUsageController;
+use Tiralta\Auth\AuthMiddleware;
+use Tiralta\Auth\Role;
+use Tiralta\Core\Request;
 
 /**
  * Phase 5 — Admin AI Usage Drilldown: backend, authorization, filters,
@@ -193,7 +193,7 @@ putenv('DB_DRIVER=sqlite');
 putenv('DB_DATABASE=' . $ROOTC . '/data/velora.sqlite');
 require dirname(__DIR__, 2) . '/api/src/bootstrap.php';
 
-$pdo = \Velora\Core\Database::connection();
+$pdo = \Tiralta\Core\Database::connection();
 $pdo->setAttribute(\PDO::ATTR_ERRMODE, \PDO::ERRMODE_EXCEPTION);
 
 function deny(callable $fn): void
@@ -202,9 +202,9 @@ function deny(callable $fn): void
         $fn();
         echo json_encode(['ok' => true]);
     } catch (\Throwable $e) {
-        http_response_code($e instanceof \Velora\Core\Exceptions\ApiException ? $e->httpStatus() : 500);
+        http_response_code($e instanceof \Tiralta\Core\Exceptions\ApiException ? $e->httpStatus() : 500);
         echo json_encode(['error' => [
-            'code' => $e instanceof \Velora\Core\Exceptions\ApiException ? $e->errorCode() : 'X',
+            'code' => $e instanceof \Tiralta\Core\Exceptions\ApiException ? $e->errorCode() : 'X',
             'class' => get_class($e),
         ]]);
     }
@@ -297,7 +297,7 @@ switch ($case) {
     case 'usage_admin_view': $ctrl->usage(mkRequest('/api/v1/admin/ai-usage', [], 'admin', 3)); break;
     case 'usage_ghost_user': $ctrl->usage(mkRequest('/api/v1/admin/ai-usage', ['user_id' => 9999], 'super_admin', 1)); break;
     case 'legacy_per_user': {
-        $repo = new \Velora\AI\Repositories\AIRequestRepository();
+        $repo = new \Tiralta\AI\Repositories\AIRequestRepository();
         $recent = $repo->recentForUser(4, 20);
         $allOwned = true;
         foreach ($recent as $row) {

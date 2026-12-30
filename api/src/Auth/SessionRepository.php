@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Velora\Auth;
+namespace Tiralta\Auth;
 
 use PDO;
-use Velora\Core\Database;
+use Tiralta\Core\Database;
 
 /**
  * Data access for the user_sessions table (refresh-token store).

@@ -1,5 +1,5 @@
 /**
- * VELORA hard rule: every numeral shown by the product is Latin 0123456789.
+ * TIRALTA hard rule: every numeral shown by the product is Latin 0123456789.
  * Covers static copy, localization, live API/OCR data, dates, KPIs, attributes,
  * dynamically inserted DOM, and user/programmatic form input.
  */
@@ -269,5 +269,5 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
   else boot();
 
-  global.VeloraLatinDigits = { toLatin: toLatin, apply: schedule };
+  global.TiraltaLatinDigits = { toLatin: toLatin, apply: schedule };
 })(window, document);

@@ -2,29 +2,29 @@
 
 declare(strict_types=1);
 
-namespace Velora\AI\Services;
+namespace Tiralta\AI\Services;
 
-use Velora\AI\DTOs\AIRequestDTO;
-use Velora\AI\DTOs\AIResponseDTO;
-use Velora\AI\Exceptions\AIConsentRequiredException;
-use Velora\AI\Exceptions\AIException;
-use Velora\AI\Exceptions\AIProviderException;
-use Velora\AI\Exceptions\AIQuotaExhaustedException;
-use Velora\AI\Exceptions\AITimeoutException;
-use Velora\AI\Exceptions\AIValidationException;
-use Velora\AI\Extraction\ExtractedTradeData;
-use Velora\AI\Providers\AIProviderInterface;
-use Velora\AI\Providers\GeminiProvider;
-use Velora\AI\Providers\TesseractProvider;
-use Velora\AI\Services\AIFailureClassifier;
-use Velora\AI\Services\CredentialVerificationGate;
-use Velora\AI\Services\FeatureRouter;
-use Velora\AI\Services\ProviderCatalog;
-use Velora\AI\Repositories\AIProviderLogRepository;
-use Velora\AI\Repositories\AIProviderQuotaRepository;
-use Velora\AI\Repositories\AIRequestRepository;
-use Velora\AI\Security\ImageAnonymizer;
-use Velora\Core\Database;
+use Tiralta\AI\DTOs\AIRequestDTO;
+use Tiralta\AI\DTOs\AIResponseDTO;
+use Tiralta\AI\Exceptions\AIConsentRequiredException;
+use Tiralta\AI\Exceptions\AIException;
+use Tiralta\AI\Exceptions\AIProviderException;
+use Tiralta\AI\Exceptions\AIQuotaExhaustedException;
+use Tiralta\AI\Exceptions\AITimeoutException;
+use Tiralta\AI\Exceptions\AIValidationException;
+use Tiralta\AI\Extraction\ExtractedTradeData;
+use Tiralta\AI\Providers\AIProviderInterface;
+use Tiralta\AI\Providers\GeminiProvider;
+use Tiralta\AI\Providers\TesseractProvider;
+use Tiralta\AI\Services\AIFailureClassifier;
+use Tiralta\AI\Services\CredentialVerificationGate;
+use Tiralta\AI\Services\FeatureRouter;
+use Tiralta\AI\Services\ProviderCatalog;
+use Tiralta\AI\Repositories\AIProviderLogRepository;
+use Tiralta\AI\Repositories\AIProviderQuotaRepository;
+use Tiralta\AI\Repositories\AIRequestRepository;
+use Tiralta\AI\Security\ImageAnonymizer;
+use Tiralta\Core\Database;
 
 /**
  * Hardened failover manager — atomic quota reservation.

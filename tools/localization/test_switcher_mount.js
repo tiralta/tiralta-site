@@ -133,7 +133,7 @@ async function render(kind) {
     CustomEvent: function CustomEvent(type, options) { this.type = type; this.detail = options && options.detail; }
   };
   vm.runInNewContext(source, context, { filename: 'velora-localization.js' });
-  await window.VeloraLocale.ready;
+  await window.TiraltaLocale.ready;
 
   const switcher = expectedTarget.children.find(child => child.attributes['data-velora-locale-switcher'] === '');
   if (!switcher) throw new Error(`${kind}: switcher did not mount in expected target`);

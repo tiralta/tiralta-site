@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Velora\Core;
+namespace Tiralta\Core;
 
 /**
  * Standardized JSON REST API contract (roadmap v0.1):

@@ -25,7 +25,7 @@ namespace {
 require dirname(__DIR__, 2) . '/api/src/Core/Locale/LocaleManager.php';
 require dirname(__DIR__, 2) . '/api/src/Core/NotificationService.php';
 
-use Velora\Core\NotificationService;
+use Tiralta\Core\NotificationService;
 
 $repoRoot = dirname(__DIR__, 2);
 $assertions = 0;

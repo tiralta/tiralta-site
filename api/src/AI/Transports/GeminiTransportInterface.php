@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Velora\AI\Transports;
+namespace Tiralta\AI\Transports;
 
 /**
  * Single contract for Gemini vision/text transports.
  *
- * Velora must be able to switch HOW it talks to Gemini (direct HTTPS vs an
+ * Tiralta must be able to switch HOW it talks to Gemini (direct HTTPS vs an
  * n8n Cloud relay while the API host sits in an unsupported region) without
  * touching business logic: the provider picks a transport, everything above
  * the provider is unaware of the route.
@@ -15,7 +15,7 @@ namespace Velora\AI\Transports;
  * Implementations MUST:
  * - read secrets only from environment (Config::env), never hardcode them
  * - never include secrets in exception messages
- * - map failures onto Velora\AI\Exceptions\AIException subclasses
+ * - map failures onto Tiralta\AI\Exceptions\AIException subclasses
  */
 interface GeminiTransportInterface
 {
@@ -35,7 +35,7 @@ interface GeminiTransportInterface
      * @param int $timeout Whole-call timeout in seconds
      * @return array{text:?string, model:string, http_code:int, latency_ms:int, raw:array<string,mixed>}
      *
-     * @throws \Velora\AI\Exceptions\AIException mapped failure
+     * @throws \Tiralta\AI\Exceptions\AIException mapped failure
      */
     public function generateContent(
         string $prompt,

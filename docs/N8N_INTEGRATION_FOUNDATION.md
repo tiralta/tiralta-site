@@ -1,4 +1,4 @@
-# Velora n8n integration policy (Claude ↔ n8n API)
+# Tiralta n8n integration policy (Claude ↔ n8n API)
 
 Small reusable policy for **every** direct Claude ↔ n8n API contact:
 instance migration (`docs/N8N_INSTANCE_MIGRATION.md`) and read-only live

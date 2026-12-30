@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Velora\Accounts;
+namespace Tiralta\Accounts;
 
 use PDOException;
-use Velora\Core\Database;
+use Tiralta\Core\Database;
 
 /** Durable MetaApi replay ledger with unique event keys and fenced processing. */
 final class WebhookEventRepository

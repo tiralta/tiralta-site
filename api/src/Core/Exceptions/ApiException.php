@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Velora\Core\Exceptions;
+namespace Tiralta\Core\Exceptions;
 
 /**
  * Base HTTP exception — every error thrown by the app should extend this so

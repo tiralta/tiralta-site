@@ -7,7 +7,7 @@ declare(strict_types=1);
  * Tests: create extraction, findByHash deduplication, user ownership isolation, quota increment, logging.
  */
 
-namespace Velora\Core {
+namespace Tiralta\Core {
     final class Config {
         public static array $values = [];
         public static function env(string $key, string $default = ''): string {
@@ -88,9 +88,9 @@ namespace {
 
     echo "=== P0: AI Repository Tests (SQLite) ===\n";
 
-    $repo = new \Velora\AI\Repositories\AIExtractionRepository();
-    $quotaRepo = new \Velora\AI\Repositories\AIProviderQuotaRepository();
-    $logRepo = new \Velora\AI\Repositories\AIProviderLogRepository();
+    $repo = new \Tiralta\AI\Repositories\AIExtractionRepository();
+    $quotaRepo = new \Tiralta\AI\Repositories\AIProviderQuotaRepository();
+    $logRepo = new \Tiralta\AI\Repositories\AIProviderLogRepository();
 
     // Test 1: create extraction
     $hash = hash('sha256', 'fake-image-1');

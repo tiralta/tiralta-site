@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-namespace Velora\AI\Providers;
+namespace Tiralta\AI\Providers;
 
 /**
  * Provider verification abstraction.
  *
  * Two related but distinct concepts are exposed:
  *   - verifyCredential():  does this credential AUTHENTICATE with the provider?
- *   - testConnection():    can Velora REACH and communicate with the integration?
+ *   - testConnection():    can Tiralta REACH and communicate with the integration?
  *
  * They are deliberately separate because RELAY_REACHABLE does not imply
  * GEMINI_CREDENTIAL_VALID, and CONNECTED does not imply VALID.

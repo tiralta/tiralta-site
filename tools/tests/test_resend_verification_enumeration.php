@@ -64,7 +64,7 @@ try {
     $pdo->prepare('INSERT INTO users (email,password_hash,full_name,email_verified_at) VALUES (?,?,?,?)')
         ->execute(['verified@example.test', password_hash('Secret123', PASSWORD_BCRYPT), 'Verified User', gmdate('Y-m-d H:i:s')]);
 
-    $service = new Velora\Auth\AuthService();
+    $service = new Tiralta\Auth\AuthService();
     $responses = [];
     foreach (['ghost@example.test', 'unverified@example.test', 'verified@example.test'] as $email) {
         $responses[$email] = $service->resendVerification(['email' => $email]);

@@ -2,16 +2,16 @@
 
 declare(strict_types=1);
 
-namespace Velora\Accounts;
+namespace Tiralta\Accounts;
 
 use PDO;
-use Velora\Core\Config;
-use Velora\Core\Database;
-use Velora\Core\Exceptions\ApiException;
-use Velora\Core\Exceptions\ValidationException;
-use Velora\Core\Request;
-use Velora\Core\Response;
-use Velora\Core\Validation;
+use Tiralta\Core\Config;
+use Tiralta\Core\Database;
+use Tiralta\Core\Exceptions\ApiException;
+use Tiralta\Core\Exceptions\ValidationException;
+use Tiralta\Core\Request;
+use Tiralta\Core\Response;
+use Tiralta\Core\Validation;
 
 /** HTTP layer for shared account and MetaApi lifecycle routes. */
 final class AccountController
@@ -47,7 +47,7 @@ final class AccountController
         ]);
 
         $accountTimezone = trim((string) ($request->body['timezone'] ?? ''));
-        if ($accountTimezone !== '' && !\Velora\Trades\TimezoneResolver::isValidIana($accountTimezone)) {
+        if ($accountTimezone !== '' && !\Tiralta\Trades\TimezoneResolver::isValidIana($accountTimezone)) {
             throw new ValidationException('Invalid timezone.', ['timezone' => ['code' => 'INVALID_TIMEZONE', 'messageKey' => 'errors.validation.format', 'params' => []]]);
         }
 
@@ -292,7 +292,7 @@ final class AccountController
         $raw = $request->body['timezone'] ?? '';
         $tz = is_string($raw) ? trim($raw) : '';
         if ($tz !== '') {
-            if (!\Velora\Trades\TimezoneResolver::isValidIana($tz)) {
+            if (!\Tiralta\Trades\TimezoneResolver::isValidIana($tz)) {
                 throw new ValidationException('Invalid timezone.', ['timezone' => ['code' => 'INVALID_TIMEZONE', 'messageKey' => 'errors.validation.format', 'params' => []]]);
             }
             $this->repository->updateTimezone($accountId, $tz, 'user_config');

@@ -119,13 +119,13 @@ if (!is_file($ROOTC . '/config/velora.env')) {
 ini_set('error_log', $ROOTC . '/logs/php-error.log');
 require dirname(__DIR__, 2) . '/api/src/bootstrap.php';
 
-use Velora\Admin\BillingController;
-use Velora\Auth\Role;
-use Velora\Auth\AuthMiddleware;
-use Velora\AI\Repositories\AIFeatureFlagRepository;
-use Velora\Core\Request;
+use Tiralta\Admin\BillingController;
+use Tiralta\Auth\Role;
+use Tiralta\Auth\AuthMiddleware;
+use Tiralta\AI\Repositories\AIFeatureFlagRepository;
+use Tiralta\Core\Request;
 
-$pdo = \Velora\Core\Database::connection();
+$pdo = \Tiralta\Core\Database::connection();
 
 if ($case === 'setup') {
     $pdo->exec('CREATE TABLE IF NOT EXISTS users (id INTEGER PRIMARY KEY AUTOINCREMENT, email TEXT NOT NULL UNIQUE, full_name TEXT, role TEXT NOT NULL DEFAULT \'user\', status TEXT NOT NULL DEFAULT \'active\', plan TEXT NOT NULL DEFAULT \'free\', subscription_status TEXT NOT NULL DEFAULT \'none\', plan_started_at DATETIME NULL, plan_expires_at DATETIME NULL, plan_updated_at DATETIME NULL, created_at DATETIME DEFAULT CURRENT_TIMESTAMP, updated_at DATETIME DEFAULT CURRENT_TIMESTAMP)');
@@ -153,7 +153,7 @@ function deny(callable $fn): void
 {
     try { $fn(); echo json_encode(['ok' => true]); } catch (\Throwable $e) {
         http_response_code(403);
-        echo json_encode(['error' => ['code' => ($e instanceof \Velora\Core\Exceptions\ApiException ? $e->errorCode() : 'X')]]);
+        echo json_encode(['error' => ['code' => ($e instanceof \Tiralta\Core\Exceptions\ApiException ? $e->errorCode() : 'X')]]);
     }
 }
 
@@ -176,7 +176,7 @@ switch ($case) {
     case 'rbac_view_admin': (AuthMiddleware::requirePermission(Role::P_BILLING_VIEW))(rq('/', 'admin', 3)); echo json_encode(['ok' => true]); break;
     case 'rbac_users_super': (AuthMiddleware::requirePermission(Role::P_USERS_VIEW))(rq('/', 'super_admin', 3)); echo json_encode(['ok' => true]); break;
     case 'no_mutation_method': {
-        $ref = new ReflectionClass(\Velora\Admin\BillingService::class);
+        $ref = new ReflectionClass(\Tiralta\Admin\BillingService::class);
         $methods = array_map(fn ($m) => $m->getName(), $ref->getMethods(ReflectionMethod::IS_PUBLIC));
         $methods = array_values(array_filter($methods, fn ($m) => !in_array($m, ['__construct'], true)));
         // Only read-only methods allowed on the billing service; mutation is on UserManagementService::setSubscription.

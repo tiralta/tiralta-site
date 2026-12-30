@@ -176,7 +176,7 @@ class ScopedLocalizationValidatorTestCase(unittest.TestCase):
             json_ld=(
                 '<script type="application/ld+json">'
                 '{"@context":"https://schema.org","@type":"Organization",'
-                '"name":"VELORA"}</script>'
+                '"name":"TIRALTA"}</script>'
             )
         )
         self.assertEqual(generated_metadata_errors(no_key, **options), [])

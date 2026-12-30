@@ -27,7 +27,7 @@
   }
 
   function sameLocale(left, right) {
-    var normalize = global.VeloraLocale && global.VeloraLocale.normalize;
+    var normalize = global.TiraltaLocale && global.TiraltaLocale.normalize;
     var a = normalize ? normalize(left) : String(left || '').toLowerCase().split('-')[0];
     var b = normalize ? normalize(right) : String(right || '').toLowerCase().split('-')[0];
     return !!a && a === b;
@@ -42,7 +42,7 @@
     var signature = locale + '|' + wanted.map(function (item) { return cacheKey(item, locale); }).sort().join(',');
     if (inFlight.has(signature)) return inFlight.get(signature);
 
-    var promise = global.VeloraData.request('/api/v1/content-translations/lookup', {
+    var promise = global.TiraltaData.request('/api/v1/content-translations/lookup', {
       method: 'POST',
       body: {
         targetLocale: locale,
@@ -68,7 +68,7 @@
   }
 
   function localize(items, locale, onTranslation) {
-    locale = locale || (global.VeloraLocale && global.VeloraLocale.locale);
+    locale = locale || (global.TiraltaLocale && global.TiraltaLocale.locale);
     var immediate = items.map(function (item) { return renderImmediately(item, locale); });
     /* Caller paints `immediate` before this promise can resolve. */
     lookupBatch(items, locale).then(function () {
@@ -83,7 +83,7 @@
   function bind(root) {
     root = root || document;
     var nodes = Array.from(root.querySelectorAll('[data-content-type][data-content-id][data-source-hash]'));
-    if (!nodes.length || !global.VeloraData || !global.VeloraLocale) return;
+    if (!nodes.length || !global.TiraltaData || !global.TiraltaLocale) return;
     var items = nodes.map(function (node) {
       var identity = [node.dataset.contentType, node.dataset.contentId, node.dataset.sourceHash].join(':');
       var snapshot = sourceSnapshots.get(node);
@@ -102,15 +102,15 @@
         };
         sourceSnapshots.set(node, snapshot);
       }
-      return global.VeloraData.normalize.content(snapshot);
+      return global.TiraltaData.normalize.content(snapshot);
     });
 
-    var requestedLocale = global.VeloraLocale.locale;
+    var requestedLocale = global.TiraltaLocale.locale;
     function paint(value, index) {
       var node = nodes[index];
       var item = items[index];
       var currentIdentity = [node.dataset.contentType, node.dataset.contentId, node.dataset.sourceHash].join(':');
-      if (global.VeloraLocale.locale !== requestedLocale || currentIdentity !== [item.contentType, item.contentId, item.sourceHash].join(':')) return;
+      if (global.TiraltaLocale.locale !== requestedLocale || currentIdentity !== [item.contentType, item.contentId, item.sourceHash].join(':')) return;
       ['title', 'summary', 'content'].forEach(function (field) {
         var target = node.querySelector('[data-content-field="' + field + '"]');
         if (target && value[field] !== null && value[field] !== undefined) target.textContent = value[field];
@@ -128,5 +128,5 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { bind(document); }, { once: true });
   else bind(document);
 
-  global.VeloraDynamicContent = Object.freeze({ renderImmediately: renderImmediately, lookupBatch: lookupBatch, localize: localize, bind: bind });
+  global.TiraltaDynamicContent = Object.freeze({ renderImmediately: renderImmediately, lookupBatch: lookupBatch, localize: localize, bind: bind });
 })(window, document);

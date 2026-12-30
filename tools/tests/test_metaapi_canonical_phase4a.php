@@ -18,7 +18,7 @@ declare(strict_types=1);
  *     for whether pending state survives; if not, reported as a data-model
  *     blocker (no ad-hoc state, no schema change in this phase)
  *   - partial-close boundary semantics (open=earliest IN, close=LATEST OUT,
- *     anchored to Velora's existing trade_exits containment invariant)
+ *     anchored to Tiralta's existing trade_exits containment invariant)
  *   - fill-level vs position-level idempotency; duplicates; out-of-order;
  *     worker retry/restart; historical/realtime overlap
  *   - timestamp safety, timezone/calendar firewall, legacy compat, session.
@@ -52,12 +52,12 @@ file_put_contents($root . '/config/velora.env', implode("\n", [
 
 require dirname(__DIR__, 2) . '/api/src/bootstrap.php';
 
-use Velora\Accounts\MetaApiService;
-use Velora\Accounts\SyncJobRepository;
-use Velora\Core\Database;
-use Velora\Trades\MetaApiDealAssembler;
-use Velora\Trades\MetaApiInstantResolver;
-use Velora\Trades\TradeService;
+use Tiralta\Accounts\MetaApiService;
+use Tiralta\Accounts\SyncJobRepository;
+use Tiralta\Core\Database;
+use Tiralta\Trades\MetaApiDealAssembler;
+use Tiralta\Trades\MetaApiInstantResolver;
+use Tiralta\Trades\TradeService;
 
 $pdo = Database::connection();
 $pdo->exec("CREATE TABLE users (id INTEGER PRIMARY KEY, email TEXT, timezone TEXT DEFAULT 'UTC', locale TEXT DEFAULT 'fa', full_name TEXT DEFAULT '')");

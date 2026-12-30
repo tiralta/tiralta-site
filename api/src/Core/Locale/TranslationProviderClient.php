@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Velora\Core\Locale;
+namespace Tiralta\Core\Locale;
 
-use Velora\Core\Config;
+use Tiralta\Core\Config;
 
 /**
  * Provider adapter used exclusively by the CLI translation worker.

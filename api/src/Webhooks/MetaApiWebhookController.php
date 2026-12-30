@@ -2,15 +2,15 @@
 
 declare(strict_types=1);
 
-namespace Velora\Webhooks;
+namespace Tiralta\Webhooks;
 
-use Velora\Accounts\AccountRepository;
-use Velora\Accounts\MetaApiService;
-use Velora\Accounts\WebhookEventRepository;
-use Velora\Core\Config;
-use Velora\Core\Exceptions\ApiException;
-use Velora\Core\Request;
-use Velora\Core\Response;
+use Tiralta\Accounts\AccountRepository;
+use Tiralta\Accounts\MetaApiService;
+use Tiralta\Accounts\WebhookEventRepository;
+use Tiralta\Core\Config;
+use Tiralta\Core\Exceptions\ApiException;
+use Tiralta\Core\Request;
+use Tiralta\Core\Response;
 
 /** Authenticated, freshness-bounded, replay-safe MetaApi webhook ingress. */
 final class MetaApiWebhookController
@@ -34,7 +34,7 @@ final class MetaApiWebhookController
         if ($request->rawBody === '' || strlen($request->rawBody) > self::MAX_BODY_BYTES) {
             throw new ApiException('Webhook payload is missing or too large.', 413, 'PAYLOAD_TOO_LARGE');
         }
-        $secret = \Velora\Core\IntegrationConfigResolver::metaApiWebhookSecret();
+        $secret = \Tiralta\Core\IntegrationConfigResolver::metaApiWebhookSecret();
         if ($secret === '') {
             throw new ApiException('Webhook authentication is not configured.', 503, 'WEBHOOK_SECRET_MISSING');
         }
@@ -147,7 +147,7 @@ final class MetaApiWebhookController
         if (!Config::isDevelopmentEnvironment()) {
             Response::error('Not found.', 404, 'NOT_FOUND');
         }
-        $secret = \Velora\Core\IntegrationConfigResolver::metaApiWebhookSecret();
+        $secret = \Tiralta\Core\IntegrationConfigResolver::metaApiWebhookSecret();
         if ($secret === '') {
             throw new ApiException('Webhook authentication is not configured.', 503, 'WEBHOOK_SECRET_MISSING');
         }

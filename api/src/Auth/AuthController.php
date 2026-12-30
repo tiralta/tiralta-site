@@ -2,16 +2,16 @@
 
 declare(strict_types=1);
 
-namespace Velora\Auth;
+namespace Tiralta\Auth;
 
-use Velora\Core\Config;
-use Velora\Core\EmailPreferenceRepository;
-use Velora\Core\Exceptions\ForbiddenException;
-use Velora\Core\Exceptions\UnauthorizedException;
-use Velora\Core\RateLimiter;
-use Velora\Core\Request;
-use Velora\Core\Response;
-use Velora\Core\Validation;
+use Tiralta\Core\Config;
+use Tiralta\Core\EmailPreferenceRepository;
+use Tiralta\Core\Exceptions\ForbiddenException;
+use Tiralta\Core\Exceptions\UnauthorizedException;
+use Tiralta\Core\RateLimiter;
+use Tiralta\Core\Request;
+use Tiralta\Core\Response;
+use Tiralta\Core\Validation;
 
 /**
  * HTTP layer for /api/v1/auth/* — thin controllers, all logic in AuthService
@@ -263,7 +263,7 @@ final class AuthController
 
             $locale = strtolower(trim((string) $request->body['locale']));
             if ($locale !== '') {
-                $i18n = \Velora\Core\Locale\LocaleManager::getInstance();
+                $i18n = \Tiralta\Core\Locale\LocaleManager::getInstance();
                 if (!$i18n->supports($locale)) {
                     Response::error('Unsupported locale.', 422, 'UNSUPPORTED_LOCALE');
                 }
@@ -286,7 +286,7 @@ final class AuthController
                 Response::error('ai_consent must be boolean.', 422, 'VALIDATION_FAILED');
             }
 
-            $consentRepo = new \Velora\AI\Repositories\UserAIConsentRepository();
+            $consentRepo = new \Tiralta\AI\Repositories\UserAIConsentRepository();
             $consentRepo->setConsent($userId, $aiConsent);
 
             $responseData['ai_consent'] = $aiConsent;

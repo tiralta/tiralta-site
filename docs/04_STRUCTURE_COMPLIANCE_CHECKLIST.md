@@ -1,8 +1,8 @@
-# VELORA — STRUCTURE COMPLIANCE CHECKLIST
+# TIRALTA — STRUCTURE COMPLIANCE CHECKLIST
 
 **Status:** DRAFT — awaiting approval before upload
 **Companion to:** `03_VELORA_PROJECT_STRUCTURE_BASELINE` (Structure.pdf)
-**Repository:** `veloratrade/veloratrade` (private)
+**Repository:** `tiralta/tiralta-site` (private)
 **Verified against live repo + production host:** 2026-08-16
 
 ---
@@ -222,7 +222,7 @@ All permanent project documents live under `docs/` at the repository root.
 Nothing governance-related stays loose in the root directory.
 
 ```
-veloratrade/veloratrade
+tiralta/tiralta-site
 └── docs/
     ├── 01_SECURITY_CHECKLIST.md              ← from Security Checklist.pdf
     ├── 02_ROADMAP.md                         ← RESERVED-ABSENT — locked by B-6

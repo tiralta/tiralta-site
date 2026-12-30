@@ -154,12 +154,12 @@ if (!is_file($ROOTC . '/config/velora.env')) {
 ini_set('error_log', $ROOTC . '/logs/php-error.log');
 require dirname(__DIR__, 2) . '/api/src/bootstrap.php';
 
-use Velora\Admin\AnalyticsController;
-use Velora\Auth\Role;
-use Velora\Auth\AuthMiddleware;
-use Velora\Core\Request;
+use Tiralta\Admin\AnalyticsController;
+use Tiralta\Auth\Role;
+use Tiralta\Auth\AuthMiddleware;
+use Tiralta\Core\Request;
 
-$pdo = \Velora\Core\Database::connection();
+$pdo = \Tiralta\Core\Database::connection();
 
 if ($case === 'setup') {
     $pdo->exec('CREATE TABLE IF NOT EXISTS users (id INTEGER PRIMARY KEY AUTOINCREMENT, email TEXT NOT NULL UNIQUE, full_name TEXT, role TEXT NOT NULL DEFAULT \'user\', status TEXT NOT NULL DEFAULT \'active\', locale TEXT DEFAULT \'en\', plan TEXT NOT NULL DEFAULT \'free\', subscription_status TEXT NOT NULL DEFAULT \'none\', created_at DATETIME, updated_at DATETIME)');
@@ -204,7 +204,7 @@ function deny(callable $fn): void
 {
     try { $fn(); echo json_encode(['ok' => true]); } catch (\Throwable $e) {
         http_response_code(403);
-        echo json_encode(['error' => ['code' => ($e instanceof \Velora\Core\Exceptions\ApiException ? $e->errorCode() : 'X')]]);
+        echo json_encode(['error' => ['code' => ($e instanceof \Tiralta\Core\Exceptions\ApiException ? $e->errorCode() : 'X')]]);
     }
 }
 
@@ -225,18 +225,18 @@ switch ($case) {
         $kind = (string) getenv('TEST_RANGE_KIND'); $v = (string) getenv('TEST_RANGE_VALUE');
         $q = $kind === 'reversed' ? ['start' => '2026-09-03', 'end' => '2026-09-01'] : ['range' => $v];
         try { $ctrl->users(rq('/api/v1/admin/analytics/users', 'super_admin', 3, $q)); echo json_encode(['ok' => true]); }
-        catch (\Velora\Core\Exceptions\ValidationException $e) { http_response_code(422); echo json_encode(['error' => ['code' => 'VALIDATION_FAILED']]); }
+        catch (\Tiralta\Core\Exceptions\ValidationException $e) { http_response_code(422); echo json_encode(['error' => ['code' => 'VALIDATION_FAILED']]); }
         break;
     }
     case 'range_oversized': {
         try { $ctrl->users(rq('/api/v1/admin/analytics/users', 'super_admin', 3, ['start' => '2020-01-01', 'end' => '2026-09-03'])); echo json_encode(['ok' => true]); }
-        catch (\Velora\Core\Exceptions\ValidationException $e) { http_response_code(422); echo json_encode(['error' => ['code' => 'VALIDATION_FAILED']]); }
+        catch (\Tiralta\Core\Exceptions\ValidationException $e) { http_response_code(422); echo json_encode(['error' => ['code' => 'VALIDATION_FAILED']]); }
         break;
     }
     case 'range_sqli': {
         $v = (string) getenv('TEST_RANGE_VALUE');
         try { $ctrl->users(rq('/api/v1/admin/analytics/users', 'super_admin', 3, ['start' => $v, 'end' => '2026-09-03'])); echo json_encode(['ok' => true]); }
-        catch (\Velora\Core\Exceptions\ValidationException $e) { http_response_code(422); echo json_encode(['error' => ['code' => 'VALIDATION_FAILED']]); }
+        catch (\Tiralta\Core\Exceptions\ValidationException $e) { http_response_code(422); echo json_encode(['error' => ['code' => 'VALIDATION_FAILED']]); }
         break;
     }
     case 'empty_au': {
@@ -255,7 +255,7 @@ switch ($case) {
         // Insert an extra log row so the two counts diverge; ai.total must still
         // equal COUNT(ai_requests), demonstrating the correct ledger is used.
         $pdo->exec("INSERT INTO system_logs (severity, source, message, created_at) VALUES ('INFO','ai','extra','2026-09-03 18:30:00')");
-        $svc = new \Velora\Admin\AnalyticsService();
+        $svc = new \Tiralta\Admin\AnalyticsService();
         $out = $svc->ai(['range' => 'all']);
         $ai = (int) $pdo->query('SELECT COUNT(*) FROM ai_requests')->fetchColumn();
         $logs = (int) $pdo->query('SELECT COUNT(*) FROM system_logs')->fetchColumn();

@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Velora\AI\Providers;
+namespace Tiralta\AI\Providers;
 
-use Velora\Core\Config;
+use Tiralta\Core\Config;
 
 /**
  * Gemini provider verification.
@@ -15,10 +15,10 @@ use Velora\Core\Config;
  * It never generates content, so it does not consume generation quota and it
  * never touches user data.
  *
- * Relay route (GEMINI_ROUTE=n8n_relay): Velora does not hold the upstream
+ * Relay route (GEMINI_ROUTE=n8n_relay): Tiralta does not hold the upstream
  * Gemini key (n8n Cloud does). Therefore:
  *   - verifyCredential() returns UNKNOWN (credential validity is NOT provable
- *     from Velora; it is managed upstream). Never collapsed into VALID.
+ *     from Tiralta; it is managed upstream). Never collapsed into VALID.
  *   - testConnection() performs a reachability-only TTL/TCP probe via a HEAD
  *     request (no body, no generation) and reports RELAY_REACHABLE as a
  *     *connection* result — explicitly NOT Gemini credential validity.
@@ -52,8 +52,8 @@ final class GeminiCredentialVerifier implements ProviderVerifierInterface
         $this->apiKey = trim($apiKey ?? Config::env('GEMINI_API_KEY', ''));
         // Relay config resolves with phase-A precedence (admin-managed encrypted
         // secret > process ENV > velora.env) so panel-saved values are effective.
-        $this->relayUrl = trim(\Velora\Admin\RelayConfigResolver::url());
-        $this->relayToken = trim(\Velora\Admin\RelayConfigResolver::token());
+        $this->relayUrl = trim(\Tiralta\Admin\RelayConfigResolver::url());
+        $this->relayToken = trim(\Tiralta\Admin\RelayConfigResolver::token());
         $this->timeout = max(2, min(20, $timeout ?? (int) Config::env('GEMINI_VERIFY_TIMEOUT', (string) self::DEFAULT_TIMEOUT)));
         $this->routeOverride = $routeOverride;
         $this->http = $http;
@@ -83,13 +83,13 @@ final class GeminiCredentialVerifier implements ProviderVerifierInterface
     public function verifyCredential(): VerificationResult
     {
         if ($this->effectiveRoute() === 'n8n_relay') {
-            // The upstream Gemini credential is held by n8n, not Velora. We must
+            // The upstream Gemini credential is held by n8n, not Tiralta. We must
             // not claim VALID for something we cannot prove.
             return VerificationResult::unknown(
                 $this->provider(),
                 'relay',
                 'RELAY_UPSTREAM_CREDENTIAL_UNVERIFIABLE',
-                'Gemini credential is managed upstream via the n8n relay; its validity cannot be verified from Velora.',
+                'Gemini credential is managed upstream via the n8n relay; its validity cannot be verified from Tiralta.',
             );
         }
 
@@ -291,7 +291,7 @@ final class GeminiCredentialVerifier implements ProviderVerifierInterface
             gmdate('Y-m-d\TH:i:s\Z'),
             $latency,
             'RELAY_REACHABLE',
-            'Relay endpoint reachable; upstream Gemini credential validity is not verified from Velora.',
+            'Relay endpoint reachable; upstream Gemini credential validity is not verified from Tiralta.',
             false,
             'relay',
         );

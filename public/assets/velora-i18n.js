@@ -1,5 +1,5 @@
 /**
- * VELORA — Auto-Translation System
+ * TIRALTA — Auto-Translation System
  * - Detects Persian text automatically
  * - Translates known text via map
  * - Auto-translates unknown text via Google Translate (free, no API key)
@@ -162,7 +162,7 @@
   // ============================================
   // DEVELOPER API
   // ============================================
-  window.VeloraI18n = {
+  window.TiraltaI18n = {
     T: T,
     cache: cache,
     addTranslation: function(fa, en) { T[fa] = en; },

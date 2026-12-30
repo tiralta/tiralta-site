@@ -43,7 +43,7 @@ Exhaustive repo-wide scan excluding `.git`, `node_modules`, `docs/`:
 * **Bare stems:** `smtpKey`, `removeToken`, `noRights` have **zero** occurrences
   anywhere in the tree outside the two catalogs.
 * **Accessor aliasing ruled out:** `aT('status')` / `aT('latency')` resolve via
-  `aK(stem) → window.VeloraAdminAnalyticsKeys[stem]` to `admin.analytics.status` /
+  `aK(stem) → window.TiraltaAdminAnalyticsKeys[stem]` to `admin.analytics.status` /
   `admin.analytics.latency`, which remain present and referenced. The
   `admin.integrations.*` variants are a distinct, unused pair.
 * **Relay flow:** `mutateRelay()` in `public/assets/velora-admin-ai.js` submits

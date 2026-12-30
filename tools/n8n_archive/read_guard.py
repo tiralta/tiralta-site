@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Velora Archive Read Guard — prove canonical archive content was actually accessed.
+"""Tiralta Archive Read Guard — prove canonical archive content was actually accessed.
 
 This guard turns the policy requirement "read the archive before acting on it"
 into a machine-verifiable artifact. It does NOT classify content on the Agent's
@@ -525,7 +525,7 @@ def gate_diff(
 
 
 def main(argv: list[str] | None = None) -> int:
-    p = argparse.ArgumentParser(description="Velora Archive Read Guard")
+    p = argparse.ArgumentParser(description="Tiralta Archive Read Guard")
     sub = p.add_subparsers(dest="cmd", required=True)
 
     r = sub.add_parser("read", help="Open/read a canonical archive and emit evidence")

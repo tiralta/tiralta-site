@@ -3,7 +3,7 @@
   'use strict';
   var registry = global.__VELORA_LOCALE_REGISTRY__;
   if (!registry || !registry.locales || typeof registry.locales !== 'object') {
-    throw new Error('VELORA locale registry must load before bootstrap.');
+    throw new Error('TIRALTA locale registry must load before bootstrap.');
   }
   var localeIndex = {};
   Object.keys(registry.locales).forEach(function (code) {

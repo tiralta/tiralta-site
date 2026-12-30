@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate Velora localization using the shared route contract (shadow mode)."""
+"""Validate Tiralta localization using the shared route contract (shadow mode)."""
 from __future__ import annotations
 
 import argparse
@@ -47,7 +47,7 @@ except ModuleNotFoundError:  # Direct execution from tools/localization/.
 KEY_PATTERN = re.compile(r"^[a-zA-Z0-9_.-]+$")
 PLACEHOLDER_PATTERN = re.compile(r"\{([a-zA-Z0-9_]+)\}")
 CALL_PATTERN = re.compile(
-    r"\b(?:VeloraLocale\.)?(?:t|tr|errorMessage)\(\s*"
+    r"\b(?:TiraltaLocale\.)?(?:t|tr|errorMessage)\(\s*"
     r"(?:[^,()'\"]+\s*,\s*)?(['\"])([a-zA-Z0-9_.-]+)\1"
 )
 QUOTED_KEY_PATTERN = re.compile(
@@ -58,7 +58,7 @@ PROTECTED_PUBLIC_TOKEN = re.compile(
     r"\b(?:[A-Za-z0-9-]+\.)*(?:velora(?:trade)?)(?:\.[A-Za-z]{2,})(?:/[^\s<>'\"]*)?",
     re.IGNORECASE,
 )
-LATIN_BRAND = re.compile(r"velora", re.IGNORECASE)
+LATIN_BRAND = re.compile(r"tiralta", re.IGNORECASE)
 I18N_KEY_ATTRS = {
     "data-i18n",
     "data-i18n-title",

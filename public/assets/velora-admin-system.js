@@ -1,4 +1,4 @@
-/* VELORA Admin — System Health + System Logs module (Phase D).
+/* TIRALTA Admin — System Health + System Logs module (Phase D).
  *
  * Backing endpoints (all RBAC-guarded server-side):
  *   GET  /api/v1/admin/system/diagnostics   (P_SYSTEM_HEALTH_VIEW)
@@ -20,20 +20,20 @@
  */
 (function (window, document) {
   'use strict';
-  if (!window.VeloraData || !window.VeloraLocale) return;
-  if (!window.VeloraAdminSystemKeys) return;
+  if (!window.TiraltaData || !window.TiraltaLocale) return;
+  if (!window.TiraltaAdminSystemKeys) return;
 
   var HEALTH_BASE = '/api/v1/admin/system/diagnostics';
   var LOGS_BASE = '/api/v1/admin/logs/system';
   var $ = function (id) { return document.getElementById(id); };
-  function K(stem) { return window.VeloraAdminSystemKeys[stem] || stem; }
-  function t(key, params) { return window.VeloraLocale.t(key, params); }
+  function K(stem) { return window.TiraltaAdminSystemKeys[stem] || stem; }
+  function t(key, params) { return window.TiraltaLocale.t(key, params); }
   function esc(s) {
     return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
       return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
     });
   }
-  function request(path, opts) { return window.VeloraData.request(path, opts || {}); }
+  function request(path, opts) { return window.TiraltaData.request(path, opts || {}); }
   function txt(el, value) { if (el) el.textContent = value; }
 
   var logState = { severity: '', source: '', q: '', since: '', until: '', page: 1 };
@@ -222,8 +222,8 @@
     /* Only fire panel requests once the memory session is ready (access token
        present), so the panels do not issue doomed 401 requests that the browser
        logs as console errors on every load. */
-    if (window.VeloraData && VeloraData.ready) {
-      VeloraData.ready().then(function (user) {
+    if (window.TiraltaData && TiraltaData.ready) {
+      TiraltaData.ready().then(function (user) {
         if (!user) return;
         loadHealth();
         loadLogs();
@@ -234,5 +234,5 @@
     }
   });
 
-  window.VeloraAdminSystem = { reloadHealth: loadHealth, reloadLogs: loadLogs };
+  window.TiraltaAdminSystem = { reloadHealth: loadHealth, reloadLogs: loadLogs };
 })(window, document);

@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Velora\AI\Services;
+namespace Tiralta\AI\Services;
 
-use Velora\AI\Repositories\AIFeatureFlagRepository;
-use Velora\Core\Exceptions\ForbiddenException;
+use Tiralta\AI\Repositories\AIFeatureFlagRepository;
+use Tiralta\Core\Exceptions\ForbiddenException;
 
 /**
  * Central guard for AI feature flags.

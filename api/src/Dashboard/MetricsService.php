@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Velora\Dashboard;
+namespace Tiralta\Dashboard;
 
 use PDO;
-use Velora\Core\Database;
+use Tiralta\Core\Database;
 
 /**
  * Basic metrics for the v0.1 dashboard summary:

@@ -33,9 +33,9 @@ def main():
     # 1. No TradeRepository dependency
     for php_file in base.rglob("*.php"):
         content = php_file.read_text()
-        if "use Velora\\Trades\\TradeRepository" in content or "new TradeRepository" in content:
+        if "use Tiralta\\Trades\\TradeRepository" in content or "new TradeRepository" in content:
             raise AssertionError(f"{php_file}: must not import TradeRepository")
-        if "use Velora\\Trades\\TradeService" in content or "new TradeService" in content:
+        if "use Tiralta\\Trades\\TradeService" in content or "new TradeService" in content:
             raise AssertionError(f"{php_file}: must not import TradeService")
     print("PASS: AI does not import TradeRepository/TradeService")
 

@@ -1,12 +1,12 @@
 /**
- * VELORA Smart Manual Trade Registration — screenshot assist.
+ * TIRALTA Smart Manual Trade Registration — screenshot assist.
  * Fills the EXISTING /trades/new form. Never auto-saves.
  */
 (function () {
   'use strict';
   if (!/\/trades\/new/.test(location.pathname)) return;
-  if (window.__veloraSmartImport) return;
-  window.__veloraSmartImport = true;
+  if (window.__tiraltaSmartImport) return;
+  window.__tiraltaSmartImport = true;
 
   var FA = (document.documentElement.lang || 'fa').toLowerCase().indexOf('fa') === 0;
   function t(fa, en) { return FA ? fa : en; }
@@ -142,7 +142,7 @@
   function renderCapture() {
     document.getElementById('vsiBody').innerHTML =
       '<div class="vsi-hero-card">' +
-        '<div class="vsi-kicker">VELORA DESK</div>' +
+        '<div class="vsi-kicker">TIRALTA DESK</div>' +
         '<h2>' + t('اسکرین را رها کنید', 'Drop the screenshot') + '</h2>' +
         '<p class="lead">' + t('کارت بسته‌شده MT4/MT5 را بیاورید. اعداد را می‌خوانیم؛ ذخیره فقط با تأیید شماست.', 'Bring a closed MT4/MT5 card. We read the numbers. Nothing saves until you confirm.') + '</p>' +
         '<div class="vsi-drop" id="vsiDrop" tabindex="0">' +
@@ -390,12 +390,12 @@
   async function ocrServer(dataUrls) {
     var packed = [];
     for (var i = 0; i < dataUrls.length; i++) packed.push(await compressImage(dataUrls[i]));
-    if (!window.VeloraData || !window.VeloraData.request) throw new Error('auth-client-unavailable');
+    if (!window.TiraltaData || !window.TiraltaData.request) throw new Error('auth-client-unavailable');
     // Freshness: drop any previous extraction BEFORE the request so a failed or
     // empty response can never repopulate the form from the last screenshot.
     window.__vsiExtraction = null;
     window.__vsiTimeEvidence = null;
-    var data = await window.VeloraData.request('/api/v1/trades/extract-screenshot', {
+    var data = await window.TiraltaData.request('/api/v1/trades/extract-screenshot', {
       method: 'POST',
       body: { images: packed }
     });
@@ -541,7 +541,7 @@
   }
 
   // Broker reports use signed adjustments (negative charge, positive credit).
-  // Velora stores positive costs and negative credits, so invert once at import.
+  // Tiralta stores positive costs and negative credits, so invert once at import.
   function brokerAdjustmentToCost(value) {
     var normalized = signedMoney(faDigits(value));
     if (!/^[+-]?\d+(?:\.\d+)?$/.test(normalized)) return normalized;
@@ -897,9 +897,9 @@
       '<div class="vsi-ticket">' + shot +
         '<div class="vsi-ticket-body">' +
           '<div class="vsi-ticket-top">' +
-            '<div class="vsi-sym">' + (window.VeloraSymbols && merged.symbol ? window.VeloraSymbols.icon(formSymbol(merged.symbol), 34) + ' ' : '') +
-              '<span lang="en" dir="ltr">' + showNum(window.VeloraSymbols && merged.symbol ? window.VeloraSymbols.displayCode(merged.symbol) : (merged.symbol || '—')) + '</span>' +
-              (window.VeloraSymbols && merged.symbol && window.VeloraSymbols.countryNameOf(merged.symbol) ? '<small style="display:block;font-weight:600;color:#8FA0C0;margin-top:2px;">' + escapeHtml(window.VeloraSymbols.countryNameOf(merged.symbol)) + '</small>' : '') +
+            '<div class="vsi-sym">' + (window.TiraltaSymbols && merged.symbol ? window.TiraltaSymbols.icon(formSymbol(merged.symbol), 34) + ' ' : '') +
+              '<span lang="en" dir="ltr">' + showNum(window.TiraltaSymbols && merged.symbol ? window.TiraltaSymbols.displayCode(merged.symbol) : (merged.symbol || '—')) + '</span>' +
+              (window.TiraltaSymbols && merged.symbol && window.TiraltaSymbols.countryNameOf(merged.symbol) ? '<small style="display:block;font-weight:600;color:#8FA0C0;margin-top:2px;">' + escapeHtml(window.TiraltaSymbols.countryNameOf(merged.symbol)) + '</small>' : '') +
             '</div>' +
             (dir ? '<div class="vsi-side ' + dir + '">' + dir.toUpperCase() + '</div>' : '') +
           '</div>' +
@@ -939,7 +939,7 @@
       panelMode('vsi-journal');
     };
     document.getElementById('vsiBack').onclick = function () { setMode('ai'); };
-    if (window.VeloraLatinDigits) window.VeloraLatinDigits.apply(document.getElementById('vsiBody'));
+    if (window.TiraltaLatinDigits) window.TiraltaLatinDigits.apply(document.getElementById('vsiBody'));
   }
 
   function validateNow() {
@@ -997,7 +997,7 @@
     setInput('symbol', value);
     var txt = document.getElementById('symBtnText');
     var ico = document.getElementById('symBtnIcon');
-    var label = window.VeloraSymbols && window.VeloraSymbols.displayCode ? window.VeloraSymbols.displayCode(value) : String(value || '').replace('/', '').toUpperCase();
+    var label = window.TiraltaSymbols && window.TiraltaSymbols.displayCode ? window.TiraltaSymbols.displayCode(value) : String(value || '').replace('/', '').toUpperCase();
     if (txt) {
       txt.textContent = label;
       txt.setAttribute('lang', 'en');
@@ -1006,15 +1006,15 @@
       txt.style.letterSpacing = '.04em';
     }
     var meta = document.getElementById('symBtnMeta');
-    if (meta && window.VeloraSymbols && window.VeloraSymbols.nameOf) {
-      try { meta.textContent = window.VeloraSymbols.nameOf(value) || ''; } catch (e) { meta.textContent = ''; }
+    if (meta && window.TiraltaSymbols && window.TiraltaSymbols.nameOf) {
+      try { meta.textContent = window.TiraltaSymbols.nameOf(value) || ''; } catch (e) { meta.textContent = ''; }
     }
     function paint() {
-      if (ico && window.VeloraSymbols) ico.innerHTML = window.VeloraSymbols.icon(value, 30);
+      if (ico && window.TiraltaSymbols) ico.innerHTML = window.TiraltaSymbols.icon(value, 30);
     }
     paint();
-    if (window.VeloraSymbols && window.VeloraSymbols.load) {
-      window.VeloraSymbols.load().then(paint).catch(paint);
+    if (window.TiraltaSymbols && window.TiraltaSymbols.load) {
+      window.TiraltaSymbols.load().then(paint).catch(paint);
     }
   }
 
@@ -1092,7 +1092,7 @@
         'Numbers are on the form. Add emotion, strategy and notes, then save with the gold button. Nothing is stored yet.') +
       ' ' + insight();
     document.getElementById('vsiAgain').onclick = function () { setMode('ai'); };
-    if (window.VeloraLatinDigits) window.VeloraLatinDigits.apply(document.querySelector('main .panel'));
+    if (window.TiraltaLatinDigits) window.TiraltaLatinDigits.apply(document.querySelector('main .panel'));
     var grid = document.querySelector('.form-grid');
     if (grid) window.scrollTo({ top: grid.offsetTop - 72, behavior: 'smooth' });
   }
@@ -1113,8 +1113,8 @@
   }
 
   function checkDuplicates() {
-    if (!window.VeloraData || !merged.symbol) return;
-    window.VeloraData.request('/api/v1/trades?limit=200').then(function (res) {
+    if (!window.TiraltaData || !merged.symbol) return;
+    window.TiraltaData.request('/api/v1/trades?limit=200').then(function (res) {
       var items = (res && (res.items || (res.data && res.data.items))) || [];
       var hits = items.filter(function (tr) {
         var score = 0;

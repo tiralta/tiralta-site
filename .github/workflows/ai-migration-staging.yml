@@ -28,7 +28,7 @@ jobs:
   backup:
     if: ${{ github.event.inputs.mode == 'apply' }}
     secrets: inherit
-    uses: ./.github/workflows/velora-db-backup-staging.yml
+    uses: ./.github/workflows/tiralta-db-backup-staging.yml
 
   migrate:
     name: AI migration check/apply on staging
@@ -59,7 +59,7 @@ jobs:
           set -euo pipefail
           # Canonical gate implementation: the mutating probe below may only run
           # when THIS step proves a fresh INTEGRITY_VERIFIED backup exists.
-          python3 ops/velora-mgmt/backup_gate.py
+          python3 ops/tiralta-mgmt/backup_gate.py
 
       - name: Create, upload, execute, and remove one-use probe
         run: |
@@ -86,7 +86,7 @@ jobs:
           }
           @unlink(__FILE__);
           require dirname(__DIR__) . '/api/src/bootstrap.php';
-          use Velora\Core\Database;
+          use Tiralta\Core\Database;
 
           function tableExists(PDO $pdo, string $table): bool {
               $driver = $pdo->getAttribute(PDO::ATTR_DRIVER_NAME);

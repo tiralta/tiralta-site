@@ -13,19 +13,19 @@ declare(strict_types=1);
  * Run: php tools/tests/test_support_tickets.php
  */
 
-namespace Velora\Tests;
+namespace Tiralta\Tests;
 
-use Velora\Admin\AdminAuditLogRepository;
-use Velora\Auth\AuthMiddleware;
-use Velora\Auth\Role;
-use Velora\Core\Database;
-use Velora\Core\Exceptions\ApiException;
-use Velora\Core\Request;
-use Velora\Core\Response;
-use Velora\Support\SupportController;
-use Velora\Support\SupportCopilotService;
-use Velora\Support\SupportRepository;
-use Velora\Support\SupportTranslationService;
+use Tiralta\Admin\AdminAuditLogRepository;
+use Tiralta\Auth\AuthMiddleware;
+use Tiralta\Auth\Role;
+use Tiralta\Core\Database;
+use Tiralta\Core\Exceptions\ApiException;
+use Tiralta\Core\Request;
+use Tiralta\Core\Response;
+use Tiralta\Support\SupportController;
+use Tiralta\Support\SupportCopilotService;
+use Tiralta\Support\SupportRepository;
+use Tiralta\Support\SupportTranslationService;
 
 require __DIR__ . '/../../api/src/bootstrap.php';
 

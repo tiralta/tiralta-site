@@ -31,9 +31,9 @@
 | User table | `#tbody`, `#search`, `.chip` filters (all/admin/user/suspended), `#pager` pagination, `renderTable()` — client-side filter/paginate over the full list |
 | User detail page | **None** — rows are not clickable; no 360° view |
 | Admin routing | sidebar `sb-item` links to `/admin/index.html`; no internal hash routing between modules |
-| Reusable UI | `VeloraDialog.confirm()` (Promise<boolean>), `.panel`, `.kpi-grid`, `.table-wrap`, `.filters`, `.chip`, `esc()`, `number()`/`VeloraLocale.date()`, `VeloraData.request()` |
+| Reusable UI | `TiraltaDialog.confirm()` (Promise<boolean>), `.panel`, `.kpi-grid`, `.table-wrap`, `.filters`, `.chip`, `esc()`, `number()`/`TiraltaLocale.date()`, `TiraltaData.request()` |
 | Permission guards | page-level `role !== 'admin' && role !== 'super_admin'` guard |
-| Localization | canonical; admin keys via inline `VeloraAdmin*Keys` maps + feature chunks; `t(key, params)` interpolation |
+| Localization | canonical; admin keys via inline `TiraltaAdmin*Keys` maps + feature chunks; `t(key, params)` interpolation |
 
 ## Tests audit
 
@@ -45,7 +45,7 @@
    - `AdminAuditLogRepository::list()` → add optional `target_type`, `target_id` filters (backward-compatible).
    - Extend `UserManagementController` with read actions `accounts()`, `trades()`, `activity()`, `audit()` (each `P_USERS_VIEW`-gated, server-authority checks, never secrets) and one action `revokeSessions()` (`P_USERS_SUSPEND`-gated, uses `SessionRepository::revokeAllForUser`, audited).
    - Add the 5 routes in `api/index.php`.
-2. **Frontend:** add a User-360 detail view inside `admin/index.html` (opened by clicking a user row): identity + account/role/plan/subscription cards, Trading Accounts, Trades (paginated), AI Usage, Activity, Audit History, Administrative Actions (Suspend/Activate via `VeloraDialog`, role + plan/subscription) with loading/empty/error/permission-aware states and authoritative refresh. Reuse existing styles/components. Responsive.
+2. **Frontend:** add a User-360 detail view inside `admin/index.html` (opened by clicking a user row): identity + account/role/plan/subscription cards, Trading Accounts, Trades (paginated), AI Usage, Activity, Audit History, Administrative Actions (Suspend/Activate via `TiraltaDialog`, role + plan/subscription) with loading/empty/error/permission-aware states and authoritative refresh. Reuse existing styles/components. Responsive.
 3. **Localization:** add new `admin.user360.*` / `admin.userAction.*` keys to en+fa catalogs + admin chunk; rebuild.
 4. **Tests:** extend `test_admin_panel`/add `test_user360.php` for backend + security (IDOR, RBAC, secret redaction); extend/extend the Playwright harness opening the User-360 view (incl. mobile viewport).
 5. Rebuild, run all gates + regression; browser E2E.

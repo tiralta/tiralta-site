@@ -17,7 +17,7 @@ declare(strict_types=1);
 
 require __DIR__ . '/../../api/src/bootstrap.php';
 
-use Velora\AI\Security\ImageAnonymizer;
+use Tiralta\AI\Security\ImageAnonymizer;
 
 $failures = 0;
 $checks = 0;

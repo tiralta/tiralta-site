@@ -2,15 +2,15 @@
 
 declare(strict_types=1);
 
-namespace Velora\Admin;
+namespace Tiralta\Admin;
 
 use PDO;
-use Velora\Accounts\AccountRepository;
-use Velora\Core\Database;
-use Velora\Core\Exceptions\ValidationException;
-use Velora\Core\Request;
-use Velora\Core\Response;
-use Velora\Trades\TradeRepository;
+use Tiralta\Accounts\AccountRepository;
+use Tiralta\Core\Database;
+use Tiralta\Core\Exceptions\ValidationException;
+use Tiralta\Core\Request;
+use Tiralta\Core\Response;
+use Tiralta\Trades\TradeRepository;
 
 /**
  * Phase 4 — global (platform-wide) trading data for the frozen Admin v2.2

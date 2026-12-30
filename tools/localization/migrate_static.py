@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Idempotently migrate static HTML to Velora's key-based localization runtime.
+"""Idempotently migrate static HTML to Tiralta's key-based localization runtime.
 
 This does not perform source-text translation at runtime. Legacy phrase pairs are used only
 at build time to create deterministic semantic-ish keys and static catalogs.

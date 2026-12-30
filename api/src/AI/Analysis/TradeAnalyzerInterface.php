@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Velora\AI\Analysis;
+namespace Tiralta\AI\Analysis;
 
-use Velora\AI\DTOs\AIRequestDTO;
-use Velora\AI\DTOs\AIResponseDTO;
+use Tiralta\AI\DTOs\AIRequestDTO;
+use Tiralta\AI\DTOs\AIResponseDTO;
 
 /**
  * P1 placeholder — Trade Analysis.

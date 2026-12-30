@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Velora\Auth;
+namespace Tiralta\Auth;
 
 use PDO;
 use Throwable;
-use Velora\Core\Database;
+use Tiralta\Core\Database;
 
 /**
  * Phase 3 — data access for auth_events (real authentication event history).

@@ -1,4 +1,4 @@
-# VELORA — n8n Configuration & Re-Deployment Ground-Truth Audit
+# TIRALTA — n8n Configuration & Re-Deployment Ground-Truth Audit
 
 **Audit type:** Read-only ground-truth investigation. No files, config, DB, n8n,
 workflows, credentials, env, deployment, or CI/CD were modified.
@@ -46,11 +46,11 @@ Specifically:
 - **The `ai_gemini_relay_route` feature flag is a DB switch but has NO admin
   endpoint.** It can only be toggled by direct DB mutation (there is no
   `feature-flags` admin route; only `feature-providers` routes exist).
-- **The n8n workflow itself (and Google-key-not-in-Velora) is external.** Velora
+- **The n8n workflow itself (and Google-key-not-in-Tiralta) is external.** Tiralta
   never holds the upstream Gemini key on the relay route (n8n Cloud does), so a
-  fresh deploy cannot be made "fully operational" from Velora alone:
+  fresh deploy cannot be made "fully operational" from Tiralta alone:
   the **n8n instance + consumer-side workflow + n8n-side Gemini credential must
-  exist in n8n Cloud** independent of Velora.
+  exist in n8n Cloud** independent of Tiralta.
 
 **Bottom line:** After a fresh deploy you can log in as Super Admin and point
 Gemini at `direct` (set `GEMINI_API_KEY` in the panel) and get Gemini working —
@@ -70,10 +70,10 @@ runtime app.
 ### 2a. Gemini relay runtime path (WIRED — this is what serves AI today)
 
 ```
-Velora Frontend (admin|app)
+Tiralta Frontend (admin|app)
         │  POST /api/v1/...  (bearer JWT, HttpOnly refresh)
         ▼
-Velora API  →  AIManager::generate()
+Tiralta API  →  AIManager::generate()
         │  FeatureRouter::resolveChain(feature)
         │    ├─ ai_feature_providers (DB rows; route column)   ← admin-editable
         │    └─ else env-default chain (AI_ENABLED_PROVIDERS)
@@ -89,20 +89,20 @@ GeminiProvider::getRoute()
         │  POST {GEMINI_RELAY_URL}                       https://generativelanguage.googleapis.com/v1beta/models/
         │  X-Velora-Relay-Token: {GEMINI_RELAY_TOKEN}
         ▼
-   n8n Cloud: "VELORA — Gemini Vision Extraction Relay" workflow
+   n8n Cloud: "TIRALTA — Gemini Vision Extraction Relay" workflow
         ▼
-   Gemini (key held by n8n Cloud, NOT Velora)
+   Gemini (key held by n8n Cloud, NOT Tiralta)
         ▼
    n8n responds {success, request_id, provider, model, extraction, meta}
         ▼
-   Velora API (maps errors via N8nGeminiRelayTransport::mapRelayError)
+   Tiralta API (maps errors via N8nGeminiRelayTransport::mapRelayError)
         ▼
    Frontend
 ```
 
 Authentication on the relay hop: `X-Velora-Relay-Token` header only (never in URL,
 logs, or error bodies). Timeout: `GEMINI_RELAY_TIMEOUT` (env, default 45s; also
-min/max clamped 5–90 in `config.php`). No Velora-side retry in the transport
+min/max clamped 5–90 in `config.php`). No Tiralta-side retry in the transport
 itself; the `AIManager` chain provides provider fallback (fallback_index) and the
 global deadline.
 
@@ -154,7 +154,7 @@ Survives fresh deploy? **Y/N**.
 ## 4. n8n Runtime Findings
 
 ### Verified
-- **Verified (static):** Velora's runtime n8n touchpoint is exclusively the Gemini
+- **Verified (static):** Tiralta's runtime n8n touchpoint is exclusively the Gemini
   relay transport via `GEMINI_RELAY_URL` + `GEMINI_RELAY_TOKEN` env keys.
 - **Verified (static):** The relay is only used for **extraction-shaped** calls;
   all free-text analysis takes the direct `generativelanguage.googleapis.com`
@@ -170,7 +170,7 @@ Survives fresh deploy? **Y/N**.
   in docs/tests).
 
 ### Unverified
-- The actual n8n Cloud instance, the live "VELORA — Gemini Vision Extraction
+- The actual n8n Cloud instance, the live "TIRALTA — Gemini Vision Extraction
   Relay" workflow, its webhook path, its executions, and its Gemini credential
   **cannot be inspected from this environment** (no reachable n8n access; it is
   external and the `N8N_*` live-access env vars are not present here).
@@ -302,7 +302,7 @@ No source-file editing**:
 
 1. **Introduce a DB-backed "integration environment" table** (`integration_settings`
    or reuse a generic `app_settings` key/value store) holding the *non-secret*
-   runtime integration values Velora legitimately owns: relay base URL, metric
+   runtime integration values Tiralta legitimately owns: relay base URL, metric
    defaults, timeouts, feature flags, provider defaults, enabled-provider list.
    Values are validated server-side against allowlists and written only through
    an admin RBAC endpoint (Super Admin), each mutation audited.
@@ -324,12 +324,12 @@ No source-file editing**:
    behind `P_SETTINGS_MANAGE` (Super Admin only), validated + audited.
 
 5. **For the n8n *workflow* itself:** treat it as an external, owner-managed
-   infrastructure dependency. Velora configures only where to reach it
+   infrastructure dependency. Tiralta configures only where to reach it
    (URL + token) and the relay contract; the workflow, its internal nodes, and
    its Gemini credential remain in n8n Cloud. Provide a panel "Integrations"
    status view that reports reachability (already available via
    `test-connection` → `RELAY_REACHABLE`) and documents that upstream Gemini
-   credential validity is **unverifiable from Velora**.
+   credential validity is **unverifiable from Tiralta**.
 
 6. **Keep the AI provider chain (model/priority/route/enabled) as the DB-driven
    `ai_feature_providers` source** — this is already the mature,

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Foundation hardening tests for Velora AI module.
+Foundation hardening tests for Tiralta AI module.
 Checks:
 - Generic provider interface
 - DTOs exist

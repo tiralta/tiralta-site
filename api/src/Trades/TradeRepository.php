@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Velora\Trades;
+namespace Tiralta\Trades;
 
 use PDO;
 use PDOStatement;
-use Velora\Core\Database;
-use Velora\Core\Exceptions\NotFoundException;
+use Tiralta\Core\Database;
+use Tiralta\Core\Exceptions\NotFoundException;
 
 /**
  * Data access for trades (+ trade_exits). Prepared statements only.
@@ -267,14 +267,14 @@ final class TradeRepository
             $aggregateStmt->execute(['id' => $id]);
             $aggregate = $aggregateStmt->fetch(PDO::FETCH_ASSOC);
             if (bccomp((string) $aggregate['exit_volume'], (string) $trade['volume'], 8) > 0) {
-                throw new \Velora\Core\Exceptions\ValidationException(
+                throw new \Tiralta\Core\Exceptions\ValidationException(
                     'Trade volume cannot be lower than its recorded exit volume.',
                     ['volume' => ['code' => 'EXIT_VOLUME_EXCEEDED', 'messageKey' => 'errors.validation.range', 'params' => []]],
                 );
             }
             if (($aggregate['first_exit'] !== null && $aggregate['first_exit'] < $trade['open_time'])
                 || ($aggregate['last_exit'] !== null && $aggregate['last_exit'] > $trade['close_time'])) {
-                throw new \Velora\Core\Exceptions\ValidationException(
+                throw new \Tiralta\Core\Exceptions\ValidationException(
                     'Trade times must contain every recorded exit.',
                     ['closeTime' => ['code' => 'INVALID_CHRONOLOGY', 'messageKey' => 'errors.validation.datetime', 'params' => []]],
                 );

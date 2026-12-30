@@ -166,15 +166,15 @@ if (!is_file($ROOT . '/config/velora.env')) {
 ini_set('error_log', $ROOT . '/logs/php-error.log');
 require dirname(__DIR__, 2) . '/api/src/bootstrap.php';
 
-use Velora\Admin\AdminAuditLogRepository;
-use Velora\Admin\AuditLogController;
-use Velora\Admin\OverviewController;
-use Velora\Admin\SecurityController;
-use Velora\Admin\UserManagementController;
-use Velora\Admin\UserManagementService;
-use Velora\Auth\Role;
-use Velora\Auth\AuthMiddleware;
-use Velora\Core\Request;
+use Tiralta\Admin\AdminAuditLogRepository;
+use Tiralta\Admin\AuditLogController;
+use Tiralta\Admin\OverviewController;
+use Tiralta\Admin\SecurityController;
+use Tiralta\Admin\UserManagementController;
+use Tiralta\Admin\UserManagementService;
+use Tiralta\Auth\Role;
+use Tiralta\Auth\AuthMiddleware;
+use Tiralta\Core\Request;
 
 $pdo = new PDO('sqlite:' . $ROOT . '/data/velora.sqlite');
 $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
@@ -229,7 +229,7 @@ function deny(callable $fn, int $http = 403): void
 {
     try { $fn(); echo json_encode(['ok' => true]); } catch (\Throwable $e) {
         http_response_code($http);
-        echo json_encode(['error' => ['code' => ($e instanceof \Velora\Core\Exceptions\ApiException ? $e->errorCode() : 'X'), 'details' => ($e instanceof \Velora\Core\Exceptions\ApiException ? $e->details() : null)]]);
+        echo json_encode(['error' => ['code' => ($e instanceof \Tiralta\Core\Exceptions\ApiException ? $e->errorCode() : 'X'), 'details' => ($e instanceof \Tiralta\Core\Exceptions\ApiException ? $e->details() : null)]]);
     }
 }
 

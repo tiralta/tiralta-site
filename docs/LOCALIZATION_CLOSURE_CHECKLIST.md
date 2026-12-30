@@ -1,9 +1,9 @@
-# VELORA — Localization Closure Checklist (fa/en)
+# TIRALTA — Localization Closure Checklist (fa/en)
 
 > **Status of this document:** merged closure checklist. It carries forward every item from
 > the existing bilingual governance checklist, [`05_BILINGUAL_CHECKLIST.md`](./05_BILINGUAL_CHECKLIST.md)
 > (PR-02, static-catalog / route-build scope), and adds the full-product coverage items
-> discovered by the **Velora FA/EN Localization — Final Gap Audit** (dashboard/API/backend,
+> discovered by the **Tiralta FA/EN Localization — Final Gap Audit** (dashboard/API/backend,
 > user-preference persistence, and future-feature readiness — see
 > `velora_complete_localization_audit.md`). No original item was deleted; duplicates across
 > the two source documents were consolidated into a single row with combined evidence.
@@ -61,7 +61,7 @@
 | 4.1 | FA translation present for every new key | PASS | Verified for PR-14's 4 new keys (`landing.ai.intent.lose/revenge/edge/setup`) | No |
 | 4.2 | EN translation present for every new key | PASS | Same as above — identical-shape EN counterparts added | No |
 | 4.3 | Glossary terms reviewed against financial glossary | PASS | No glossary violations found during audit | No |
-| 4.4 | Do-not-translate terms left untranslated (`AI`, `API`, `MT4`, `MT5`, `MetaAPI`, `VELORA`, `Stripe`, `CSP`, `JWT`, ticker symbols) | PASS | Confirmed unchanged across catalogs | No |
+| 4.4 | Do-not-translate terms left untranslated (`AI`, `API`, `MT4`, `MT5`, `MetaAPI`, `TIRALTA`, `Stripe`, `CSP`, `JWT`, ticker symbols) | PASS | Confirmed unchanged across catalogs | No |
 | 4.5 | Localization validation green (TEST-19/20, PR-01 V-3/V-4, chunk coverage) | PASS | Full suite: `pytest tools/localization/ -q` → 109 passed, 20 subtests passed | No |
 
 ## 5. SEO and page parity

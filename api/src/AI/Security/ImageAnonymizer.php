@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Velora\AI\Security;
+namespace Tiralta\AI\Security;
 
 /**
  * Image anonymization for privacy — blurs top 15% where account numbers commonly exist.

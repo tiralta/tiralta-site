@@ -24,7 +24,7 @@ declare(strict_types=1);
  */
 
 // ---- Stubs so AuthController::updatePreferences can be exercised in-process --
-namespace Velora\Core {
+namespace Tiralta\Core {
 
     final class Request
     {
@@ -79,7 +79,7 @@ namespace Velora\Core {
     }
 }
 
-namespace Velora\Core\Locale {
+namespace Tiralta\Core\Locale {
 
     final class LocaleManager
     {
@@ -112,7 +112,7 @@ namespace Velora\Core\Locale {
     }
 }
 
-namespace Velora\Auth {
+namespace Tiralta\Auth {
 
     final class UserRepository
     {
@@ -139,10 +139,10 @@ namespace {
 
     require dirname(__DIR__, 2) . '/api/src/Auth/AuthController.php';
 
-    use Velora\Core\Request;
-    use Velora\Core\Response;
-    use Velora\Core\ResponseCaptured;
-    use Velora\Auth\UserRepository;
+    use Tiralta\Core\Request;
+    use Tiralta\Core\Response;
+    use Tiralta\Core\ResponseCaptured;
+    use Tiralta\Auth\UserRepository;
 
     $repoRoot = dirname(__DIR__, 2);
     $assertions = 0;
@@ -155,7 +155,7 @@ namespace {
         }
     };
 
-    $controller = new \Velora\Auth\AuthController();
+    $controller = new \Tiralta\Auth\AuthController();
 
     // ---- Pin 1: happy path persists canonical fa with provenance 'user' ------
     $req = new Request();
@@ -253,7 +253,7 @@ namespace {
     );
     $check(
         str_contains($locJs, 'getAccessToken'),
-        'client uses the in-memory access token (VeloraData.getAccessToken)',
+        'client uses the in-memory access token (TiraltaData.getAccessToken)',
     );
 
     foreach ($failures as $failure) {

@@ -61,7 +61,7 @@ class DashboardLogoutContractTestCase(unittest.TestCase):
         self.assertIn("closest('#logoutBtn')", self.dialog)
         self.assertIn("stopImmediatePropagation()", self.dialog)
         self.assertIn(
-            "window.VeloraData?window.VeloraData.logout():Promise.resolve()",
+            "window.TiraltaData?window.TiraltaData.logout():Promise.resolve()",
             self.dialog,
         )
         self.assertRegex(

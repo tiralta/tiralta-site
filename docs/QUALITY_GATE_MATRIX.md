@@ -1,8 +1,8 @@
-# VELORA — Quality Gate Matrix
+# TIRALTA — Quality Gate Matrix
 
 > **Purpose:** permanent mapping `Risk/Bug → Test ID → Test File → Expected Behavior → CI Gate → Current Status`.
 > **Golden rule (owner directive):** no bug fix is accepted unless its pin test already exists and is red before the fix.
-> **Base:** repo `veloratrade/veloratrade`, branch `main`, baseline HEAD `89b0ef5` (audit baseline; Phases 2.1–4.7 + 3.1–3.4 changes pending commit at refresh time).
+> **Base:** repo `tiralta/tiralta-site`, branch `main`, baseline HEAD `89b0ef5` (audit baseline; Phases 2.1–4.7 + 3.1–3.4 changes pending commit at refresh time).
 > **Status legend:** 🟢 green pin (passes today, guards regressions) · ✅ **Fixed + Protected by TEST-ID** (audit bug closed in Phases 4.1–4.7; its pin is green and permanently enforced in CI). No 🔴 FAIL-by-design or ⏳ pending-wiring states remain.
 > **CI wiring:** every gate below is **Integrated into GitHub Actions Quality Gate** (`.github/workflows/quality-gate.yml`, Phase 3.2). The aggregator job `quality-gate (aggregate — release blocker)` is the single release-blocking check; legacy `ci.yml` jobs continue to run their original coverage in parallel.
 

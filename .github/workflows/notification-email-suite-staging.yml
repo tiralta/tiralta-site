@@ -42,7 +42,7 @@ jobs:
           names=['auth','password','security','activity']
           def req(method,url,data=None,token=None):
               body=json.dumps(data).encode() if data is not None else None
-              r=urllib.request.Request(url,data=body,method=method,headers={'Accept':'application/json','User-Agent':'Velora-Email-Suite/2.0'})
+              r=urllib.request.Request(url,data=body,method=method,headers={'Accept':'application/json','User-Agent':'Tiralta-Email-Suite/2.0'})
               if body:r.add_header('Content-Type','application/json')
               if token:r.add_header('Authorization','Bearer '+token)
               try:
@@ -84,7 +84,7 @@ jobs:
           cat >/tmp/notification-suite.php <<'PHP'
           <?php
           declare(strict_types=1);
-          namespace Velora\Core;
+          namespace Tiralta\Core;
           final class Config {
               public static function env(string $key,string $default=''): string { $v=getenv($key); return $v===false||$v===''?$default:$v; }
               public static function get(string $key,mixed $default=null): mixed { return $key==='frontend_url'?'https://staging.veloratrade.ir':$default; }
@@ -94,7 +94,7 @@ jobs:
               public function log(?int $userId,string $email,string $type,string $subject,string $status='sent',?string $error=null,?array $payload=null): void {}
           }
           spl_autoload_register(static function(string $class): void {
-              $prefix='Velora\\Core\\';
+              $prefix='Tiralta\\Core\\';
               if (!str_starts_with($class,$prefix)) return;
               $relative=substr($class,strlen($prefix));
               $file=getcwd().'/api/src/Core/'.str_replace('\\','/',$relative).'.php';
@@ -109,7 +109,7 @@ jobs:
               'welcome'=>fn()=>NotificationService::sendWelcomeEmail($to('auth'),'Email Suite',$base.'/dashboard',900001),
               'password_reset'=>fn()=>NotificationService::sendPasswordResetTokenEmail($to('password'),'Email Suite',$base.'/reset-password?token='.str_repeat('b',64),900001),
               'password_changed'=>fn()=>NotificationService::sendPasswordChangedEmail($to('password'),'Email Suite',900001),
-              'new_device'=>fn()=>NotificationService::sendNewDeviceDetectedEmail($to('security'),'Email Suite','192.0.2.1','Velora Suite Browser','2026-08-20 00:00:00 UTC',900001),
+              'new_device'=>fn()=>NotificationService::sendNewDeviceDetectedEmail($to('security'),'Email Suite','192.0.2.1','Tiralta Suite Browser','2026-08-20 00:00:00 UTC',900001),
               'first_trade'=>fn()=>NotificationService::sendFirstTradeEmail($to('activity'),'Email Suite','EURUSD','buy',$base.'/dashboard',900001),
               'achievement'=>fn()=>NotificationService::sendAchievementUnlockedEmail($to('activity'),'Email Suite','Consistency','Seven-day discipline',$base.'/profile',900001),
           ];
@@ -140,7 +140,7 @@ jobs:
           }
           def get(name,url):
               token=boxes[name]['token']
-              r=urllib.request.Request(url,headers={'Accept':'application/json','Authorization':'Bearer '+token,'User-Agent':'Velora-Email-Suite/2.1'})
+              r=urllib.request.Request(url,headers={'Accept':'application/json','Authorization':'Bearer '+token,'User-Agent':'Tiralta-Email-Suite/2.1'})
               with urllib.request.urlopen(r,timeout=30) as x:return json.loads(x.read().decode())
           pending=set(boxes);messages_by_box={}
           for attempt in range(1,37):
@@ -158,7 +158,7 @@ jobs:
               for message in messages[:len(expected[name])]:
                   d=get(name,'https://api.mail.tm/messages/'+message['id']);sender=d.get('from') or {};html='\n'.join(d.get('html') or []);attachments=d.get('attachments') or []
                   if (sender.get('address') or '').lower()!='no-reply@veloratrade.ir':raise SystemExit(f'::error::{name} From address mismatch')
-                  if (sender.get('name') or '').strip()!='VELORA TRADE':raise SystemExit(f'::error::{name} From name mismatch')
+                  if (sender.get('name') or '').strip()!='TIRALTA TRADE':raise SystemExit(f'::error::{name} From name mismatch')
                   inline={a.get('filename') for a in attachments if a.get('disposition')=='inline' and a.get('related') is True}
                   found |= inline & expected[name]
                   if not re.search(r'<img[^>]+src="attachment:[^"]+"[^>]*>',html,re.I):raise SystemExit(f'::error::{name} inline icon reference missing')

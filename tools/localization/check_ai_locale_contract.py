@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""VELORA — AI Locale Contract gate (G8, permanent).
+"""TIRALTA — AI Locale Contract gate (G8, permanent).
 
 Contract (PERMANENT BILINGUAL GOVERNANCE, §4 / §14 / §16):
   * AI prompt templates with user-facing PROSE output (insights, summaries,

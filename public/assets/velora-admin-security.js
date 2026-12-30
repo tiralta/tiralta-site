@@ -1,4 +1,4 @@
-/* VELORA Admin — Security / RBAC module (Module C / Module I).
+/* TIRALTA Admin — Security / RBAC module (Module C / Module I).
  *
  * Backing endpoint: GET /api/v1/admin/me  (server-derived, behind $admin RBAC).
  *
@@ -10,27 +10,27 @@
  * admin. It is never an authorization boundary.
  *
  * Conventions (mirror velora-admin-ai.js):
- *   - BASE, global.VeloraData.request(path, opts)
- *   - K(stem) reads the inline VeloraAdminSecurityKeys map, t(key) == VeloraLocale.t
+ *   - BASE, global.TiraltaData.request(path, opts)
+ *   - K(stem) reads the inline TiraltaAdminSecurityKeys map, t(key) == TiraltaLocale.t
  *   - credentials/tokens/secrets never reach the DOM
  *   - no optimistic updates; render only after the backend responds
  */
 (function (window, document) {
   'use strict';
-  if (!window.VeloraData || !window.VeloraLocale) return;
-  if (!window.VeloraAdminSecurityKeys) return;
+  if (!window.TiraltaData || !window.TiraltaLocale) return;
+  if (!window.TiraltaAdminSecurityKeys) return;
 
   var BASE = '/api/v1/admin/me';
   var $ = function (id) { return document.getElementById(id); };
-  var KEYS = window.VeloraAdminSecurityKeys;
+  var KEYS = window.TiraltaAdminSecurityKeys;
   function K(stem) { return KEYS[stem] || stem; }
-  function t(key) { return window.VeloraLocale.t(key); }
+  function t(key) { return window.TiraltaLocale.t(key); }
   function esc(s) {
     return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
       return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
     });
   }
-  function request(path, opts) { return window.VeloraData.request(path, opts || {}); }
+  function request(path, opts) { return window.TiraltaData.request(path, opts || {}); }
   function el(tag, cls, text) {
     var n = document.createElement(tag);
     if (cls) n.className = cls;
@@ -97,7 +97,7 @@
           var resTd = document.createElement('td');
           resTd.appendChild(result);
           row.appendChild(resTd);
-          row.appendChild(el('td', 't-count', window.VeloraLocale.date(a.createdAt)));
+          row.appendChild(el('td', 't-count', window.TiraltaLocale.date(a.createdAt)));
           body.appendChild(row);
         });
       }
@@ -127,8 +127,8 @@
   document.addEventListener('DOMContentLoaded', function () {
     var refresh = $('securityRefresh');
     if (refresh) refresh.addEventListener('click', load);
-    if (window.VeloraData && VeloraData.ready) {
-      VeloraData.ready().then(function (user) { if (user) load(); }).catch(function () { load(); });
+    if (window.TiraltaData && TiraltaData.ready) {
+      TiraltaData.ready().then(function (user) { if (user) load(); }).catch(function () { load(); });
     } else {
       load();
     }

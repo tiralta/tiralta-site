@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * VELORA — runtime regression for the screenshot-import numeric pipeline.
+ * TIRALTA — runtime regression for the screenshot-import numeric pipeline.
  *
  * Executes the REAL functions of public/assets/velora-smart-import.js inside a
  * vm sandbox with a minimal DOM stub. Only instrumentation: one injected line
@@ -68,8 +68,8 @@ function loadAsset() {
       head: makeEl('head'), body: makeEl('body'),
       createTextNode(t) { return { textContent: t, nodeType: 3 }; },
     },
-    VeloraData: { request() { return Promise.resolve({ texts: [], extraction: null }); } },
-    VeloraSymbols: { icon() { return ''; }, displayCode(v) { return v; }, countryNameOf() { return null; } },
+    TiraltaData: { request() { return Promise.resolve({ texts: [], extraction: null }); } },
+    TiraltaSymbols: { icon() { return ''; }, displayCode(v) { return v; }, countryNameOf() { return null; } },
     scrollTo() {},
   };
   sandbox.window = sandbox;
@@ -150,7 +150,7 @@ function okv(name, cond) { if (!cond) fails.push(`${name}: condition failed`); }
   for (const [name, sc] of Object.entries(scenarios)) {
     m.scriptCount.n = 0;
     m.sandbox.window.__vsiExtraction = undefined;
-    m.sandbox.VeloraData.request = (url, opts) => (sc.requestError ? Promise.reject(new Error(sc.requestError)) : Promise.resolve(sc.response));
+    m.sandbox.TiraltaData.request = (url, opts) => (sc.requestError ? Promise.reject(new Error(sc.requestError)) : Promise.resolve(sc.response));
     m.sandbox.__VSI_SET_SHOTS(['data:image/png;base64,AAAA']);
     let err = null;
     try { await V.runExtract(); } catch (e) { err = String((e && e.message) || e); }

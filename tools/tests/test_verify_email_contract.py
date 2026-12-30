@@ -18,9 +18,9 @@ for path in FILES:
         "fragment token has priority": "hashParams.get('token') || queryParams.get('token')" in source,
         "removes token from query": "queryParams.delete('token')" in source,
         "clears browser fragment/history": "history.replaceState(null, document.title, cleanUrl)" in source,
-        "uses canonical endpoint": "VeloraData.request('/api/v1/auth/verify-email'," in source,
+        "uses canonical endpoint": "TiraltaData.request('/api/v1/auth/verify-email'," in source,
         "uses POST": "method: 'POST'" in source,
-        "sends real token in JSON body": "body: { token: token, notificationLocale: VeloraLocale.locale }" in source,
+        "sends real token in JSON body": "body: { token: token, notificationLocale: TiraltaLocale.locale }" in source,
         "does not leak token in API URL": "/api/v1/auth/verify-email?token=" not in source,
         "does not send an empty body token": "{ token: '', cache: 'no-store' }" not in source,
     }

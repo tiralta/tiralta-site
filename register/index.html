@@ -5,11 +5,11 @@
 <meta charset="utf-8"/><script src="/public/assets/velora-latin-digits.js?v=2026.08.30.8"></script><link href="/public/assets/velora-latin-digits.css?v=2026.08.30.8" rel="stylesheet"/><script src="/public/assets/velora-locale-registry.js?v=2026.08.30.2"></script><script src="/public/assets/velora-locale-bootstrap.js?v=2026.08.30.2"></script><link href="/public/assets/velora-localization.css?v=2026.08.30.2" rel="stylesheet"/><script src="/public/assets/velora-localization.js?v=2026.08.30.2"></script><script src="/public/assets/velora-data.js?v=2026.08.30.2"></script><script defer="" src="/public/assets/velora-dynamic-content.js?v=2026.08.30.2"></script>
 <meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0" name="viewport"/>
 <meta content="#060A14" name="theme-color"/>
-<title data-i18n="pages.register.sign.up.velora.smart.trading.journal.85a0118f">ثبت‌نام | VELORA — ژورنال هوشمند معاملات</title>
+<title data-i18n="pages.register.sign.up.velora.smart.trading.journal.85a0118f">ثبت‌نام | TIRALTA — ژورنال هوشمند معاملات</title>
 <link href="/favicon-32.png" rel="icon" sizes="32x32" type="image/png"/>
 <style>
   /* ============================================================
-     VELORA — طراحی سطح جهانی (هماهنگ با صفحه ورود)
+     TIRALTA — طراحی سطح جهانی (هماهنگ با صفحه ورود)
      ============================================================ */
 
   :root {
@@ -360,7 +360,7 @@
 <link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Estedad:wght@100..900&amp;family=Geist:wght@100..900&amp;display=swap" rel="stylesheet"/>
 <style id="velora-unified-luxury-sidebar-css">
 /* ============================================================
-   VELORA UNIFIED LUXURY SIDEBAR (DESKTOP & MOBILE DRAWER)
+   TIRALTA UNIFIED LUXURY SIDEBAR (DESKTOP & MOBILE DRAWER)
    Saturated Royal Gold Icons & Text on Rich Dark Navy Background
    ============================================================ */
 .sidebar {
@@ -590,8 +590,8 @@
 </style>
 <script>
 function toggleMobileSidebar() {
-  var s = document.getElementById('veloraSidebar');
-  var o = document.getElementById('veloraSidebarOverlay');
+  var s = document.getElementById('tiraltaSidebar');
+  var o = document.getElementById('tiraltaSidebarOverlay');
   if (!s || !o) return;
   s.classList.toggle('drawer-open');
   o.classList.toggle('open');
@@ -599,14 +599,14 @@ function toggleMobileSidebar() {
 </script>
 <script data-velora-user-sync="1">
 (function(){
-  function syncVeloraUser() {
+  function syncTiraltaUser() {
     try {
-      var u = window.VeloraData ? VeloraData.getUser() : null;
+      var u = window.TiraltaData ? TiraltaData.getUser() : null;
       if (!u || !u.fullName || u.email === 'ali.rezaei@velora.app') {
         // No fake user injection: show neutral placeholders until the memory session is ready.
         u = null;
       }
-      var name = (u && u.fullName) ? u.fullName : VeloraLocale.t('common.user');
+      var name = (u && u.fullName) ? u.fullName : TiraltaLocale.t('common.user');
       var email = (u && u.email) ? u.email : '';
       var av = name.trim().charAt(0) || 'V';
 
@@ -623,7 +623,7 @@ function toggleMobileSidebar() {
       if (elEmail) elEmail.textContent = email;
 
       var elGreet = document.getElementById('greetName');
-      if (elGreet) elGreet.textContent = name.split(' ')[0] || VeloraLocale.t('common.trader');
+      if (elGreet) elGreet.textContent = name.split(' ')[0] || TiraltaLocale.t('common.trader');
 
       var elPName = document.getElementById('pName');
       if (elPName) elPName.textContent = name;
@@ -632,16 +632,16 @@ function toggleMobileSidebar() {
       if (elPMail) elPMail.textContent = email;
     } catch(e) {}
   }
-  if (window.VeloraLocale && VeloraLocale.ready) {
-    VeloraLocale.ready.then(syncVeloraUser).catch(function () {});
-    document.addEventListener('velora:locale-change', syncVeloraUser);
-    window.addEventListener('velora:session', syncVeloraUser);
+  if (window.TiraltaLocale && TiraltaLocale.ready) {
+    TiraltaLocale.ready.then(syncTiraltaUser).catch(function () {});
+    document.addEventListener('velora:locale-change', syncTiraltaUser);
+    window.addEventListener('velora:session', syncTiraltaUser);
   }
 })();
 </script>
 <style id="velora-modern-topbar-css">
 /* ============================================================
-   VELORA LUXURY TOP NAVIGATION & BACK-BAR (DESKTOP & MOBILE)
+   TIRALTA LUXURY TOP NAVIGATION & BACK-BAR (DESKTOP & MOBILE)
    Frosted Glass · Saturated Royal Gold · Interactive Breadcrumbs
    ============================================================ */
 .velora-top-nav-bar {
@@ -818,7 +818,7 @@ function toggleMobileSidebar() {
 <path d="M32 6.5L33.3 9.7L36.5 11L33.3 12.3L32 15.5L30.7 12.3L27.5 11L30.7 9.7Z" fill="#f7e3a1"></path>
 </svg>
 </div>
-<span class="logo-txt" data-i18n="common.velora.2e043621" style="font-size:20px;font-weight:800;letter-spacing:3px;color:var(--gold);background:linear-gradient(120deg,var(--gold3),var(--gold) 50%,var(--gold2));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent">VELORA</span>
+<span class="logo-txt" data-i18n="common.velora.2e043621" style="font-size:20px;font-weight:800;letter-spacing:3px;color:var(--gold);background:linear-gradient(120deg,var(--gold3),var(--gold) 50%,var(--gold2));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent">TIRALTA</span>
 </a>
 <h2><span data-i18n="pages.register.start.journey.1153dc1c">شروع مسیر</span><br/><span class="grad" data-i18n="pages.register.professional.trading.5cfc39d9">معامله‌گری حرفه‌ای</span></h2>
 <p class="sub" data-i18n="pages.register.start.recording.analysing.and.improving.your.trades.1b6aad36">از همین امروز معاملات خود را ثبت، تحلیل و بهینه کنید — بدون محدودیت.</p>
@@ -852,12 +852,12 @@ function toggleMobileSidebar() {
 <path d="M32 6.5L33.3 9.7L36.5 11L33.3 12.3L32 15.5L30.7 12.3L27.5 11L30.7 9.7Z" fill="#f7e3a1"></path>
 </svg>
 </div>
-<span class="logo-txt" data-i18n="common.velora.2e043621" style="font-size:20px;font-weight:800;letter-spacing:3px;color:var(--gold);background:linear-gradient(120deg,var(--gold3),var(--gold) 50%,var(--gold2));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent">VELORA</span>
+<span class="logo-txt" data-i18n="common.velora.2e043621" style="font-size:20px;font-weight:800;letter-spacing:3px;color:var(--gold);background:linear-gradient(120deg,var(--gold3),var(--gold) 50%,var(--gold2));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent">TIRALTA</span>
 </a>
 <!-- فرم -->
 <div id="formView">
 <h1 class="auth-title"><span data-i18n="common.create.account.b71cd668">ساخت حساب</span> <span class="grad" data-i18n="pages.register.new.123689fe">جدید</span></h1>
-<p class="auth-sub" data-i18n="pages.register.welcome.to.velora.your.professional.journey.starts.b6f07ff0">به VELORA خوش آمدید — سفر حرفه‌ای شما از اینجا شروع می‌شود</p>
+<p class="auth-sub" data-i18n="pages.register.welcome.to.velora.your.professional.journey.starts.b6f07ff0">به TIRALTA خوش آمدید — سفر حرفه‌ای شما از اینجا شروع می‌شود</p>
 <form id="regForm" novalidate="">
 <div class="error-box" id="errorBox"></div>
 <div class="field">
@@ -892,7 +892,7 @@ function toggleMobileSidebar() {
 <div class="auth-switch">
 <span data-i18n="pages.register.already.have.an.account.25c3e5ca">قبلاً حساب دارید؟</span> <a data-i18n="common.login.to.account.8181f948" href="/login">ورود به حساب</a>
 </div>
-<div class="foot-note" data-i18n="pages.register.by.signing.up.you.accept.velora.terms.06d9b8c4">با ثبت‌نام، قوانین و حریم خصوصی VELORA را می‌پذیرید.</div>
+<div class="foot-note" data-i18n="pages.register.by.signing.up.you.accept.velora.terms.06d9b8c4">با ثبت‌نام، قوانین و حریم خصوصی TIRALTA را می‌پذیرید.</div>
 </div>
 <!-- پنل موفقیت -->
 <div class="success-panel" id="successView">
@@ -981,7 +981,7 @@ function toggleMobileSidebar() {
   var errBox = document.getElementById('errorBox');
   var hint = document.getElementById('passHint');
   var meterFill = document.getElementById('meterFill');
-  var t = VeloraLocale.t;
+  var t = TiraltaLocale.t;
   var cooldownTimer = null;
 
   document.getElementById('togglePass').addEventListener('click', function () {
@@ -1007,7 +1007,7 @@ function toggleMobileSidebar() {
   }
 
   function showSuccess(email) {
-    if (window.VeloraSound) VeloraSound.play('success');
+    if (window.TiraltaSound) TiraltaSound.play('success');
     formView.style.display = 'none';
     successView.classList.add('show');
     document.getElementById('sentMail').textContent = email;
@@ -1028,13 +1028,13 @@ function toggleMobileSidebar() {
     btn.innerHTML = '<span class="btn-spinner"></span> ' + t('auth.creatingAccount');
     errBox.classList.remove('show');
     try {
-      var payload = await VeloraData.request('/api/v1/auth/register', {
-        method: 'POST', token: '', body: { email: email, password: password, full_name: fullName, locale: VeloraLocale.locale, notificationLocale: VeloraLocale.locale }
+      var payload = await TiraltaData.request('/api/v1/auth/register', {
+        method: 'POST', token: '', body: { email: email, password: password, full_name: fullName, locale: TiraltaLocale.locale, notificationLocale: TiraltaLocale.locale }
       });
       var tokens = payload && payload.tokens;
       showSuccess(tokens && tokens.email ? tokens.email : email);
     } catch (error) {
-      showError(VeloraLocale.errorMessage(error, 'auth.registrationFailed'));
+      showError(TiraltaLocale.errorMessage(error, 'auth.registrationFailed'));
       btn.disabled = false;
       btn.textContent = t('auth.registerButton');
     }
@@ -1072,8 +1072,8 @@ function toggleMobileSidebar() {
     resend.disabled = true;
     label.innerHTML = '<span class="btn-spinner"></span> ' + t('auth.sending');
     try {
-      var payload = await VeloraData.request('/api/v1/auth/resend-verification', {
-        method: 'POST', token: '', body: { email: email, notificationLocale: VeloraLocale.locale }
+      var payload = await TiraltaData.request('/api/v1/auth/resend-verification', {
+        method: 'POST', token: '', body: { email: email, notificationLocale: TiraltaLocale.locale }
       });
       if (payload && payload.alreadyVerified) {
         status.className = 'status-msg info';
@@ -1086,7 +1086,7 @@ function toggleMobileSidebar() {
       }
     } catch (error) {
       status.className = 'status-msg err';
-      status.textContent = error.status === 429 ? t('auth.resendLimited') : VeloraLocale.errorMessage(error, 'auth.resendFailed');
+      status.textContent = error.status === 429 ? t('auth.resendLimited') : TiraltaLocale.errorMessage(error, 'auth.resendFailed');
       startCooldown(60, email);
     }
   }

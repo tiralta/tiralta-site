@@ -21,7 +21,7 @@ declare(strict_types=1);
 
 require dirname(__DIR__, 2) . '/api/src/Core/Locale/LocaleManager.php';
 
-use Velora\Core\Locale\LocaleManager;
+use Tiralta\Core\Locale\LocaleManager;
 
 $assertions = 0;
 $expect = static function (bool $condition, string $message) use (&$assertions): void {

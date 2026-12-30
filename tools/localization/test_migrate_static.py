@@ -175,7 +175,7 @@ class MigrateStaticCanonicalScopeTestCase(unittest.TestCase):
                 check=True,
             )
             subprocess.run(
-                ["git", "-C", str(root), "config", "user.name", "Velora Test"],
+                ["git", "-C", str(root), "config", "user.name", "Tiralta Test"],
                 check=True,
             )
             subprocess.run(["git", "-C", str(root), "add", "."], check=True)

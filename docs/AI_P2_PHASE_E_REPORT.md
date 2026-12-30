@@ -40,8 +40,8 @@ browser against the staged production build. It extends the read-only audit in
 | Session activity | `UserManagementService::userActivity()` | derived from `user_sessions`; **never** returns token/access hashes |
 | User-scoped audit | `UserManagementService::userAudit()` + `AdminAuditLogRepository::list()` (now accepts `target_type`/`target_id`) | sensitive fields (ip, context) only for Super Admin |
 | Session revocation | `UserManagementService::revokeSessions()` + controller handler | audited, `P_USERS_SUSPEND`-gated, self-revoke denied |
-| Panel UI | `admin/index.html` — `#user360View`, `VeloraAdminUserKeys` map, and the `users360` JS IIFE | identity + cards + accounts/trades/ai/activity/audit + actions; single-page (no hash routing) |
-| Actions | Suspend / Activate / Change Role / Change Subscription / Revoke Sessions | **ephemeral `VeloraDialog.confirm()` dialogs → POST → authoritative reload** — never silent mutations |
+| Panel UI | `admin/index.html` — `#user360View`, `TiraltaAdminUserKeys` map, and the `users360` JS IIFE | identity + cards + accounts/trades/ai/activity/audit + actions; single-page (no hash routing) |
+| Actions | Suspend / Activate / Change Role / Change Subscription / Revoke Sessions | **ephemeral `TiraltaDialog.confirm()` dialogs → POST → authoritative reload** — never silent mutations |
 | Keys/locales | `public/locales/{en,fa}.json` (feature slice) + rebuilt localized chunks | 85 `admin.user360.*` keys per locale |
 | Backend tests | `tools/tests/test_user360.php` | new child-process harness, 24 checks |
 | Browser E2E | `tools/dev/browser_verify_phase_e.mjs` | 33 checks |
@@ -143,7 +143,7 @@ ordinary user returns 403; self-read returns 200.
 - Ordinary user: login OK, then 401 on `/api/v1/admin/users`, role-change, and
   revoke-sessions; self-suspend probe → 401.
 - **No admin-panel JS console errors**; **no secret/token in DOM**.
-- EN and FA localized admin pages both load `VeloraAdminUserKeys` (map present).
+- EN and FA localized admin pages both load `TiraltaAdminUserKeys` (map present).
 - Mobile viewport (390px): **no horizontal overflow** (sw = cw = 390).
 
 ## Regression
@@ -163,7 +163,7 @@ ordinary user returns 403; self-read returns 200.
 
 - `public/locales/en.json` / `fa.json` gained an **85-key `admin.user360.*`**
   feature slice (same key set both locales) for the new view + dialogs.
-- The panel carries `VeloraAdminUserKeys`, an inline map of the usage-scoped
+- The panel carries `TiraltaAdminUserKeys`, an inline map of the usage-scoped
   feature-chunk keys (mirrors the Phase-D `logs.*` allowance), so the User-360
   UI is translated without a global catalogue load; the per-route
   `data-i18n-features` attribute preloads the `admin` catalog in staged builds.

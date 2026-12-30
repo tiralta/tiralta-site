@@ -58,12 +58,12 @@ file_put_contents($root . '/config/velora.env', implode("\n", [
 
 require dirname(__DIR__, 2) . '/api/src/bootstrap.php';
 
-use Velora\Accounts\AccountRepository;
-use Velora\Accounts\MetaApiService;
-use Velora\Accounts\SyncJobRepository;
-use Velora\Core\Database;
-use Velora\Trades\MetaApiDealAssembler;
-use Velora\Trades\MetaApiInstantResolver;
+use Tiralta\Accounts\AccountRepository;
+use Tiralta\Accounts\MetaApiService;
+use Tiralta\Accounts\SyncJobRepository;
+use Tiralta\Core\Database;
+use Tiralta\Trades\MetaApiDealAssembler;
+use Tiralta\Trades\MetaApiInstantResolver;
 
 $pdo = Database::connection();
 $pdo->exec("CREATE TABLE users (id INTEGER PRIMARY KEY, email TEXT, timezone TEXT DEFAULT 'UTC', locale TEXT DEFAULT 'fa', full_name TEXT DEFAULT '')");
@@ -406,7 +406,7 @@ check('C7 webhook trade canonical open/close UTC', $wrow && $wrow['occurred_open
 check('C7 webhook provenance metaapi_instant', $wrow && $wrow['source_timezone_source'] === 'metaapi_instant');
 
 // ---- Serialization: session engine runs off canonical UTC (unconfigured). ----
-$tradeSvc = new \Velora\Trades\TradeService();
+$tradeSvc = new \Tiralta\Trades\TradeService();
 $serialized = $tradeSvc->serialize($p1);
 check('C8 serialized canonical open present', ($serialized['occurredOpenAtUtc'] ?? null) === '2026-08-30 10:00:00');
 check('C8 session derived (unconfigured until product approval)', is_array($serialized['session'] ?? null) && ($serialized['session']['status'] ?? '') === 'unconfigured', var_export($serialized['session'] ?? null, true));

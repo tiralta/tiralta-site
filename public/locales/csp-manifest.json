@@ -1,9 +1,9 @@
 {
   "algorithm": "sha256",
-  "commitSha": "99396b8215e1600cdb0d9c3d52951f4930b8834c",
+  "commitSha": "51e3a8ac538cb315b26d62511acf7cfa5f2fb9d7",
   "localizationVersion": "2026.08.30.2",
   "policyVersion": 2,
-  "releaseHtmlSha256": "cc4b0f92e8f5a1f325d7068d79e3264a4a487818e2cb3f35135c515dad407971",
+  "releaseHtmlSha256": "1ea4942459a35c2c7bd8b1fd65bc395ebc5a2947cc6a067e04189624ec79cb30",
   "releaseId": "phase9-support-inbox",
   "routeCount": 61,
   "routeManifestSha256": "77c267b42c509fae6a9f070298df1548d94a669176ed74999d28945504bdc251",
@@ -12,7 +12,7 @@
       "eventHandlerCount": 0,
       "eventHandlerHashes": [],
       "file": "en/404.html",
-      "htmlSha256": "5a75f79ebe390f8e0613e7bfe4ba8d89b38c86e4514e89eb07f45daae6347054",
+      "htmlSha256": "3bd2645a7c6a9aa4ba0d0113e262bb8e1457365d1c3559e8922d4168b12fd0ac",
       "inlineScriptCount": 0,
       "inlineScriptHashes": [],
       "inlineStyleCount": 1,
@@ -26,7 +26,7 @@
       "eventHandlerCount": 0,
       "eventHandlerHashes": [],
       "file": "en/404/index.html",
-      "htmlSha256": "68af8ad5d7b99d038a12e1d00274ea967647fdce1819b3957b73910c6922554a",
+      "htmlSha256": "c554ab81aa8c3f0a1b30bbcfedacf66be839281d2714beb86466e013425f9bfc",
       "inlineScriptCount": 0,
       "inlineScriptHashes": [],
       "inlineStyleCount": 1,
@@ -43,13 +43,13 @@
         "sha256-fdsxuozUrZrSZstdFCzfCxeyY9tVbvWXeDBbbP5r7LA="
       ],
       "file": "en/accounts/connect/index.html",
-      "htmlSha256": "6cd787b1228b4088aafc73a2e925493a906fcb0169c34a193289ee38e10efb71",
+      "htmlSha256": "e59fbb939ed517d9bd8b5bcea4b0a2eb13fc72591a2c47e54693cfcb913b3209",
       "inlineScriptCount": 4,
       "inlineScriptHashes": [
-        "sha256-3P3heGI/XX1DguQD0oe5881ErY6c5wSNj5y70eKKrHA=",
-        "sha256-9cKjK49ENO2NLJdBQ/7kpcn+eVv0qyoRRQ8zyEHesjM=",
-        "sha256-VVSQj8uRcSoK3TViPfAjMxzXKy/AftAJIr3gt3bG4Pg=",
-        "sha256-ZamGLIKwCVCy29Ee5j7PWslpfhlW+zly3wNVsBXlbaU="
+        "sha256-+l2U6zuGyZZmc6YqWHsm0/FURGoHZ1kJhHZtGk1hPzE=",
+        "sha256-6heAHXQQHDApGo+B03i6oTB5x9RmqUEqprthZLEhzr8=",
+        "sha256-74RfnBIiAikPFkh/7h1jn41OqeuWZEFY+QRM9//jcyc=",
+        "sha256-UuIZSlW/FCxZcTgUeE3jiEgizH4OtyiwYThi14/vXSg="
       ],
       "inlineStyleCount": 4,
       "inlineStyleHashes": [
@@ -89,14 +89,14 @@
         "sha256-V/addRRUItZ6Hh4QTsUgihrxpszlRVTZBBCdeP43jeA="
       ],
       "file": "en/admin/index.html",
-      "htmlSha256": "9180a0472bb1c863dc568d3402c3eb605dcc229d04da087d678d40ebfb8eb826",
+      "htmlSha256": "f99fade084b5747ad6e222d802e3be51373a622c23779cc35c0a6e59c8620d6e",
       "inlineScriptCount": 5,
       "inlineScriptHashes": [
-        "sha256-9cKjK49ENO2NLJdBQ/7kpcn+eVv0qyoRRQ8zyEHesjM=",
-        "sha256-LFRIiJ4Iui6kFdqv0VP0AmT/PTduMoqzRdVFB2zyayI=",
-        "sha256-VVSQj8uRcSoK3TViPfAjMxzXKy/AftAJIr3gt3bG4Pg=",
-        "sha256-jV+X2EL/xjP0caOyESqqnIEmFFSFZ1kUDL5CeidMHck=",
-        "sha256-mFdjJY7kVPSQBg+wQUoUecEhuA1uZ5sKibnFzMjW1II="
+        "sha256-+KTkJHy0l0BIl4+mAhFopXdcX006jcJIj1PiOwvf/5Q=",
+        "sha256-+l2U6zuGyZZmc6YqWHsm0/FURGoHZ1kJhHZtGk1hPzE=",
+        "sha256-Ik3RmQeloXAMRjmeWBj3mpoHQ0uaGGjH3ZffyU5LGUg=",
+        "sha256-UuIZSlW/FCxZcTgUeE3jiEgizH4OtyiwYThi14/vXSg=",
+        "sha256-h87S0bEBpdpt2yMv+mtN7z1jeoES7MTy2tbrBxZLtsQ="
       ],
       "inlineStyleCount": 7,
       "inlineStyleHashes": [
@@ -128,10 +128,10 @@
       "eventHandlerCount": 0,
       "eventHandlerHashes": [],
       "file": "en/blog/forex-trading-journal/index.html",
-      "htmlSha256": "99017c28a0e21a5374f3ebeca331029b6643d268b11c730735cfdf5094cdad7b",
+      "htmlSha256": "76bf9e59b270bb49213ecb3a00af382c7e60b5d82a650e9ef2facc6e0f0a271f",
       "inlineScriptCount": 2,
       "inlineScriptHashes": [
-        "sha256-19QHlP0knSabeF5hJpskiMTfM0b2QVSYRZox4IonzdQ=",
+        "sha256-9tyoaosuT1Z3n4K7404+yfy0EwZGk0/sUrXLaXGXqfY=",
         "sha256-urmyOBflUA7tjQF+x1bSzGqnK7dhSVPst434h+kTcGU="
       ],
       "inlineStyleCount": 1,
@@ -148,7 +148,7 @@
       "eventHandlerCount": 0,
       "eventHandlerHashes": [],
       "file": "en/blog/index.html",
-      "htmlSha256": "9e2374b73a2738c2b2e16f1073a697dad865a792876afda7603da842c9742e47",
+      "htmlSha256": "cd2d69d96c240ce120a4a1e10d6514ff31c964fd259f7f51cc37d6ba3646de81",
       "inlineScriptCount": 1,
       "inlineScriptHashes": [
         "sha256-pmzL2O1xJAYqwPTDa3bqFsFq4lXmDfftXMF7+hjxrhM="
@@ -168,10 +168,10 @@
       "eventHandlerCount": 0,
       "eventHandlerHashes": [],
       "file": "en/blog/mt4-mt5-trading-journal/index.html",
-      "htmlSha256": "d13ed93fd5e346b1511c32904f6f65b16205bbf94783fc5dcfd37803c99ad484",
+      "htmlSha256": "228f0f8d71518343dc976709700bbaa28b829a329335268d85b85ece4bff6fe5",
       "inlineScriptCount": 2,
       "inlineScriptHashes": [
-        "sha256-Pvrc8hYuW6EnAWIss6G/wxFSuOizz4zblzgEp6mbBJc=",
+        "sha256-aXSuYLzQ+iA8HTSgd/Qi55XO0U8NTrnr/MoOWAttVxk=",
         "sha256-urmyOBflUA7tjQF+x1bSzGqnK7dhSVPst434h+kTcGU="
       ],
       "inlineStyleCount": 1,
@@ -188,11 +188,11 @@
       "eventHandlerCount": 0,
       "eventHandlerHashes": [],
       "file": "en/blog/risk-management-in-trading/index.html",
-      "htmlSha256": "8d91c78aebe91df984d25f9b64bf3250e7790db0f1e99ebe84a361edd2c3f163",
+      "htmlSha256": "9fcbddeb4f995f97c56df34801addcd251077b990972e812c88b44e236f46925",
       "inlineScriptCount": 2,
       "inlineScriptHashes": [
-        "sha256-urmyOBflUA7tjQF+x1bSzGqnK7dhSVPst434h+kTcGU=",
-        "sha256-xwJQsPKxvRyUFJ2OYpFYAyniff6TJRpC9yEkHWNbYH4="
+        "sha256-aMBFlec2FkJ0KFlJ1C0ngGjZ1Xs5hldvyImMbbQ3gpQ=",
+        "sha256-urmyOBflUA7tjQF+x1bSzGqnK7dhSVPst434h+kTcGU="
       ],
       "inlineStyleCount": 1,
       "inlineStyleHashes": [
@@ -208,11 +208,11 @@
       "eventHandlerCount": 0,
       "eventHandlerHashes": [],
       "file": "en/blog/risk-management-trading/index.html",
-      "htmlSha256": "8d91c78aebe91df984d25f9b64bf3250e7790db0f1e99ebe84a361edd2c3f163",
+      "htmlSha256": "9fcbddeb4f995f97c56df34801addcd251077b990972e812c88b44e236f46925",
       "inlineScriptCount": 2,
       "inlineScriptHashes": [
-        "sha256-urmyOBflUA7tjQF+x1bSzGqnK7dhSVPst434h+kTcGU=",
-        "sha256-xwJQsPKxvRyUFJ2OYpFYAyniff6TJRpC9yEkHWNbYH4="
+        "sha256-aMBFlec2FkJ0KFlJ1C0ngGjZ1Xs5hldvyImMbbQ3gpQ=",
+        "sha256-urmyOBflUA7tjQF+x1bSzGqnK7dhSVPst434h+kTcGU="
       ],
       "inlineStyleCount": 1,
       "inlineStyleHashes": [
@@ -228,10 +228,10 @@
       "eventHandlerCount": 0,
       "eventHandlerHashes": [],
       "file": "en/blog/what-is-a-trading-journal/index.html",
-      "htmlSha256": "2d1dd377dcd749d96035f3fd3b49b2944e18dbded25d000179c5aa157dcb4616",
+      "htmlSha256": "d53cd534f81c0f5dbb1fb82d665ab968c3fa05a67773aabd45a91bbb996ca96d",
       "inlineScriptCount": 2,
       "inlineScriptHashes": [
-        "sha256-WTpZJTIwxTf5whBQBEgS3D6lJ1UfphlsHpj61syqpgs=",
+        "sha256-VRAZpsbZoLrAjKlD8JravuSMhXJ5wb9DuAsf7baPWeQ=",
         "sha256-urmyOBflUA7tjQF+x1bSzGqnK7dhSVPst434h+kTcGU="
       ],
       "inlineStyleCount": 1,
@@ -248,10 +248,10 @@
       "eventHandlerCount": 0,
       "eventHandlerHashes": [],
       "file": "en/blog/what-is-trading-journal/index.html",
-      "htmlSha256": "2d1dd377dcd749d96035f3fd3b49b2944e18dbded25d000179c5aa157dcb4616",
+      "htmlSha256": "d53cd534f81c0f5dbb1fb82d665ab968c3fa05a67773aabd45a91bbb996ca96d",
       "inlineScriptCount": 2,
       "inlineScriptHashes": [
-        "sha256-WTpZJTIwxTf5whBQBEgS3D6lJ1UfphlsHpj61syqpgs=",
+        "sha256-VRAZpsbZoLrAjKlD8JravuSMhXJ5wb9DuAsf7baPWeQ=",
         "sha256-urmyOBflUA7tjQF+x1bSzGqnK7dhSVPst434h+kTcGU="
       ],
       "inlineStyleCount": 1,
@@ -268,11 +268,11 @@
       "eventHandlerCount": 0,
       "eventHandlerHashes": [],
       "file": "en/blog/why-traders-need-a-journal/index.html",
-      "htmlSha256": "bc1d6eb6dbbdc6e9733c6b797ebd5e037218826065a782d07ac54945bbec3e6f",
+      "htmlSha256": "55543d836800e128304c6a634d3bcfc75be8feb827fc6079b06ccc291744bbe7",
       "inlineScriptCount": 2,
       "inlineScriptHashes": [
-        "sha256-4Oa19LsJQQaxDyR2KAMoy/z50PC6MGas06AFWrqzf+A=",
-        "sha256-urmyOBflUA7tjQF+x1bSzGqnK7dhSVPst434h+kTcGU="
+        "sha256-urmyOBflUA7tjQF+x1bSzGqnK7dhSVPst434h+kTcGU=",
+        "sha256-xJOlWfTmD/LF/ykzHnHtEvfDjWu4lIXfCivcpB/9HXE="
       ],
       "inlineStyleCount": 1,
       "inlineStyleHashes": [
@@ -288,11 +288,11 @@
       "eventHandlerCount": 0,
       "eventHandlerHashes": [],
       "file": "en/blog/why-traders-need-journal/index.html",
-      "htmlSha256": "bc1d6eb6dbbdc6e9733c6b797ebd5e037218826065a782d07ac54945bbec3e6f",
+      "htmlSha256": "55543d836800e128304c6a634d3bcfc75be8feb827fc6079b06ccc291744bbe7",
       "inlineScriptCount": 2,
       "inlineScriptHashes": [
-        "sha256-4Oa19LsJQQaxDyR2KAMoy/z50PC6MGas06AFWrqzf+A=",
-        "sha256-urmyOBflUA7tjQF+x1bSzGqnK7dhSVPst434h+kTcGU="
+        "sha256-urmyOBflUA7tjQF+x1bSzGqnK7dhSVPst434h+kTcGU=",
+        "sha256-xJOlWfTmD/LF/ykzHnHtEvfDjWu4lIXfCivcpB/9HXE="
       ],
       "inlineStyleCount": 1,
       "inlineStyleHashes": [
@@ -308,7 +308,7 @@
       "eventHandlerCount": 0,
       "eventHandlerHashes": [],
       "file": "en/checkout/index.html",
-      "htmlSha256": "00ce1576e28fc804ad809693e0084406346680125abd3cebc4a951e77f9cb0b7",
+      "htmlSha256": "6f6bccd1b5ce6f48a375213a102951b135d6e8be7df8643c09a96d57fc69f3b1",
       "inlineScriptCount": 1,
       "inlineScriptHashes": [
         "sha256-gHj6/i3kXOFA814ySZ71G+/mSZlk2ejg0F57uZtchd4="
@@ -330,16 +330,16 @@
         "sha256-oGb8lVOdFFB8uXIHgw/+BbIwiWBRaJyRMijn+WgAav0="
       ],
       "file": "en/dashboard/index.html",
-      "htmlSha256": "98626c02b42860dcf6d24ac2b401fa8b52f2dc6b7706072d5ceac8ff8fbeb560",
+      "htmlSha256": "4503d0bba6c5e32e5fc8d697065ada8d737fb56b007f7b3cdb799b7bbd9b783a",
       "inlineScriptCount": 7,
       "inlineScriptHashes": [
+        "sha256-+l2U6zuGyZZmc6YqWHsm0/FURGoHZ1kJhHZtGk1hPzE=",
         "sha256-7K7+K2frRzpU7tXPl05V/slbXJnLyW13PnABypXsPGM=",
-        "sha256-9cKjK49ENO2NLJdBQ/7kpcn+eVv0qyoRRQ8zyEHesjM=",
-        "sha256-MkbXG2G5CmolpDwYztPdKRPEx6Za12VQKoVrSE1YJuY=",
-        "sha256-VVSQj8uRcSoK3TViPfAjMxzXKy/AftAJIr3gt3bG4Pg=",
-        "sha256-WpIo/c0C5/v4qMYhd7QzDU0LP8RY/KI1s/L5gF12Dfc=",
-        "sha256-w8NsgCNpqK7nhoe2q2aFxDuLywJMKrk/gUkTN3+ORoI=",
-        "sha256-z7yJZr9p8PfQMvBZV4Q3anNVAvtb/LplJk6SWb3/2Q0="
+        "sha256-ImLnNcptKtB5auZvZB40WabgZpl9BW4rCThD4oIBfuY=",
+        "sha256-UuIZSlW/FCxZcTgUeE3jiEgizH4OtyiwYThi14/vXSg=",
+        "sha256-VLRtGu3zqfDxq1kJXaSmTlwtubMDadwuLzTjedmGow8=",
+        "sha256-mTeahi6x7ajAtfQaKBFBHx8qzFQe1ilLdV+uAqudNGk=",
+        "sha256-zN5EWM1bdI/ckXurdX75gi8WmX3oS4EhSRf38TRnlsw="
       ],
       "inlineStyleCount": 8,
       "inlineStyleHashes": [
@@ -399,10 +399,10 @@
       "eventHandlerCount": 0,
       "eventHandlerHashes": [],
       "file": "en/forgot-password/index.html",
-      "htmlSha256": "e46d5ae092237cb9803ede6d581739756db60aebc00b63d420fc0878d7260a55",
+      "htmlSha256": "b8b540f75eae7c74cf1ce0716527c21145fbf3020c973723c1dc9f290ca91041",
       "inlineScriptCount": 1,
       "inlineScriptHashes": [
-        "sha256-Vv0Va6gBN3akRkiboAhAHfHrl3CeIutxjXs+hjofgKI="
+        "sha256-7pbmjKK6MItJPEC05PzkPPUmbqfyZ6qqv2WvTRtErD4="
       ],
       "inlineStyleCount": 1,
       "inlineStyleHashes": [
@@ -415,12 +415,12 @@
       "eventHandlerCount": 0,
       "eventHandlerHashes": [],
       "file": "en/index.html",
-      "htmlSha256": "806ada36ad1146ac6d7a17c6d99b22434a22091fc4c57659364df9c6b228e73a",
+      "htmlSha256": "fe59846a01bc93cddfbe01c1cd3fdd0bdd1256359d4fc86daefd128ed349eebd",
       "inlineScriptCount": 3,
       "inlineScriptHashes": [
-        "sha256-9cKjK49ENO2NLJdBQ/7kpcn+eVv0qyoRRQ8zyEHesjM=",
-        "sha256-OdO27oI4QhFu8P6qtny/Yovx05yUgIkVRsZOB8dHzOQ=",
-        "sha256-VVSQj8uRcSoK3TViPfAjMxzXKy/AftAJIr3gt3bG4Pg="
+        "sha256-+l2U6zuGyZZmc6YqWHsm0/FURGoHZ1kJhHZtGk1hPzE=",
+        "sha256-UuIZSlW/FCxZcTgUeE3jiEgizH4OtyiwYThi14/vXSg=",
+        "sha256-kmqLZ1xcEzPQjC2FVmw2KIbg5CvFXjdAmtZWRhLNLi8="
       ],
       "inlineStyleCount": 4,
       "inlineStyleHashes": [
@@ -454,14 +454,14 @@
         "sha256-wqktoZy7K95t7oIakAliRvAPDsewHzTjKAfDRB4Hbuk="
       ],
       "file": "en/intelligence/index.html",
-      "htmlSha256": "18c99aa8a2aecca5eeab0f93bc47ebd186979d319e93fab53f22a0e22d15c0f5",
+      "htmlSha256": "eff7de5cb0274f07008207070411a407a39b3a18ddf207826c660e8428d04435",
       "inlineScriptCount": 5,
       "inlineScriptHashes": [
-        "sha256-9cKjK49ENO2NLJdBQ/7kpcn+eVv0qyoRRQ8zyEHesjM=",
-        "sha256-BPo9AzCPtTVwrKrB1VZCiwWkWKUGtU+KtsQk2Ty8Xq4=",
-        "sha256-NHDdCERed21NHa6O3QwheU9yDX8/H7D+qrbmzjxk/1s=",
-        "sha256-VVSQj8uRcSoK3TViPfAjMxzXKy/AftAJIr3gt3bG4Pg=",
-        "sha256-WpIo/c0C5/v4qMYhd7QzDU0LP8RY/KI1s/L5gF12Dfc="
+        "sha256-+l2U6zuGyZZmc6YqWHsm0/FURGoHZ1kJhHZtGk1hPzE=",
+        "sha256-KmC7YFAPFonigtsAAIJrQiq0RII70OTENEpZ9pqucc0=",
+        "sha256-UuIZSlW/FCxZcTgUeE3jiEgizH4OtyiwYThi14/vXSg=",
+        "sha256-xSEyx/161nD2KvticBlCtHrDr6b5XcxAxDE/+kDSRE0=",
+        "sha256-zN5EWM1bdI/ckXurdX75gi8WmX3oS4EhSRf38TRnlsw="
       ],
       "inlineStyleCount": 7,
       "inlineStyleHashes": [
@@ -523,12 +523,12 @@
       "eventHandlerCount": 0,
       "eventHandlerHashes": [],
       "file": "en/login/index.html",
-      "htmlSha256": "436b8b616257d9c5e39a96a0c29e0529e0168fa7c3d7bd51f3a0faa2c8b9f3a8",
+      "htmlSha256": "31313c423105da6f3b493d2dbbb91a29922d360952d4715b212fc3be7b5cf0d9",
       "inlineScriptCount": 3,
       "inlineScriptHashes": [
-        "sha256-2Afb8O4Mf5Qkqpfcr+3ka5U1K86ZwbXDJIGpStBRYrk=",
-        "sha256-9cKjK49ENO2NLJdBQ/7kpcn+eVv0qyoRRQ8zyEHesjM=",
-        "sha256-VVSQj8uRcSoK3TViPfAjMxzXKy/AftAJIr3gt3bG4Pg="
+        "sha256-+l2U6zuGyZZmc6YqWHsm0/FURGoHZ1kJhHZtGk1hPzE=",
+        "sha256-EZ/Urd3dOCqgqqAJfGh9I1/CZw5DboIG0bwcN5ZJAhE=",
+        "sha256-UuIZSlW/FCxZcTgUeE3jiEgizH4OtyiwYThi14/vXSg="
       ],
       "inlineStyleCount": 4,
       "inlineStyleHashes": [
@@ -553,13 +553,13 @@
         "sha256-V/addRRUItZ6Hh4QTsUgihrxpszlRVTZBBCdeP43jeA="
       ],
       "file": "en/markets/index.html",
-      "htmlSha256": "5e283f76d68ac70695342c4543e94204e40e17ec1e42bf60ffc45aab6e659359",
+      "htmlSha256": "2718401a9a62526a7d2f77c7fcad2bea2e99dddff0d410fe21d95248d6b47643",
       "inlineScriptCount": 4,
       "inlineScriptHashes": [
-        "sha256-3P3heGI/XX1DguQD0oe5881ErY6c5wSNj5y70eKKrHA=",
-        "sha256-9cKjK49ENO2NLJdBQ/7kpcn+eVv0qyoRRQ8zyEHesjM=",
-        "sha256-BPo9AzCPtTVwrKrB1VZCiwWkWKUGtU+KtsQk2Ty8Xq4=",
-        "sha256-VVSQj8uRcSoK3TViPfAjMxzXKy/AftAJIr3gt3bG4Pg="
+        "sha256-+l2U6zuGyZZmc6YqWHsm0/FURGoHZ1kJhHZtGk1hPzE=",
+        "sha256-6heAHXQQHDApGo+B03i6oTB5x9RmqUEqprthZLEhzr8=",
+        "sha256-UuIZSlW/FCxZcTgUeE3jiEgizH4OtyiwYThi14/vXSg=",
+        "sha256-xSEyx/161nD2KvticBlCtHrDr6b5XcxAxDE/+kDSRE0="
       ],
       "inlineStyleCount": 4,
       "inlineStyleHashes": [
@@ -596,13 +596,13 @@
         "sha256-V/addRRUItZ6Hh4QTsUgihrxpszlRVTZBBCdeP43jeA="
       ],
       "file": "en/news/index.html",
-      "htmlSha256": "fb36d7a049ce734fe417261c02995190875068fde3beda8fe8829580486611d0",
+      "htmlSha256": "83f351ce7741a9a85350249708dadc42e712731a14c6765c6d0eeb62c0b2c0f4",
       "inlineScriptCount": 4,
       "inlineScriptHashes": [
-        "sha256-3P3heGI/XX1DguQD0oe5881ErY6c5wSNj5y70eKKrHA=",
-        "sha256-9cKjK49ENO2NLJdBQ/7kpcn+eVv0qyoRRQ8zyEHesjM=",
-        "sha256-BPo9AzCPtTVwrKrB1VZCiwWkWKUGtU+KtsQk2Ty8Xq4=",
-        "sha256-VVSQj8uRcSoK3TViPfAjMxzXKy/AftAJIr3gt3bG4Pg="
+        "sha256-+l2U6zuGyZZmc6YqWHsm0/FURGoHZ1kJhHZtGk1hPzE=",
+        "sha256-6heAHXQQHDApGo+B03i6oTB5x9RmqUEqprthZLEhzr8=",
+        "sha256-UuIZSlW/FCxZcTgUeE3jiEgizH4OtyiwYThi14/vXSg=",
+        "sha256-xSEyx/161nD2KvticBlCtHrDr6b5XcxAxDE/+kDSRE0="
       ],
       "inlineStyleCount": 4,
       "inlineStyleHashes": [
@@ -642,13 +642,13 @@
         "sha256-V/addRRUItZ6Hh4QTsUgihrxpszlRVTZBBCdeP43jeA="
       ],
       "file": "en/performance/index.html",
-      "htmlSha256": "dcffcb42ae08626cef99f4381d60b7d31f2c6bd5f9a266b09d83e5df37229487",
+      "htmlSha256": "17d77691bbcee40e999ae99f21ce974d9a8e526c8d6ff30ea42e70248b3fb493",
       "inlineScriptCount": 4,
       "inlineScriptHashes": [
-        "sha256-3P3heGI/XX1DguQD0oe5881ErY6c5wSNj5y70eKKrHA=",
-        "sha256-9cKjK49ENO2NLJdBQ/7kpcn+eVv0qyoRRQ8zyEHesjM=",
-        "sha256-BPo9AzCPtTVwrKrB1VZCiwWkWKUGtU+KtsQk2Ty8Xq4=",
-        "sha256-VVSQj8uRcSoK3TViPfAjMxzXKy/AftAJIr3gt3bG4Pg="
+        "sha256-+l2U6zuGyZZmc6YqWHsm0/FURGoHZ1kJhHZtGk1hPzE=",
+        "sha256-6heAHXQQHDApGo+B03i6oTB5x9RmqUEqprthZLEhzr8=",
+        "sha256-UuIZSlW/FCxZcTgUeE3jiEgizH4OtyiwYThi14/vXSg=",
+        "sha256-xSEyx/161nD2KvticBlCtHrDr6b5XcxAxDE/+kDSRE0="
       ],
       "inlineStyleCount": 4,
       "inlineStyleHashes": [
@@ -684,14 +684,14 @@
       "eventHandlerCount": 0,
       "eventHandlerHashes": [],
       "file": "en/privacy/index.html",
-      "htmlSha256": "4b797353a84e725faf1b1b17041b68acca60f494a19bf71258c8d8c06a3424d1",
+      "htmlSha256": "6c16be73451e75a80f508e444fe9853e465cb4b354da01ea709532f1861c3932",
       "inlineScriptCount": 1,
       "inlineScriptHashes": [
         "sha256-GJlMVDHsPsshPenigmT5jJQmeZUxG08wQ3bcD8wHLD8="
       ],
       "inlineStyleCount": 1,
       "inlineStyleHashes": [
-        "sha256-wS/YR3my4/N5dIkzICIOpvxLIyijrFp+NANMTMCBC0A="
+        "sha256-dkDiYD7A/sVGRAvOJinkXdmDjj/isHxcHZv94teu1mo="
       ],
       "styleAttributeCount": 0,
       "styleAttributeHashes": []
@@ -702,14 +702,14 @@
         "sha256-V/addRRUItZ6Hh4QTsUgihrxpszlRVTZBBCdeP43jeA="
       ],
       "file": "en/profile/index.html",
-      "htmlSha256": "adb5e132653289901d5c32b92d5439bd4c5af0be5847a30147a22bb21e231bf6",
+      "htmlSha256": "e581f8f40d5e8cd39fa6aac551bd32e6a943f91d6b3897eb97f400fb29800d59",
       "inlineScriptCount": 5,
       "inlineScriptHashes": [
-        "sha256-9cKjK49ENO2NLJdBQ/7kpcn+eVv0qyoRRQ8zyEHesjM=",
-        "sha256-BPo9AzCPtTVwrKrB1VZCiwWkWKUGtU+KtsQk2Ty8Xq4=",
-        "sha256-VVSQj8uRcSoK3TViPfAjMxzXKy/AftAJIr3gt3bG4Pg=",
-        "sha256-WpIo/c0C5/v4qMYhd7QzDU0LP8RY/KI1s/L5gF12Dfc=",
-        "sha256-iJbHgbhiXohE1UDtnjhbh8a+KrYU6brYtRtCAcZjTx0="
+        "sha256-+l2U6zuGyZZmc6YqWHsm0/FURGoHZ1kJhHZtGk1hPzE=",
+        "sha256-UuIZSlW/FCxZcTgUeE3jiEgizH4OtyiwYThi14/vXSg=",
+        "sha256-gfEf3ugbZhntQ7jsMmFoUFfqR2uKFGOtFfkRCeA1U9U=",
+        "sha256-xSEyx/161nD2KvticBlCtHrDr6b5XcxAxDE/+kDSRE0=",
+        "sha256-zN5EWM1bdI/ckXurdX75gi8WmX3oS4EhSRf38TRnlsw="
       ],
       "inlineStyleCount": 8,
       "inlineStyleHashes": [
@@ -741,12 +741,12 @@
       "eventHandlerCount": 0,
       "eventHandlerHashes": [],
       "file": "en/register/index.html",
-      "htmlSha256": "7fd142a2cc7b57e9ff559e065e6129c8b6d225a23917ed9d9cfefed988bc052b",
+      "htmlSha256": "ce9dfd709efd81c767d2fdfed3c56abb9dc8f9d54858a0b54c863f037456383a",
       "inlineScriptCount": 3,
       "inlineScriptHashes": [
-        "sha256-9cKjK49ENO2NLJdBQ/7kpcn+eVv0qyoRRQ8zyEHesjM=",
-        "sha256-VVSQj8uRcSoK3TViPfAjMxzXKy/AftAJIr3gt3bG4Pg=",
-        "sha256-bfRK1bikaE117/WrnV3Th2oM3vUMwdl0drnbB8yUSSw="
+        "sha256-+l2U6zuGyZZmc6YqWHsm0/FURGoHZ1kJhHZtGk1hPzE=",
+        "sha256-UuIZSlW/FCxZcTgUeE3jiEgizH4OtyiwYThi14/vXSg=",
+        "sha256-kwCHgLbS+5HcGnW+ZWeVIo3Wqs07XvVtr9BjI1Hsq58="
       ],
       "inlineStyleCount": 4,
       "inlineStyleHashes": [
@@ -771,10 +771,10 @@
       "eventHandlerCount": 0,
       "eventHandlerHashes": [],
       "file": "en/reset-password/index.html",
-      "htmlSha256": "d26881124ac3669e82fa1dd86bb131e9a7dff95e6e996d3a604325b9b2c669f6",
+      "htmlSha256": "6f24baf85b0d9fc431d84442b2be99fd535b3d55f2ec12105f36ea8c320d87dd",
       "inlineScriptCount": 1,
       "inlineScriptHashes": [
-        "sha256-p2V5ziUJfM/obr40BTkI6uuitKkTlnS1jFTlG1e9odk="
+        "sha256-Z1HsAe3R0agyAkLqs5GzZrUfgMbScC4fnBEe6L5rxSI="
       ],
       "inlineStyleCount": 1,
       "inlineStyleHashes": [
@@ -793,14 +793,14 @@
         "sha256-xj5ye+wz4Qn/u5rzmD4hIjnPzs+h4ovCf6lZ4cd/knU="
       ],
       "file": "en/support/index.html",
-      "htmlSha256": "89a450486d586c9253ee457c4d3a970aee1022d22f4cc35f7abd807adec5da39",
+      "htmlSha256": "376939b8fd30909b893e64d9baab52b965bb363ae4dbccb61cb3b23b72fd5145",
       "inlineScriptCount": 5,
       "inlineScriptHashes": [
-        "sha256-3P3heGI/XX1DguQD0oe5881ErY6c5wSNj5y70eKKrHA=",
-        "sha256-9cKjK49ENO2NLJdBQ/7kpcn+eVv0qyoRRQ8zyEHesjM=",
-        "sha256-BPo9AzCPtTVwrKrB1VZCiwWkWKUGtU+KtsQk2Ty8Xq4=",
-        "sha256-VVSQj8uRcSoK3TViPfAjMxzXKy/AftAJIr3gt3bG4Pg=",
-        "sha256-aTF4qLXt5/HlidE+dWL7q/Ta53aYK5bNDA7+dqoNhsQ="
+        "sha256-+l2U6zuGyZZmc6YqWHsm0/FURGoHZ1kJhHZtGk1hPzE=",
+        "sha256-6heAHXQQHDApGo+B03i6oTB5x9RmqUEqprthZLEhzr8=",
+        "sha256-UuIZSlW/FCxZcTgUeE3jiEgizH4OtyiwYThi14/vXSg=",
+        "sha256-fyc4T9M0O3hY/Hy2Ngq2PRp5VPkinooiY6FBwlE0nJ4=",
+        "sha256-xSEyx/161nD2KvticBlCtHrDr6b5XcxAxDE/+kDSRE0="
       ],
       "inlineStyleCount": 4,
       "inlineStyleHashes": [
@@ -850,10 +850,10 @@
       "eventHandlerCount": 0,
       "eventHandlerHashes": [],
       "file": "en/terms/index.html",
-      "htmlSha256": "b422cc89940dee181b317c535029fb4e98d5be3ea9f9b3615b5b096b42073eaa",
+      "htmlSha256": "a611b97903086f90151c665e008b03f9685fc9456ff58fb0926f999e9cb692f6",
       "inlineScriptCount": 1,
       "inlineScriptHashes": [
-        "sha256-Jk/zbTaRoGzZeN8/D0uuZVrgBGEH7v0pERRnIyRQLwI="
+        "sha256-TXj/5kTi8WqWHkCalp83Or3i5SOGMpDDvhK9hu05jyQ="
       ],
       "inlineStyleCount": 1,
       "inlineStyleHashes": [
@@ -868,13 +868,13 @@
         "sha256-V/addRRUItZ6Hh4QTsUgihrxpszlRVTZBBCdeP43jeA="
       ],
       "file": "en/trades/index.html",
-      "htmlSha256": "5fc8af974eb21ff96c595e09d1ed910b4542072f310b976478e7824572bcae6a",
+      "htmlSha256": "d3aad1a94b9e628d1ef9590cfa40cb976b815cac0ffe1110d907b0dbf252854b",
       "inlineScriptCount": 4,
       "inlineScriptHashes": [
-        "sha256-3P3heGI/XX1DguQD0oe5881ErY6c5wSNj5y70eKKrHA=",
-        "sha256-9cKjK49ENO2NLJdBQ/7kpcn+eVv0qyoRRQ8zyEHesjM=",
-        "sha256-VVSQj8uRcSoK3TViPfAjMxzXKy/AftAJIr3gt3bG4Pg=",
-        "sha256-pnLFmhmWNQgJCRZHp5KcZVuoCWI4M754NqOfhG2Y76U="
+        "sha256-+l2U6zuGyZZmc6YqWHsm0/FURGoHZ1kJhHZtGk1hPzE=",
+        "sha256-5TTS6qrRAuVftkeulX78SeqSlFg3mBactvUqOASj0NI=",
+        "sha256-6heAHXQQHDApGo+B03i6oTB5x9RmqUEqprthZLEhzr8=",
+        "sha256-UuIZSlW/FCxZcTgUeE3jiEgizH4OtyiwYThi14/vXSg="
       ],
       "inlineStyleCount": 4,
       "inlineStyleHashes": [
@@ -903,15 +903,15 @@
         "sha256-V/addRRUItZ6Hh4QTsUgihrxpszlRVTZBBCdeP43jeA="
       ],
       "file": "en/trades/new/index.html",
-      "htmlSha256": "7822e8d3f109474ef569937f2a6d087e4c19a282424cd6f0339bd81b3842d37d",
+      "htmlSha256": "62d91c2afb724302ecf297c6fe7a3bd5fabc95587951d6cedab86193f4a8339b",
       "inlineScriptCount": 6,
       "inlineScriptHashes": [
-        "sha256-1poHJeS5OXUbnszstlpAVSL2MCUCizVPO6npTCn2iaU=",
-        "sha256-9cKjK49ENO2NLJdBQ/7kpcn+eVv0qyoRRQ8zyEHesjM=",
-        "sha256-BPo9AzCPtTVwrKrB1VZCiwWkWKUGtU+KtsQk2Ty8Xq4=",
-        "sha256-VVSQj8uRcSoK3TViPfAjMxzXKy/AftAJIr3gt3bG4Pg=",
-        "sha256-WpIo/c0C5/v4qMYhd7QzDU0LP8RY/KI1s/L5gF12Dfc=",
-        "sha256-c0nqQXVuhRwatcsdl3ruZ6Je+lLrjgZkukG5RpgXnVQ="
+        "sha256-+l2U6zuGyZZmc6YqWHsm0/FURGoHZ1kJhHZtGk1hPzE=",
+        "sha256-UuIZSlW/FCxZcTgUeE3jiEgizH4OtyiwYThi14/vXSg=",
+        "sha256-h6NQ85gw6an6zAQ3+DZc4t0rlyOvWSUEVYRqFQYOQbg=",
+        "sha256-tOhRkw51R8whrA5ZP2yEqBIsPwcUy5DI3iqNPZbhI/c=",
+        "sha256-xSEyx/161nD2KvticBlCtHrDr6b5XcxAxDE/+kDSRE0=",
+        "sha256-zN5EWM1bdI/ckXurdX75gi8WmX3oS4EhSRf38TRnlsw="
       ],
       "inlineStyleCount": 6,
       "inlineStyleHashes": [
@@ -946,10 +946,10 @@
       "eventHandlerCount": 0,
       "eventHandlerHashes": [],
       "file": "en/verify-email/index.html",
-      "htmlSha256": "38e088ded0857a00358989b3739b82156610adf98ab9b6d1b31a0df60bc9d62c",
+      "htmlSha256": "2b6a8256e5cbd8c42a8c7a231b0d41d9a31d445afe7bde3ce3e6f60e7ae6ef76",
       "inlineScriptCount": 1,
       "inlineScriptHashes": [
-        "sha256-OTqS/uC9bC7aN9kM8o6TbiFr0CLLz/hodKfMZ4VEkfs="
+        "sha256-td4fnsMRbvlFEZywiSRRCJ+xWvOBilEBvhqrUsumH3Q="
       ],
       "inlineStyleCount": 1,
       "inlineStyleHashes": [
@@ -966,13 +966,13 @@
         "sha256-V/addRRUItZ6Hh4QTsUgihrxpszlRVTZBBCdeP43jeA="
       ],
       "file": "en/wallet/index.html",
-      "htmlSha256": "8d61530a4243251642fd140f82b1b40133a627c4157146651d5839bbaaeccae8",
+      "htmlSha256": "c56396f9fcde150d7e17c640580d5f72294e1a8241a07a96b543df61e92d4833",
       "inlineScriptCount": 4,
       "inlineScriptHashes": [
-        "sha256-3P3heGI/XX1DguQD0oe5881ErY6c5wSNj5y70eKKrHA=",
-        "sha256-9cKjK49ENO2NLJdBQ/7kpcn+eVv0qyoRRQ8zyEHesjM=",
-        "sha256-BPo9AzCPtTVwrKrB1VZCiwWkWKUGtU+KtsQk2Ty8Xq4=",
-        "sha256-VVSQj8uRcSoK3TViPfAjMxzXKy/AftAJIr3gt3bG4Pg="
+        "sha256-+l2U6zuGyZZmc6YqWHsm0/FURGoHZ1kJhHZtGk1hPzE=",
+        "sha256-6heAHXQQHDApGo+B03i6oTB5x9RmqUEqprthZLEhzr8=",
+        "sha256-UuIZSlW/FCxZcTgUeE3jiEgizH4OtyiwYThi14/vXSg=",
+        "sha256-xSEyx/161nD2KvticBlCtHrDr6b5XcxAxDE/+kDSRE0="
       ],
       "inlineStyleCount": 4,
       "inlineStyleHashes": [
@@ -1010,7 +1010,7 @@
       "eventHandlerCount": 0,
       "eventHandlerHashes": [],
       "file": "fa/404.html",
-      "htmlSha256": "e79ecd26057050f177a9bcc7b47022cd6e5812aba1c2647037ae9d7d57cf4118",
+      "htmlSha256": "f7024fb3f5dbfc27721e6ee04df445cf0f3489c7129ca9b1502304a4d1060029",
       "inlineScriptCount": 0,
       "inlineScriptHashes": [],
       "inlineStyleCount": 1,
@@ -1024,7 +1024,7 @@
       "eventHandlerCount": 0,
       "eventHandlerHashes": [],
       "file": "fa/404/index.html",
-      "htmlSha256": "20cbe366a6fb3a3bc455c880e28562ee77eca61a5ddd9cf958713d0e22db2840",
+      "htmlSha256": "a5689bb2cbb85007a37d3d854f40f163d06a985da51686ec3fc9a7d4ca4fd188",
       "inlineScriptCount": 0,
       "inlineScriptHashes": [],
       "inlineStyleCount": 1,
@@ -1041,13 +1041,13 @@
         "sha256-fdsxuozUrZrSZstdFCzfCxeyY9tVbvWXeDBbbP5r7LA="
       ],
       "file": "fa/accounts/connect/index.html",
-      "htmlSha256": "763f6d73104c728a7bb93415db81068e540fc6db07ef442951c6dee3ff248bbd",
+      "htmlSha256": "5f20f5cf39bc209fc8ac821f41610a13422282583f978b52adc921c0edcbb69b",
       "inlineScriptCount": 4,
       "inlineScriptHashes": [
-        "sha256-3P3heGI/XX1DguQD0oe5881ErY6c5wSNj5y70eKKrHA=",
-        "sha256-9cKjK49ENO2NLJdBQ/7kpcn+eVv0qyoRRQ8zyEHesjM=",
-        "sha256-VVSQj8uRcSoK3TViPfAjMxzXKy/AftAJIr3gt3bG4Pg=",
-        "sha256-ZamGLIKwCVCy29Ee5j7PWslpfhlW+zly3wNVsBXlbaU="
+        "sha256-+l2U6zuGyZZmc6YqWHsm0/FURGoHZ1kJhHZtGk1hPzE=",
+        "sha256-6heAHXQQHDApGo+B03i6oTB5x9RmqUEqprthZLEhzr8=",
+        "sha256-74RfnBIiAikPFkh/7h1jn41OqeuWZEFY+QRM9//jcyc=",
+        "sha256-UuIZSlW/FCxZcTgUeE3jiEgizH4OtyiwYThi14/vXSg="
       ],
       "inlineStyleCount": 4,
       "inlineStyleHashes": [
@@ -1087,14 +1087,14 @@
         "sha256-V/addRRUItZ6Hh4QTsUgihrxpszlRVTZBBCdeP43jeA="
       ],
       "file": "fa/admin/index.html",
-      "htmlSha256": "96afc4d6baccd25b069c2f0701269613122067d173200325f8d2e49640e12d6c",
+      "htmlSha256": "ca46c5c44b3027a11ef58bbe4f58a0338d80846702c86bafd9e3f4545f256279",
       "inlineScriptCount": 5,
       "inlineScriptHashes": [
-        "sha256-9cKjK49ENO2NLJdBQ/7kpcn+eVv0qyoRRQ8zyEHesjM=",
-        "sha256-LFRIiJ4Iui6kFdqv0VP0AmT/PTduMoqzRdVFB2zyayI=",
-        "sha256-VVSQj8uRcSoK3TViPfAjMxzXKy/AftAJIr3gt3bG4Pg=",
-        "sha256-jV+X2EL/xjP0caOyESqqnIEmFFSFZ1kUDL5CeidMHck=",
-        "sha256-mFdjJY7kVPSQBg+wQUoUecEhuA1uZ5sKibnFzMjW1II="
+        "sha256-+KTkJHy0l0BIl4+mAhFopXdcX006jcJIj1PiOwvf/5Q=",
+        "sha256-+l2U6zuGyZZmc6YqWHsm0/FURGoHZ1kJhHZtGk1hPzE=",
+        "sha256-Ik3RmQeloXAMRjmeWBj3mpoHQ0uaGGjH3ZffyU5LGUg=",
+        "sha256-UuIZSlW/FCxZcTgUeE3jiEgizH4OtyiwYThi14/vXSg=",
+        "sha256-h87S0bEBpdpt2yMv+mtN7z1jeoES7MTy2tbrBxZLtsQ="
       ],
       "inlineStyleCount": 7,
       "inlineStyleHashes": [
@@ -1126,10 +1126,10 @@
       "eventHandlerCount": 0,
       "eventHandlerHashes": [],
       "file": "fa/blog/forex-trading-journal/index.html",
-      "htmlSha256": "097487ac2b3d6e990bd4c070dfc4fdcb9acd44e2e113f5484f796c76edbf4d56",
+      "htmlSha256": "eb5ec365d468e75973739e205aaeee30318831ba6b68ad089e4a369c61128a47",
       "inlineScriptCount": 2,
       "inlineScriptHashes": [
-        "sha256-2ISJ+iNgghauhZfZVprcgS9XhKM+C8/bHRNhCe58HOs=",
+        "sha256-0+Xk4Btycf64DJhkemzJhhogiai7Zvdbag0GDUF0aZY=",
         "sha256-urmyOBflUA7tjQF+x1bSzGqnK7dhSVPst434h+kTcGU="
       ],
       "inlineStyleCount": 1,
@@ -1146,7 +1146,7 @@
       "eventHandlerCount": 0,
       "eventHandlerHashes": [],
       "file": "fa/blog/index.html",
-      "htmlSha256": "639db97d3aeb0eebc025e0f17dbfc4a8b888bb3080620c893cf0da5898dec079",
+      "htmlSha256": "30b8875519d7b50576986fb4dc3e415034a0dd9cf753bc7dce5e6f044542ff86",
       "inlineScriptCount": 1,
       "inlineScriptHashes": [
         "sha256-pmzL2O1xJAYqwPTDa3bqFsFq4lXmDfftXMF7+hjxrhM="
@@ -1166,10 +1166,10 @@
       "eventHandlerCount": 0,
       "eventHandlerHashes": [],
       "file": "fa/blog/mt4-mt5-trading-journal/index.html",
-      "htmlSha256": "9100d3bdeca1b25c09171acf9fb1f9ae45c05c5ba6b37c66d288ad265ac1714c",
+      "htmlSha256": "6103c789c1130a66e9c63463f22ed62481c87016f44a9979facf3eb9c284296e",
       "inlineScriptCount": 2,
       "inlineScriptHashes": [
-        "sha256-Fpt9wabl3+EYNqoFd3Opq3BgOn4Pi2yIaVfIh4PMOVY=",
+        "sha256-+AMO1RndWKMUqUlBHwD2aQiYysPQUyCC/So9AmCpkJA=",
         "sha256-urmyOBflUA7tjQF+x1bSzGqnK7dhSVPst434h+kTcGU="
       ],
       "inlineStyleCount": 1,
@@ -1186,10 +1186,10 @@
       "eventHandlerCount": 0,
       "eventHandlerHashes": [],
       "file": "fa/blog/risk-management-trading/index.html",
-      "htmlSha256": "fc58ca85b78d4512f09c9ea467d1c17c691268b7a97161aa2864ca1d05f5dd79",
+      "htmlSha256": "2c4aa4bc042c18d88bd6f1c61a0640baa3956d84e14bc5d0493dad01263a14ab",
       "inlineScriptCount": 2,
       "inlineScriptHashes": [
-        "sha256-mRkCmINcKXtl+uSE12NMZmvLeddwuwVjUAurbo6MjyI=",
+        "sha256-YxrzSdvUl7CKmF0ZCAoFaAIN0xktuW3VOrrLX/CWvNY=",
         "sha256-urmyOBflUA7tjQF+x1bSzGqnK7dhSVPst434h+kTcGU="
       ],
       "inlineStyleCount": 1,
@@ -1206,10 +1206,10 @@
       "eventHandlerCount": 0,
       "eventHandlerHashes": [],
       "file": "fa/blog/what-is-trading-journal/index.html",
-      "htmlSha256": "e5eaff7987a02c18c8590caf0cec2c471de152aa9d884fc22a556cb27dbdf871",
+      "htmlSha256": "627d4c461418487545b1bda8aa268ed2a4d20cab8446997440c95c02f59c51c2",
       "inlineScriptCount": 2,
       "inlineScriptHashes": [
-        "sha256-008GUWK58dZnBO7tk6vjf5s7zx4raRqimWFpmua7vI0=",
+        "sha256-EoFcvALtLyJw9Q3LS55S58DYGKEgdM+Cxzpqcs2LvDc=",
         "sha256-urmyOBflUA7tjQF+x1bSzGqnK7dhSVPst434h+kTcGU="
       ],
       "inlineStyleCount": 1,
@@ -1226,10 +1226,10 @@
       "eventHandlerCount": 0,
       "eventHandlerHashes": [],
       "file": "fa/blog/why-traders-need-journal/index.html",
-      "htmlSha256": "e9a4fe2ad09de7c299f6b2721abaad8bc145f5c0ef76840ccd59a11450a48e30",
+      "htmlSha256": "07623ec8bb28c2ca8a69a118399e23c9445cc752aaa64bfd4871015f1e9799a9",
       "inlineScriptCount": 2,
       "inlineScriptHashes": [
-        "sha256-GpMU5sHOilkY6aFLgjqhzgKVxtL7rX9BnSbeTPjP1xM=",
+        "sha256-MGfRLdjbaduoj6wcniKtmR+iDRa0jpyWCWaR9No2ZMw=",
         "sha256-urmyOBflUA7tjQF+x1bSzGqnK7dhSVPst434h+kTcGU="
       ],
       "inlineStyleCount": 1,
@@ -1246,7 +1246,7 @@
       "eventHandlerCount": 0,
       "eventHandlerHashes": [],
       "file": "fa/checkout/index.html",
-      "htmlSha256": "950b824713f302c9f9b4387642b8f5e7e5a9cd73d2dda8f81e5ada815d83875f",
+      "htmlSha256": "6332f87c7f8fbb32a2776f4ac81834c62d1800fd230fcf4cfe6413d7f758661e",
       "inlineScriptCount": 1,
       "inlineScriptHashes": [
         "sha256-gHj6/i3kXOFA814ySZ71G+/mSZlk2ejg0F57uZtchd4="
@@ -1268,16 +1268,16 @@
         "sha256-oGb8lVOdFFB8uXIHgw/+BbIwiWBRaJyRMijn+WgAav0="
       ],
       "file": "fa/dashboard/index.html",
-      "htmlSha256": "08377526bb59e349cf05b3fa27bf06b0852748aaaf58966a2eba3ea096f15d1b",
+      "htmlSha256": "02b86c0432f54449ec122c34dceb18681aac73928d9f3bdbcc0bc6b968634f5e",
       "inlineScriptCount": 7,
       "inlineScriptHashes": [
+        "sha256-+l2U6zuGyZZmc6YqWHsm0/FURGoHZ1kJhHZtGk1hPzE=",
         "sha256-7K7+K2frRzpU7tXPl05V/slbXJnLyW13PnABypXsPGM=",
-        "sha256-9cKjK49ENO2NLJdBQ/7kpcn+eVv0qyoRRQ8zyEHesjM=",
-        "sha256-MkbXG2G5CmolpDwYztPdKRPEx6Za12VQKoVrSE1YJuY=",
-        "sha256-VVSQj8uRcSoK3TViPfAjMxzXKy/AftAJIr3gt3bG4Pg=",
-        "sha256-WpIo/c0C5/v4qMYhd7QzDU0LP8RY/KI1s/L5gF12Dfc=",
-        "sha256-w8NsgCNpqK7nhoe2q2aFxDuLywJMKrk/gUkTN3+ORoI=",
-        "sha256-z7yJZr9p8PfQMvBZV4Q3anNVAvtb/LplJk6SWb3/2Q0="
+        "sha256-ImLnNcptKtB5auZvZB40WabgZpl9BW4rCThD4oIBfuY=",
+        "sha256-UuIZSlW/FCxZcTgUeE3jiEgizH4OtyiwYThi14/vXSg=",
+        "sha256-VLRtGu3zqfDxq1kJXaSmTlwtubMDadwuLzTjedmGow8=",
+        "sha256-mTeahi6x7ajAtfQaKBFBHx8qzFQe1ilLdV+uAqudNGk=",
+        "sha256-zN5EWM1bdI/ckXurdX75gi8WmX3oS4EhSRf38TRnlsw="
       ],
       "inlineStyleCount": 8,
       "inlineStyleHashes": [
@@ -1337,10 +1337,10 @@
       "eventHandlerCount": 0,
       "eventHandlerHashes": [],
       "file": "fa/forgot-password/index.html",
-      "htmlSha256": "a820878dc88a0982ff1a026e71a27758da83dc245e9d2d9669549d327e2bbce9",
+      "htmlSha256": "05924cb39a93b38786f54c50252fc5ebf247a1885c57ca5ca2392ce5773eb3bc",
       "inlineScriptCount": 1,
       "inlineScriptHashes": [
-        "sha256-Vv0Va6gBN3akRkiboAhAHfHrl3CeIutxjXs+hjofgKI="
+        "sha256-7pbmjKK6MItJPEC05PzkPPUmbqfyZ6qqv2WvTRtErD4="
       ],
       "inlineStyleCount": 1,
       "inlineStyleHashes": [
@@ -1353,12 +1353,12 @@
       "eventHandlerCount": 0,
       "eventHandlerHashes": [],
       "file": "fa/index.html",
-      "htmlSha256": "2d1b228ebef6743e0c826af84a45ab0aa15aca89992fce3f66dee9a6a911af59",
+      "htmlSha256": "084018f8795c1b5ad5e2f099189b3103a50860a91aa4ada2bb80e37c7ce1a324",
       "inlineScriptCount": 3,
       "inlineScriptHashes": [
-        "sha256-9cKjK49ENO2NLJdBQ/7kpcn+eVv0qyoRRQ8zyEHesjM=",
-        "sha256-OdO27oI4QhFu8P6qtny/Yovx05yUgIkVRsZOB8dHzOQ=",
-        "sha256-VVSQj8uRcSoK3TViPfAjMxzXKy/AftAJIr3gt3bG4Pg="
+        "sha256-+l2U6zuGyZZmc6YqWHsm0/FURGoHZ1kJhHZtGk1hPzE=",
+        "sha256-UuIZSlW/FCxZcTgUeE3jiEgizH4OtyiwYThi14/vXSg=",
+        "sha256-kmqLZ1xcEzPQjC2FVmw2KIbg5CvFXjdAmtZWRhLNLi8="
       ],
       "inlineStyleCount": 4,
       "inlineStyleHashes": [
@@ -1392,14 +1392,14 @@
         "sha256-wqktoZy7K95t7oIakAliRvAPDsewHzTjKAfDRB4Hbuk="
       ],
       "file": "fa/intelligence/index.html",
-      "htmlSha256": "47351f1f994cf1bba61a90ddb22a12288780e3d145a82fdc4071a02f082ae2d5",
+      "htmlSha256": "ab6b4f2db8a116c0a01394da181304c308e3446bb7f4a1cf646539fb1c6e4da8",
       "inlineScriptCount": 5,
       "inlineScriptHashes": [
-        "sha256-9cKjK49ENO2NLJdBQ/7kpcn+eVv0qyoRRQ8zyEHesjM=",
-        "sha256-BPo9AzCPtTVwrKrB1VZCiwWkWKUGtU+KtsQk2Ty8Xq4=",
-        "sha256-NHDdCERed21NHa6O3QwheU9yDX8/H7D+qrbmzjxk/1s=",
-        "sha256-VVSQj8uRcSoK3TViPfAjMxzXKy/AftAJIr3gt3bG4Pg=",
-        "sha256-WpIo/c0C5/v4qMYhd7QzDU0LP8RY/KI1s/L5gF12Dfc="
+        "sha256-+l2U6zuGyZZmc6YqWHsm0/FURGoHZ1kJhHZtGk1hPzE=",
+        "sha256-KmC7YFAPFonigtsAAIJrQiq0RII70OTENEpZ9pqucc0=",
+        "sha256-UuIZSlW/FCxZcTgUeE3jiEgizH4OtyiwYThi14/vXSg=",
+        "sha256-xSEyx/161nD2KvticBlCtHrDr6b5XcxAxDE/+kDSRE0=",
+        "sha256-zN5EWM1bdI/ckXurdX75gi8WmX3oS4EhSRf38TRnlsw="
       ],
       "inlineStyleCount": 7,
       "inlineStyleHashes": [
@@ -1461,12 +1461,12 @@
       "eventHandlerCount": 0,
       "eventHandlerHashes": [],
       "file": "fa/login/index.html",
-      "htmlSha256": "be66e015275778decae9ac36171accf9f40b8b1b4b968db32b6851feb7fb4d0d",
+      "htmlSha256": "7025306b3968446d7292107fe9ede2f0e5a53421d2732075315100f78a1188af",
       "inlineScriptCount": 3,
       "inlineScriptHashes": [
-        "sha256-2Afb8O4Mf5Qkqpfcr+3ka5U1K86ZwbXDJIGpStBRYrk=",
-        "sha256-9cKjK49ENO2NLJdBQ/7kpcn+eVv0qyoRRQ8zyEHesjM=",
-        "sha256-VVSQj8uRcSoK3TViPfAjMxzXKy/AftAJIr3gt3bG4Pg="
+        "sha256-+l2U6zuGyZZmc6YqWHsm0/FURGoHZ1kJhHZtGk1hPzE=",
+        "sha256-EZ/Urd3dOCqgqqAJfGh9I1/CZw5DboIG0bwcN5ZJAhE=",
+        "sha256-UuIZSlW/FCxZcTgUeE3jiEgizH4OtyiwYThi14/vXSg="
       ],
       "inlineStyleCount": 4,
       "inlineStyleHashes": [
@@ -1491,13 +1491,13 @@
         "sha256-V/addRRUItZ6Hh4QTsUgihrxpszlRVTZBBCdeP43jeA="
       ],
       "file": "fa/markets/index.html",
-      "htmlSha256": "80c77d3453671fe32ba79c3f1cbc35976f3b6f41d57732f287f32113482f4148",
+      "htmlSha256": "c9e9bbd0e99edcda3dccfe9add7d63cb7156bb848d33b0b2c0901b02881ed689",
       "inlineScriptCount": 4,
       "inlineScriptHashes": [
-        "sha256-3P3heGI/XX1DguQD0oe5881ErY6c5wSNj5y70eKKrHA=",
-        "sha256-9cKjK49ENO2NLJdBQ/7kpcn+eVv0qyoRRQ8zyEHesjM=",
-        "sha256-BPo9AzCPtTVwrKrB1VZCiwWkWKUGtU+KtsQk2Ty8Xq4=",
-        "sha256-VVSQj8uRcSoK3TViPfAjMxzXKy/AftAJIr3gt3bG4Pg="
+        "sha256-+l2U6zuGyZZmc6YqWHsm0/FURGoHZ1kJhHZtGk1hPzE=",
+        "sha256-6heAHXQQHDApGo+B03i6oTB5x9RmqUEqprthZLEhzr8=",
+        "sha256-UuIZSlW/FCxZcTgUeE3jiEgizH4OtyiwYThi14/vXSg=",
+        "sha256-xSEyx/161nD2KvticBlCtHrDr6b5XcxAxDE/+kDSRE0="
       ],
       "inlineStyleCount": 4,
       "inlineStyleHashes": [
@@ -1534,13 +1534,13 @@
         "sha256-V/addRRUItZ6Hh4QTsUgihrxpszlRVTZBBCdeP43jeA="
       ],
       "file": "fa/news/index.html",
-      "htmlSha256": "1806cef2049b85399f6b2d2c6c5d1b93f1b51189960eaa17e32a07142cd21d7a",
+      "htmlSha256": "f35c428ca4c91e1b7d3685ba2046a87f07c2024859b532dd11cbb4b30f5defef",
       "inlineScriptCount": 4,
       "inlineScriptHashes": [
-        "sha256-3P3heGI/XX1DguQD0oe5881ErY6c5wSNj5y70eKKrHA=",
-        "sha256-9cKjK49ENO2NLJdBQ/7kpcn+eVv0qyoRRQ8zyEHesjM=",
-        "sha256-BPo9AzCPtTVwrKrB1VZCiwWkWKUGtU+KtsQk2Ty8Xq4=",
-        "sha256-VVSQj8uRcSoK3TViPfAjMxzXKy/AftAJIr3gt3bG4Pg="
+        "sha256-+l2U6zuGyZZmc6YqWHsm0/FURGoHZ1kJhHZtGk1hPzE=",
+        "sha256-6heAHXQQHDApGo+B03i6oTB5x9RmqUEqprthZLEhzr8=",
+        "sha256-UuIZSlW/FCxZcTgUeE3jiEgizH4OtyiwYThi14/vXSg=",
+        "sha256-xSEyx/161nD2KvticBlCtHrDr6b5XcxAxDE/+kDSRE0="
       ],
       "inlineStyleCount": 4,
       "inlineStyleHashes": [
@@ -1580,13 +1580,13 @@
         "sha256-V/addRRUItZ6Hh4QTsUgihrxpszlRVTZBBCdeP43jeA="
       ],
       "file": "fa/performance/index.html",
-      "htmlSha256": "c9d14deb12379aa1fec1be601f4e5f0c08ed01dc984587b3655ee85aea6ea842",
+      "htmlSha256": "254248fcd67142ef6cbdd6cfd7a3ec6fe9b8906c3cb52bbee2c3603b18d5b638",
       "inlineScriptCount": 4,
       "inlineScriptHashes": [
-        "sha256-3P3heGI/XX1DguQD0oe5881ErY6c5wSNj5y70eKKrHA=",
-        "sha256-9cKjK49ENO2NLJdBQ/7kpcn+eVv0qyoRRQ8zyEHesjM=",
-        "sha256-BPo9AzCPtTVwrKrB1VZCiwWkWKUGtU+KtsQk2Ty8Xq4=",
-        "sha256-VVSQj8uRcSoK3TViPfAjMxzXKy/AftAJIr3gt3bG4Pg="
+        "sha256-+l2U6zuGyZZmc6YqWHsm0/FURGoHZ1kJhHZtGk1hPzE=",
+        "sha256-6heAHXQQHDApGo+B03i6oTB5x9RmqUEqprthZLEhzr8=",
+        "sha256-UuIZSlW/FCxZcTgUeE3jiEgizH4OtyiwYThi14/vXSg=",
+        "sha256-xSEyx/161nD2KvticBlCtHrDr6b5XcxAxDE/+kDSRE0="
       ],
       "inlineStyleCount": 4,
       "inlineStyleHashes": [
@@ -1622,14 +1622,14 @@
       "eventHandlerCount": 0,
       "eventHandlerHashes": [],
       "file": "fa/privacy/index.html",
-      "htmlSha256": "c0fee886d6af8e5168b9a72de410466acb1c21a1768152073d96d9aec8717dd6",
+      "htmlSha256": "65eff06a87ca9d106f961dea5bfafed7af74ed69b178cebc17e155f447e15a58",
       "inlineScriptCount": 1,
       "inlineScriptHashes": [
         "sha256-GJlMVDHsPsshPenigmT5jJQmeZUxG08wQ3bcD8wHLD8="
       ],
       "inlineStyleCount": 1,
       "inlineStyleHashes": [
-        "sha256-wS/YR3my4/N5dIkzICIOpvxLIyijrFp+NANMTMCBC0A="
+        "sha256-dkDiYD7A/sVGRAvOJinkXdmDjj/isHxcHZv94teu1mo="
       ],
       "styleAttributeCount": 0,
       "styleAttributeHashes": []
@@ -1640,14 +1640,14 @@
         "sha256-V/addRRUItZ6Hh4QTsUgihrxpszlRVTZBBCdeP43jeA="
       ],
       "file": "fa/profile/index.html",
-      "htmlSha256": "a8db430645f6221cbf90ea9e331b2df4dd0911d8bd575cf42ad59b7b88324e9e",
+      "htmlSha256": "b406f68ea100e00e21c6a449cf3cb10872e17766918f68cc79a08f411cea14f6",
       "inlineScriptCount": 5,
       "inlineScriptHashes": [
-        "sha256-9cKjK49ENO2NLJdBQ/7kpcn+eVv0qyoRRQ8zyEHesjM=",
-        "sha256-BPo9AzCPtTVwrKrB1VZCiwWkWKUGtU+KtsQk2Ty8Xq4=",
-        "sha256-VVSQj8uRcSoK3TViPfAjMxzXKy/AftAJIr3gt3bG4Pg=",
-        "sha256-WpIo/c0C5/v4qMYhd7QzDU0LP8RY/KI1s/L5gF12Dfc=",
-        "sha256-iJbHgbhiXohE1UDtnjhbh8a+KrYU6brYtRtCAcZjTx0="
+        "sha256-+l2U6zuGyZZmc6YqWHsm0/FURGoHZ1kJhHZtGk1hPzE=",
+        "sha256-UuIZSlW/FCxZcTgUeE3jiEgizH4OtyiwYThi14/vXSg=",
+        "sha256-gfEf3ugbZhntQ7jsMmFoUFfqR2uKFGOtFfkRCeA1U9U=",
+        "sha256-xSEyx/161nD2KvticBlCtHrDr6b5XcxAxDE/+kDSRE0=",
+        "sha256-zN5EWM1bdI/ckXurdX75gi8WmX3oS4EhSRf38TRnlsw="
       ],
       "inlineStyleCount": 8,
       "inlineStyleHashes": [
@@ -1679,12 +1679,12 @@
       "eventHandlerCount": 0,
       "eventHandlerHashes": [],
       "file": "fa/register/index.html",
-      "htmlSha256": "e9256b749bc2e9935401f1eb535f14ad2a3938dce277636b7284297189f31db1",
+      "htmlSha256": "ca671821739b0fe014cb103a6eac767cf272da97baebc9209d956f30baad2824",
       "inlineScriptCount": 3,
       "inlineScriptHashes": [
-        "sha256-9cKjK49ENO2NLJdBQ/7kpcn+eVv0qyoRRQ8zyEHesjM=",
-        "sha256-VVSQj8uRcSoK3TViPfAjMxzXKy/AftAJIr3gt3bG4Pg=",
-        "sha256-bfRK1bikaE117/WrnV3Th2oM3vUMwdl0drnbB8yUSSw="
+        "sha256-+l2U6zuGyZZmc6YqWHsm0/FURGoHZ1kJhHZtGk1hPzE=",
+        "sha256-UuIZSlW/FCxZcTgUeE3jiEgizH4OtyiwYThi14/vXSg=",
+        "sha256-kwCHgLbS+5HcGnW+ZWeVIo3Wqs07XvVtr9BjI1Hsq58="
       ],
       "inlineStyleCount": 4,
       "inlineStyleHashes": [
@@ -1709,10 +1709,10 @@
       "eventHandlerCount": 0,
       "eventHandlerHashes": [],
       "file": "fa/reset-password/index.html",
-      "htmlSha256": "a4af229c1e76de27660c15475b805856c67de3bb9375144fd81f77a5adee8473",
+      "htmlSha256": "0dc9ff5c77b25c280c4e78ab44c4051f81de51dff548501fc9718c4a5382e21a",
       "inlineScriptCount": 1,
       "inlineScriptHashes": [
-        "sha256-p2V5ziUJfM/obr40BTkI6uuitKkTlnS1jFTlG1e9odk="
+        "sha256-Z1HsAe3R0agyAkLqs5GzZrUfgMbScC4fnBEe6L5rxSI="
       ],
       "inlineStyleCount": 1,
       "inlineStyleHashes": [
@@ -1731,14 +1731,14 @@
         "sha256-xj5ye+wz4Qn/u5rzmD4hIjnPzs+h4ovCf6lZ4cd/knU="
       ],
       "file": "fa/support/index.html",
-      "htmlSha256": "692abe5ec8dc7af9ea41d633b784a74465ae8c0b8f3330fd1ff5d7d3a823ded2",
+      "htmlSha256": "4eff711ee498cf4623983cc198952d0b965675f37a1c7d9e05872667bb8990a2",
       "inlineScriptCount": 5,
       "inlineScriptHashes": [
-        "sha256-3P3heGI/XX1DguQD0oe5881ErY6c5wSNj5y70eKKrHA=",
-        "sha256-9cKjK49ENO2NLJdBQ/7kpcn+eVv0qyoRRQ8zyEHesjM=",
-        "sha256-BPo9AzCPtTVwrKrB1VZCiwWkWKUGtU+KtsQk2Ty8Xq4=",
-        "sha256-VVSQj8uRcSoK3TViPfAjMxzXKy/AftAJIr3gt3bG4Pg=",
-        "sha256-aTF4qLXt5/HlidE+dWL7q/Ta53aYK5bNDA7+dqoNhsQ="
+        "sha256-+l2U6zuGyZZmc6YqWHsm0/FURGoHZ1kJhHZtGk1hPzE=",
+        "sha256-6heAHXQQHDApGo+B03i6oTB5x9RmqUEqprthZLEhzr8=",
+        "sha256-UuIZSlW/FCxZcTgUeE3jiEgizH4OtyiwYThi14/vXSg=",
+        "sha256-fyc4T9M0O3hY/Hy2Ngq2PRp5VPkinooiY6FBwlE0nJ4=",
+        "sha256-xSEyx/161nD2KvticBlCtHrDr6b5XcxAxDE/+kDSRE0="
       ],
       "inlineStyleCount": 4,
       "inlineStyleHashes": [
@@ -1788,10 +1788,10 @@
       "eventHandlerCount": 0,
       "eventHandlerHashes": [],
       "file": "fa/terms/index.html",
-      "htmlSha256": "21066aba4e2811b3ff711ae5718a9c594a2f3900d8d85d4199777d7a1d6d17f9",
+      "htmlSha256": "b21736684a4fb7ea71c1d7a38d6d5bd1e9d15da0795d0e4fa27fc64baa50003b",
       "inlineScriptCount": 1,
       "inlineScriptHashes": [
-        "sha256-Jk/zbTaRoGzZeN8/D0uuZVrgBGEH7v0pERRnIyRQLwI="
+        "sha256-TXj/5kTi8WqWHkCalp83Or3i5SOGMpDDvhK9hu05jyQ="
       ],
       "inlineStyleCount": 1,
       "inlineStyleHashes": [
@@ -1806,13 +1806,13 @@
         "sha256-V/addRRUItZ6Hh4QTsUgihrxpszlRVTZBBCdeP43jeA="
       ],
       "file": "fa/trades/index.html",
-      "htmlSha256": "8352bb4d52aaa0a05a63a5114af18b6308af50a9532a013147206f40b67c0b72",
+      "htmlSha256": "1e64f48f73a95b2414a0fd9f769274d473d9ba7e9b61c01a1fdeb5e9702c581b",
       "inlineScriptCount": 4,
       "inlineScriptHashes": [
-        "sha256-3P3heGI/XX1DguQD0oe5881ErY6c5wSNj5y70eKKrHA=",
-        "sha256-9cKjK49ENO2NLJdBQ/7kpcn+eVv0qyoRRQ8zyEHesjM=",
-        "sha256-VVSQj8uRcSoK3TViPfAjMxzXKy/AftAJIr3gt3bG4Pg=",
-        "sha256-pnLFmhmWNQgJCRZHp5KcZVuoCWI4M754NqOfhG2Y76U="
+        "sha256-+l2U6zuGyZZmc6YqWHsm0/FURGoHZ1kJhHZtGk1hPzE=",
+        "sha256-5TTS6qrRAuVftkeulX78SeqSlFg3mBactvUqOASj0NI=",
+        "sha256-6heAHXQQHDApGo+B03i6oTB5x9RmqUEqprthZLEhzr8=",
+        "sha256-UuIZSlW/FCxZcTgUeE3jiEgizH4OtyiwYThi14/vXSg="
       ],
       "inlineStyleCount": 4,
       "inlineStyleHashes": [
@@ -1841,15 +1841,15 @@
         "sha256-V/addRRUItZ6Hh4QTsUgihrxpszlRVTZBBCdeP43jeA="
       ],
       "file": "fa/trades/new/index.html",
-      "htmlSha256": "6fbd303aeefc38567bfddf590942aa2e6acf46049b624a5218215221f04d2ce2",
+      "htmlSha256": "c71051599fd86a1c8e8d2a531c4a661d33af493211f7e30f7a6b66179310de06",
       "inlineScriptCount": 6,
       "inlineScriptHashes": [
-        "sha256-1poHJeS5OXUbnszstlpAVSL2MCUCizVPO6npTCn2iaU=",
-        "sha256-9cKjK49ENO2NLJdBQ/7kpcn+eVv0qyoRRQ8zyEHesjM=",
-        "sha256-BPo9AzCPtTVwrKrB1VZCiwWkWKUGtU+KtsQk2Ty8Xq4=",
-        "sha256-VVSQj8uRcSoK3TViPfAjMxzXKy/AftAJIr3gt3bG4Pg=",
-        "sha256-WpIo/c0C5/v4qMYhd7QzDU0LP8RY/KI1s/L5gF12Dfc=",
-        "sha256-c0nqQXVuhRwatcsdl3ruZ6Je+lLrjgZkukG5RpgXnVQ="
+        "sha256-+l2U6zuGyZZmc6YqWHsm0/FURGoHZ1kJhHZtGk1hPzE=",
+        "sha256-UuIZSlW/FCxZcTgUeE3jiEgizH4OtyiwYThi14/vXSg=",
+        "sha256-h6NQ85gw6an6zAQ3+DZc4t0rlyOvWSUEVYRqFQYOQbg=",
+        "sha256-tOhRkw51R8whrA5ZP2yEqBIsPwcUy5DI3iqNPZbhI/c=",
+        "sha256-xSEyx/161nD2KvticBlCtHrDr6b5XcxAxDE/+kDSRE0=",
+        "sha256-zN5EWM1bdI/ckXurdX75gi8WmX3oS4EhSRf38TRnlsw="
       ],
       "inlineStyleCount": 6,
       "inlineStyleHashes": [
@@ -1884,10 +1884,10 @@
       "eventHandlerCount": 0,
       "eventHandlerHashes": [],
       "file": "fa/verify-email/index.html",
-      "htmlSha256": "359167a43271f22528ef6d34ff8e0363d8dfd9647c6e9fe4f8a784c2e86fdd34",
+      "htmlSha256": "e435a69b1ad24ab33a740a935d7de240ae80a13d0e09a4cb8dd36c3882ebd410",
       "inlineScriptCount": 1,
       "inlineScriptHashes": [
-        "sha256-OTqS/uC9bC7aN9kM8o6TbiFr0CLLz/hodKfMZ4VEkfs="
+        "sha256-td4fnsMRbvlFEZywiSRRCJ+xWvOBilEBvhqrUsumH3Q="
       ],
       "inlineStyleCount": 1,
       "inlineStyleHashes": [
@@ -1904,13 +1904,13 @@
         "sha256-V/addRRUItZ6Hh4QTsUgihrxpszlRVTZBBCdeP43jeA="
       ],
       "file": "fa/wallet/index.html",
-      "htmlSha256": "3c42b1bbfc199afdff5224ba8540017d607fbc0274e7c682eb9dbdec472d3162",
+      "htmlSha256": "2393ea3ddc8fc3dcfbe336ef41e1b080653f98c14165d194a701ed6954e9fdb8",
       "inlineScriptCount": 4,
       "inlineScriptHashes": [
-        "sha256-3P3heGI/XX1DguQD0oe5881ErY6c5wSNj5y70eKKrHA=",
-        "sha256-9cKjK49ENO2NLJdBQ/7kpcn+eVv0qyoRRQ8zyEHesjM=",
-        "sha256-BPo9AzCPtTVwrKrB1VZCiwWkWKUGtU+KtsQk2Ty8Xq4=",
-        "sha256-VVSQj8uRcSoK3TViPfAjMxzXKy/AftAJIr3gt3bG4Pg="
+        "sha256-+l2U6zuGyZZmc6YqWHsm0/FURGoHZ1kJhHZtGk1hPzE=",
+        "sha256-6heAHXQQHDApGo+B03i6oTB5x9RmqUEqprthZLEhzr8=",
+        "sha256-UuIZSlW/FCxZcTgUeE3jiEgizH4OtyiwYThi14/vXSg=",
+        "sha256-xSEyx/161nD2KvticBlCtHrDr6b5XcxAxDE/+kDSRE0="
       ],
       "inlineStyleCount": 4,
       "inlineStyleHashes": [
@@ -1945,5 +1945,5 @@
       ]
     }
   },
-  "sourceDigest": "5f2c033cf37faf9767cc68e685d2fd92ba5d0bf048190d76d0a5ee831781cf2c"
+  "sourceDigest": "c00aa5e49a9ea04014a81432784f90f002486fa9ce80ce647ffbe248632e5738"
 }

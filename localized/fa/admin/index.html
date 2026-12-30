@@ -10,7 +10,7 @@
 <script defer="" src="/public/assets/velora-admin-system.js?v=2026.08.30.2"></script>
 <script>
 
-window.VeloraAdminAIKeys = {
+window.TiraltaAdminAIKeys = {
   'addProvider': 'admin.ai.addProvider',
   'auto': 'admin.ai.auto',
   'available': 'admin.ai.available',
@@ -109,7 +109,7 @@ window.VeloraAdminAIKeys = {
  };
 
 
-window.VeloraAdminIntegrationKeys = {
+window.TiraltaAdminIntegrationKeys = {
   'title': 'admin.integrations.title',
   'subtitle': 'admin.integrations.subtitle',
   'refresh': 'admin.integrations.refresh',
@@ -140,7 +140,7 @@ window.VeloraAdminIntegrationKeys = {
   'source': 'admin.integrations.source',
   'sourceAdmin': 'admin.integrations.source.admin',
   'sourceEnv': 'admin.integrations.source.env',
-  'sourceVeloraEnv': 'admin.integrations.source.veloraEnv',
+  'sourceTiraltaEnv': 'admin.integrations.source.veloraEnv',
   'sourceUnset': 'admin.integrations.source.unset',
   'lastVerified': 'admin.integrations.lastVerified',
   'host': 'admin.integrations.host',
@@ -148,7 +148,7 @@ window.VeloraAdminIntegrationKeys = {
   'cleared': 'admin.integrations.cleared',
   'noPermissions': 'admin.integrations.noPermissions',
 };
-window.VeloraAdminSecurityKeys = {
+window.TiraltaAdminSecurityKeys = {
   'title': 'admin.security.title',
   'subtitle': 'admin.security.subtitle',
   'currentRole': 'admin.security.currentRole',
@@ -168,7 +168,7 @@ window.VeloraAdminSecurityKeys = {
   'role.user': 'admin.role.user'
  };
 
-window.VeloraAdminSystemKeys = {
+window.TiraltaAdminSystemKeys = {
   'title': 'admin.system.title',
   'subtitle': 'admin.system.subtitle',
   'refresh': 'admin.system.refresh',
@@ -221,7 +221,7 @@ window.VeloraAdminSystemKeys = {
   'logs.loading': 'admin.logs.loading',
  };
 
-window.VeloraAdminUserKeys = {
+window.TiraltaAdminUserKeys = {
   'title': 'admin.user360.title',
   'back': 'admin.user360.back',
   'loading': 'admin.user360.loading',
@@ -304,7 +304,7 @@ window.VeloraAdminUserKeys = {
   };
 
 
-window.VeloraAdminFlagKeys = {
+window.TiraltaAdminFlagKeys = {
   'title': 'admin.flags.title',
   'subtitle': 'admin.flags.subtitle',
   'refresh': 'admin.flags.refresh',
@@ -341,7 +341,7 @@ window.VeloraAdminFlagKeys = {
 };
 
 
-window.VeloraAdminBillingKeys = {
+window.TiraltaAdminBillingKeys = {
   'title': 'admin.billing.title',
   'subtitle': 'admin.billing.subtitle',
   'refresh': 'admin.billing.refresh',
@@ -381,7 +381,7 @@ window.VeloraAdminBillingKeys = {
 };
 
 
-window.VeloraAdminAnalyticsKeys = {
+window.TiraltaAdminAnalyticsKeys = {
   'title': 'admin.analytics.title',
   'subtitle': 'admin.analytics.subtitle',
   'refresh': 'admin.analytics.refresh',
@@ -455,7 +455,7 @@ window.VeloraAdminAnalyticsKeys = {
 </script><script defer="" src="/public/assets/velora-dynamic-content.js?v=2026.08.30.2"></script>
 <meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0" name="viewport"/>
 <meta content="#060A14" name="theme-color"/>
-<title data-i18n="pages.admin.admin.panel.velora.ad0880f5">پنل مدیریت | VELORA</title>
+<title data-i18n="pages.admin.admin.panel.velora.ad0880f5">پنل مدیریت | TIRALTA</title>
 <link href="/favicon-32.png" rel="icon" sizes="32x32" type="image/png"/>
 <style>
   
@@ -848,8 +848,8 @@ window.VeloraAdminAnalyticsKeys = {
 </style>
 <script>
 function toggleMobileSidebar() {
-  var s = document.getElementById('veloraSidebar');
-  var o = document.getElementById('veloraSidebarOverlay');
+  var s = document.getElementById('tiraltaSidebar');
+  var o = document.getElementById('tiraltaSidebarOverlay');
   if (!s || !o) return;
   s.classList.toggle('drawer-open');
   o.classList.toggle('open');
@@ -857,14 +857,14 @@ function toggleMobileSidebar() {
 </script>
 <script data-velora-user-sync="1">
 (function(){
-  function syncVeloraUser() {
+  function syncTiraltaUser() {
     try {
-      var u = window.VeloraData ? VeloraData.getUser() : null;
+      var u = window.TiraltaData ? TiraltaData.getUser() : null;
       if (!u || !u.fullName || u.email === 'ali.rezaei@velora.app') {
         
         u = null;
       }
-      var name = (u && u.fullName) ? u.fullName : VeloraLocale.t('common.user');
+      var name = (u && u.fullName) ? u.fullName : TiraltaLocale.t('common.user');
       var email = (u && u.email) ? u.email : '';
       var av = name.trim().charAt(0) || 'V';
 
@@ -881,7 +881,7 @@ function toggleMobileSidebar() {
       if (elEmail) elEmail.textContent = email;
 
       var elGreet = document.getElementById('greetName');
-      if (elGreet) elGreet.textContent = name.split(' ')[0] || VeloraLocale.t('common.trader');
+      if (elGreet) elGreet.textContent = name.split(' ')[0] || TiraltaLocale.t('common.trader');
 
       var elPName = document.getElementById('pName');
       if (elPName) elPName.textContent = name;
@@ -890,10 +890,10 @@ function toggleMobileSidebar() {
       if (elPMail) elPMail.textContent = email;
     } catch(e) {}
   }
-  if (window.VeloraLocale && VeloraLocale.ready) {
-    VeloraLocale.ready.then(syncVeloraUser).catch(function () {});
-    document.addEventListener('velora:locale-change', syncVeloraUser);
-    window.addEventListener('velora:session', syncVeloraUser);
+  if (window.TiraltaLocale && TiraltaLocale.ready) {
+    TiraltaLocale.ready.then(syncTiraltaUser).catch(function () {});
+    document.addEventListener('velora:locale-change', syncTiraltaUser);
+    window.addEventListener('velora:session', syncTiraltaUser);
   }
 })();
 </script>
@@ -1170,8 +1170,8 @@ function toggleMobileSidebar() {
 <body>
 <div class="bgfx"></div>
 <div class="shell">
-<aside class="sidebar" id="veloraSidebar">
-<div class="sb-logo"><img alt="V" src="/velora-logo.svg"/><span data-i18n="common.velora.2e043621">VELORA</span></div>
+<aside class="sidebar" id="tiraltaSidebar">
+<div class="sb-logo"><img alt="V" src="/velora-logo.svg"/><span data-i18n="common.velora.2e043621">TIRALTA</span></div>
 <nav class="sb-nav">
 <a class="sb-item" href="/dashboard/index.html"><i class="ico">⌂</i><span data-i18n="common.dashboard.2aea7aaf">داشبورد</span></a>
 <a class="sb-item" href="/markets/index.html"><i class="ico">⌁</i><span data-i18n="common.markets.9f1cdf65">بازارها</span></a>
@@ -1198,7 +1198,7 @@ function toggleMobileSidebar() {
 </button>
 </div>
 </aside>
-<div class="sidebar-overlay" id="veloraSidebarOverlay" onclick="toggleMobileSidebar()"></div>
+<div class="sidebar-overlay" id="tiraltaSidebarOverlay" onclick="toggleMobileSidebar()"></div>
 <main class="main">
 <div class="velora-top-nav-bar">
 <div class="velora-nav-left">
@@ -1571,12 +1571,12 @@ function toggleMobileSidebar() {
   
   
   
-  if (window.VeloraLocale && VeloraLocale.loadFeatures) {
-    VeloraLocale.loadFeatures(['admin']).catch(function(){});
+  if (window.TiraltaLocale && TiraltaLocale.loadFeatures) {
+    TiraltaLocale.loadFeatures(['admin']).catch(function(){});
   }
   document.addEventListener('DOMContentLoaded', function () {
-    if (!window.VeloraData) { window.location.replace('/login'); return; }
-    VeloraData.ready().then(function (user) {
+    if (!window.TiraltaData) { window.location.replace('/login'); return; }
+    TiraltaData.ready().then(function (user) {
       if (!user) { window.location.replace('/login'); return; }
       
       
@@ -1593,10 +1593,10 @@ function toggleMobileSidebar() {
   function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
   function showErr(msg){$('errText').textContent=msg;$('errBox').classList.add('show');}
   function hideErr(){$('errBox').classList.remove('show');}
-  var t=VeloraLocale.t;
-  var number=VeloraLocale.number;
+  var t=TiraltaLocale.t;
+  var number=TiraltaLocale.number;
 
-  async function api(path, opts) { return VeloraData.request(path, opts || {}); }
+  async function api(path, opts) { return TiraltaData.request(path, opts || {}); }
 
   
   var AV_COLORS = [
@@ -1612,7 +1612,7 @@ function toggleMobileSidebar() {
   function avColor(s){var h=0;for(var i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))>>>0;return AV_COLORS[h%AV_COLORS.length];}
 
   
-  try{var u=window.VeloraData ? VeloraData.getUser() : null;if(u&&u.fullName){if($('userAv')) $('userAv').textContent =u.fullName.charAt(0);if($('mUserAv')) $('mUserAv').textContent =u.fullName.charAt(0);if($('userName')) $('userName').textContent =u.fullName;if($('userEmail')) $('userEmail').textContent =u.email||'';}}catch(e){}
+  try{var u=window.TiraltaData ? TiraltaData.getUser() : null;if(u&&u.fullName){if($('userAv')) $('userAv').textContent =u.fullName.charAt(0);if($('mUserAv')) $('mUserAv').textContent =u.fullName.charAt(0);if($('userName')) $('userName').textContent =u.fullName;if($('userEmail')) $('userEmail').textContent =u.email||'';}}catch(e){}
 
   var allUsers = [];
   var state = { filter:'all', q:'', page:1, per:8 };
@@ -1762,7 +1762,7 @@ function toggleMobileSidebar() {
       var subTxt=subLabel(u.subscriptionStatus);
       var stCls=u.status==='active'?'active':'suspended';
       var stTxt=t(u.status==='active'?'status.active':'admin.status.suspended');
-      var created=VeloraLocale.date(u.createdAt);
+      var created=TiraltaLocale.date(u.createdAt);
       return '<tr data-u360id="'+u.id+'">'
         +'<td><div class="u-cell"><span class="u-av" style="background:'+avColor(u.email||name)+'">'+esc(av)+'</span><div><div class="u-name">'+esc(name)+'</div><div class="u-mail">'+esc(u.email)+'</div></div></div></td>'
         +'<td><span class="role '+roleCls(u.role)+'">'+esc(roleTxt)+'</span></td>'
@@ -1814,12 +1814,12 @@ function toggleMobileSidebar() {
   
   
   
-  function uK(stem){ return window.VeloraAdminUserKeys && window.VeloraAdminUserKeys[stem] || stem; }
-  function uT(stem, params){ return VeloraLocale.t(uK(stem), params); }
+  function uK(stem){ return window.TiraltaAdminUserKeys && window.TiraltaAdminUserKeys[stem] || stem; }
+  function uT(stem, params){ return TiraltaLocale.t(uK(stem), params); }
   var u360State = { id: 0, tradePage: 1, tradePer: 10 };
   
   
-  function currentUser(){ return (window.VeloraData && VeloraData.getUser) ? VeloraData.getUser() : null; }
+  function currentUser(){ return (window.TiraltaData && TiraltaData.getUser) ? TiraltaData.getUser() : null; }
   function roleFor(){ var u=currentUser(); return (u && u.role) || ''; }
   function selfId(){ var u=currentUser(); return u && u.id ? Number(u.id) : 0; }
   var u360data = null;
@@ -1858,7 +1858,7 @@ function toggleMobileSidebar() {
   function loadUserBilling(){
     var b=$('u360Billing'); if(!b) return;
     b.innerHTML='<div class="u360-empty">'+uT('loading')+'</div>';
-    VeloraData.request('/api/v1/admin/billing/users/'+u360State.id).then(function(d){
+    TiraltaData.request('/api/v1/admin/billing/users/'+u360State.id).then(function(d){
       var data=(d&&d.data)?d.data:d;
       b.innerHTML = billingHtml(data);
     }).catch(function(e){ b.innerHTML='<div class="u360-empty">'+uT('error')+'</div>'; });
@@ -1871,8 +1871,8 @@ function toggleMobileSidebar() {
     var html='';
     html+='<div class="kv"><small>'+bT('planLbl')+'</small><b>'+esc(bPlanLabel(sub.plan))+'</b></div>'
       +'<div class="kv"><small>'+bT('statusLbl')+'</small><b>'+esc(bStatusLabel(sub.status))+'</b></div>'
-      +'<div class="kv"><small>'+bT('started')+'</small><b>'+esc(sub.startedAt?VeloraLocale.date(sub.startedAt):bT('notConfigured'))+'</b></div>'
-      +'<div class="kv"><small>'+bT('expires')+'</small><b>'+esc(sub.expiresAt?VeloraLocale.date(sub.expiresAt):bT('notConfigured'))+'</b></div>';
+      +'<div class="kv"><small>'+bT('started')+'</small><b>'+esc(sub.startedAt?TiraltaLocale.date(sub.startedAt):bT('notConfigured'))+'</b></div>'
+      +'<div class="kv"><small>'+bT('expires')+'</small><b>'+esc(sub.expiresAt?TiraltaLocale.date(sub.expiresAt):bT('notConfigured'))+'</b></div>';
     html+='<div class="kv"><small>'+bT('provider')+'</small><b class="u360-empty">'+esc(bT('notAuthoritative'))+'</b></div>';
     
     var acct=ents.tradingAccounts||{};
@@ -1888,7 +1888,7 @@ function toggleMobileSidebar() {
     var box=$('u360Identity'), cards=$('u360Cards');
     if(box) box.innerHTML='<div class="u360-loading">'+uT('loading')+'</div>';
     uErrHide();
-    VeloraData.request('/api/v1/admin/users/'+u360State.id).then(function(d){
+    TiraltaData.request('/api/v1/admin/users/'+u360State.id).then(function(d){
       var u=(d&&d.user)?d.user:d; u360data=u;
       box.innerHTML = '<div class="av" style="background:linear-gradient(135deg,#ffb703,#d4af37)">'+esc((u.fullName||'?').charAt(0))+'</div>'
         +'<div class="who"><b>'+esc(u.fullName||'—')+'</b><span>'+esc(u.email||'—')+'</span></div>';
@@ -1900,9 +1900,9 @@ function toggleMobileSidebar() {
         + card(uT('userId'), String(u.id))
         + card(uT('activeSessions'), String(u.activeSessions!=null?u.activeSessions:0))
         + card(uT('knownDevices'), String(u.knownDevices!=null?u.knownDevices:0))
-        + card(uT('lastLoginAt'), esc(u.lastLoginAt?VeloraLocale.date(u.lastLoginAt):uT('notAvailable')))
+        + card(uT('lastLoginAt'), esc(u.lastLoginAt?TiraltaLocale.date(u.lastLoginAt):uT('notAvailable')))
         + card(uT('locale'), esc(u.locale||'fa'))
-        + card(uT('createdAt'), esc(VeloraLocale.date(u.createdAt)));
+        + card(uT('createdAt'), esc(TiraltaLocale.date(u.createdAt)));
       renderActions(u);
     }).catch(function(e){ uErr(uT('error')); });
     function card(lbl, val){ return '<div class="u360-card"><small>'+lbl+'</small>'+val+'</div>'; }
@@ -1942,39 +1942,39 @@ function toggleMobileSidebar() {
   }
   function confirmAndRun(titleKey, msgKey, email, fn){
     var msg = uT(msgKey, { email: email });
-    VeloraDialog.confirm(msg, { title:uT(titleKey), confirm:uT('confirm'), cancel:uT('cancel') }).then(function(yes){ if(yes) fn(); });
+    TiraltaDialog.confirm(msg, { title:uT(titleKey), confirm:uT('confirm'), cancel:uT('cancel') }).then(function(yes){ if(yes) fn(); });
   }
   function applyStatus(u, status){
     confirmAndRun(status==='suspended'?'suspendConfirmTitle':'activateConfirmTitle', status==='suspended'?'suspendConfirmMsg':'activateConfirmMsg', u.email, function(){
-      VeloraData.request('/api/v1/admin/users/'+u.id+'/status', { method:'POST', body:{ status:status } }).then(function(){
+      TiraltaData.request('/api/v1/admin/users/'+u.id+'/status', { method:'POST', body:{ status:status } }).then(function(){
         loadUser360(); uErrHide();
       }).catch(function(e){ uErr(eventMessage(e)); });
     });
   }
   function changeRole(u, role){
     if(role===u.role){ loadUserSummary(); return; }
-    VeloraData.request('/api/v1/admin/users/'+u.id+'/role', { method:'POST', body:{ role:role } }).then(function(){
+    TiraltaData.request('/api/v1/admin/users/'+u.id+'/role', { method:'POST', body:{ role:role } }).then(function(){
       loadUser360(); uErrHide();
     }).catch(function(e){ uErr(eventMessage(e)); });
   }
   function changeSubscription(u, plan){
-    VeloraData.request('/api/v1/admin/users/'+u.id+'/subscription', { method:'POST', body:{ plan:plan, status:u.subscriptionStatus||'none' } }).then(function(){
+    TiraltaData.request('/api/v1/admin/users/'+u.id+'/subscription', { method:'POST', body:{ plan:plan, status:u.subscriptionStatus||'none' } }).then(function(){
       loadUser360(); uErrHide();
     }).catch(function(e){ uErr(eventMessage(e)); });
   }
   function revokeSessions(u){
     confirmAndRun('revokeConfirmTitle','revokeConfirmMsg','', function(){
-      VeloraData.request('/api/v1/admin/users/'+u.id+'/revoke-sessions', { method:'POST' }).then(function(){
+      TiraltaData.request('/api/v1/admin/users/'+u.id+'/revoke-sessions', { method:'POST' }).then(function(){
         loadUser360(); uErrHide();
       }).catch(function(e){ uErr(eventMessage(e)); });
     });
   }
-  function eventMessage(e){ return (e && e.messageKey) ? VeloraLocale.errorMessage(e, 'admin.loadFailed') : (e && e.message) || uT('actionFailed'); }
+  function eventMessage(e){ return (e && e.messageKey) ? TiraltaLocale.errorMessage(e, 'admin.loadFailed') : (e && e.message) || uT('actionFailed'); }
 
   function loadAccounts(){
     var b=$('u360Accounts'); if(!b) return;
     b.innerHTML='<div class="u360-loading">'+uT('loading')+'</div>';
-    VeloraData.request('/api/v1/admin/users/'+u360State.id+'/accounts').then(function(d){
+    TiraltaData.request('/api/v1/admin/users/'+u360State.id+'/accounts').then(function(d){
       var list=(d&&d.accounts)||[];
       if(!list.length){ uShow(b, '<div class="u360-empty">'+uT('accountsEmpty')+'</div>'); return; }
       b.innerHTML = '<div class="table-wrap"><table class="u360-trades"><thead><tr>'
@@ -1982,7 +1982,7 @@ function toggleMobileSidebar() {
         +'</tr></thead><tbody>'
         + list.map(function(a){ return '<tr><td>'+esc(a.account||'—')+'</td><td>'+esc(a.broker||'—')+'</td><td>'+esc(a.platform||'—')+'</td>'
           +'<td><span class="st '+((a.syncStatus==='CONNECTED')?'active':'suspended')+'"><span class="dot"></span>'+esc(a.syncStatus||'—')+'</span></td>'
-          +'<td>'+esc(a.lastSyncedAt?VeloraLocale.date(a.lastSyncedAt):uT('notAvailable'))+'</td></tr>'; }).join('')
+          +'<td>'+esc(a.lastSyncedAt?TiraltaLocale.date(a.lastSyncedAt):uT('notAvailable'))+'</td></tr>'; }).join('')
         +'</tbody></table></div>';
     }).catch(function(e){ uShow(b, '<div class="u360-empty">'+uT('error')+'</div>'); });
   }
@@ -1991,7 +1991,7 @@ function toggleMobileSidebar() {
     u360State.tradePage = page||1;
     var body=$('u360TradeBody'), pager=$('u360TradePager'); if(!body) return;
     body.innerHTML='<tr><td colspan="7" class="u360-empty">'+uT('loading')+'</td></tr>';
-    VeloraData.request('/api/v1/admin/users/'+u360State.id+'/trades?page='+u360State.tradePage+'&per_page=10').then(function(d){
+    TiraltaData.request('/api/v1/admin/users/'+u360State.id+'/trades?page='+u360State.tradePage+'&per_page=10').then(function(d){
       var items=(d&&d.items)||[], total=(d&&d.total)||0;
       if(!items.length){ body.innerHTML='<tr><td colspan="7" class="u360-empty">'+uT('tradesEmpty')+'</td></tr>'; if(pager) pager.innerHTML=''; return; }
       body.innerHTML = items.map(function(t2){
@@ -2000,7 +2000,7 @@ function toggleMobileSidebar() {
         return '<tr><td>'+esc(t2.symbol||'—')+'</td><td>'+esc(t2.direction||'—')+'</td><td>'+number(t2.volume||0)+'</td>'
           +'<td>'+number(t2.entry_price||0)+'</td><td>'+number(t2.exit_price||0)+'</td>'
           +'<td style="color:var(--'+cls+')">'+pnl+'</td>'
-          +'<td>'+esc(t2.open_time?VeloraLocale.date(t2.open_time):'—')+'</td></tr>';
+          +'<td>'+esc(t2.open_time?TiraltaLocale.date(t2.open_time):'—')+'</td></tr>';
       }).join('');
       renderPager(pager, total, 10, u360State.tradePage, loadTrades);
     }).catch(function(e){ body.innerHTML='<tr><td colspan="7" class="u360-empty">'+uT('error')+'</td></tr>'; });
@@ -2030,13 +2030,13 @@ function toggleMobileSidebar() {
   function loadActivity(){
     var b=$('u360ActivityBody'); if(!b) return;
     b.innerHTML='<tr><td colspan="5" class="u360-empty">'+uT('loading')+'</td></tr>';
-    VeloraData.request('/api/v1/admin/users/'+u360State.id+'/activity').then(function(d){
+    TiraltaData.request('/api/v1/admin/users/'+u360State.id+'/activity').then(function(d){
       var items=(d&&d.items)||[];
       if(!items.length){ b.innerHTML='<tr><td colspan="5" class="u360-empty">'+uT('activityEmpty')+'</td></tr>'; return; }
       b.innerHTML = items.map(function(a){
         var evt = a.event==='session.revoked'?uT('eventRevoked'):uT('eventCreated');
         var res = a.result==='revoked'?uT('resultRevoked'):uT('resultActive');
-        return '<tr><td>'+esc(evt)+'</td><td>'+esc(a.time?VeloraLocale.date(a.time):'—')+'</td>'
+        return '<tr><td>'+esc(evt)+'</td><td>'+esc(a.time?TiraltaLocale.date(a.time):'—')+'</td>'
           +'<td>'+esc(a.ip||'—')+'</td><td class="u360-ua" title="'+esc(a.userAgent||'')+'">'+esc(a.userAgent||'—')+'</td>'
           +'<td><span class="st '+((a.result==='revoked')?'suspended':'active')+'"><span class="dot"></span>'+esc(res)+'</span></td></tr>';
       }).join('');
@@ -2046,20 +2046,20 @@ function toggleMobileSidebar() {
   function loadAudit(){
     var b=$('u360AuditBody'); if(!b) return;
     b.innerHTML='<tr><td colspan="4" class="u360-empty">'+uT('loading')+'</td></tr>';
-    VeloraData.request('/api/v1/admin/users/'+u360State.id+'/audit').then(function(d){
+    TiraltaData.request('/api/v1/admin/users/'+u360State.id+'/audit').then(function(d){
       var items=(d&&d.items)||[];
       if(!items.length){ b.innerHTML='<tr><td colspan="4" class="u360-empty">'+uT('auditEmpty')+'</td></tr>'; return; }
       b.innerHTML = items.map(function(a){
         var actor = a.actorUserId===0 ? (a.actorRole||'system') : (a.actorRole||'')+' #'+(a.actorUserId||'');
         return '<tr><td>'+esc(actor)+'</td><td>'+esc(a.action||'—')+'</td>'
-          +'<td>'+esc(a.createdAt?VeloraLocale.date(a.createdAt):'—')+'</td>'
+          +'<td>'+esc(a.createdAt?TiraltaLocale.date(a.createdAt):'—')+'</td>'
           +'<td><span class="st '+(a.result==='denied'?'suspended':'active')+'"><span class="dot"></span>'+esc(a.result||'—')+'</span></td></tr>';
       }).join('');
     }).catch(function(e){ b.innerHTML='<tr><td colspan="4" class="u360-empty">'+uT('error')+'</td></tr>'; });
   }
 
   
-  function signOut(){VeloraData.logout().finally(function(){window.location.replace('/login');});}
+  function signOut(){TiraltaData.logout().finally(function(){window.location.replace('/login');});}
   if($('logoutBtn')) $('logoutBtn').addEventListener('click',signOut);
   if($('mUserAv')) $('mUserAv').addEventListener('click',signOut);
 
@@ -2069,13 +2069,13 @@ function toggleMobileSidebar() {
       showErr(t('admin.forbidden'));
       document.querySelectorAll('.kpi-grid,.charts,.user-panel').forEach(function(el){el.style.opacity='.35';el.style.pointerEvents='none';});
     }else{
-      showErr(VeloraLocale.errorMessage(e,'admin.loadFailed'));
+      showErr(TiraltaLocale.errorMessage(e,'admin.loadFailed'));
     }
   }
   
   
-  if (VeloraData.ready) {
-    VeloraData.ready().then(function(u){ if(u) return boot(); }).catch(onLoadError);
+  if (TiraltaData.ready) {
+    TiraltaData.ready().then(function(u){ if(u) return boot(); }).catch(onLoadError);
   } else {
     boot().catch(onLoadError);
   }
@@ -2084,7 +2084,7 @@ function toggleMobileSidebar() {
   
   
   function fT(stem, p){ return t('admin.flags.'+stem, p); }
-  function fRole(){ try{ var u=VeloraData.getUser(); return (u&&u.role)||''; }catch(e){ return ''; } }
+  function fRole(){ try{ var u=TiraltaData.getUser(); return (u&&u.role)||''; }catch(e){ return ''; } }
   function fCanEdit(){ return fRole()==='super_admin'; }
   function fErr(msg){ var b=$('flagsErrorBox'); if(b){ b.hidden=false; var s=b.querySelector('span'); if(s) s.textContent=msg; } }
   function fErrHide(){ var b=$('flagsErrorBox'); if(b) b.hidden=true; }
@@ -2094,7 +2094,7 @@ function toggleMobileSidebar() {
     var body=$('flagsBody'); if(!body) return;
     fErrHide();
     body.innerHTML='<tr><td colspan="6" class="sys-empty">'+esc(fT('loading'))+'</td></tr>';
-    VeloraData.request('/api/v1/admin/feature-flags').then(function(d){
+    TiraltaData.request('/api/v1/admin/feature-flags').then(function(d){
       var env=(d&&d.environment)||''; var envEl=$('flagsEnv'); if(envEl) envEl.textContent=env;
       var flags=(d&&d.flags)||[]; fFlagsData=flags;
       if(!flags.length){ body.innerHTML='<tr><td colspan="6" class="sys-empty">'+esc(fT('empty'))+'</td></tr>'; return; }
@@ -2132,10 +2132,10 @@ function toggleMobileSidebar() {
     else if(act==='disable'){ fGo(fT('confirmDisableTitle'), fT('confirmDisableMsg',{feature:name}), function(){ fPatch(name,{enabled:false,rollout:0}); }); }
     else if(act==='target'){ fEditTargeting(f); }
   }
-  function fGo(title,msg,fn){ VeloraDialog.confirm(msg,{title:title,confirm:fT('save'),cancel:fT('cancel')}).then(function(yes){ if(yes) fn(); }); }
+  function fGo(title,msg,fn){ TiraltaDialog.confirm(msg,{title:title,confirm:fT('save'),cancel:fT('cancel')}).then(function(yes){ if(yes) fn(); }); }
   function fPatch(name, body){
     fErrHide();
-    VeloraData.request('/api/v1/admin/feature-flags/'+encodeURIComponent(name), { method:'PATCH', body:body }).then(function(){
+    TiraltaData.request('/api/v1/admin/feature-flags/'+encodeURIComponent(name), { method:'PATCH', body:body }).then(function(){
       fErr(''); var b=$('flagsErrorBox'); if(b) b.hidden=true;
       loadFlags();           
     }).catch(function(e){ fErr(eventMessage(e) || fT('saveError')); });
@@ -2157,16 +2157,16 @@ function toggleMobileSidebar() {
 
   (function initFlags(){
     if(!$('flagsBody')) return;
-    if(!VeloraData.ready){ return; }
-    VeloraData.ready().then(function(u){ if(u) loadFlags(); }).catch(function(){});
+    if(!TiraltaData.ready){ return; }
+    TiraltaData.ready().then(function(u){ if(u) loadFlags(); }).catch(function(){});
     var r=$('flagsRefresh'); if(r){ r.addEventListener('click', function(){ loadFlags(); }); }
   })();
 
   
   
   
-  function bK(stem){ return window.VeloraAdminBillingKeys && window.VeloraAdminBillingKeys[stem] || stem; }
-  function bT(stem, p){ return VeloraLocale.t(bK(stem), p); }
+  function bK(stem){ return window.TiraltaAdminBillingKeys && window.TiraltaAdminBillingKeys[stem] || stem; }
+  function bT(stem, p){ return TiraltaLocale.t(bK(stem), p); }
   function bErr(msg){ var b=$('billingErrorBox'); if(b){ b.hidden=false; var s=b.querySelector('span'); if(s) s.textContent=msg; } }
   function bErrHide(){ var b=$('billingErrorBox'); if(b) b.hidden=true; }
   function bPlanLabel(k){ return k==='pro' ? bT('pro') : bT('free'); }
@@ -2176,7 +2176,7 @@ function toggleMobileSidebar() {
     var body=$('billingBody'); if(!body) return;
     bErrHide();
     body.innerHTML='<div class="sys-empty">'+esc(bT('loading'))+'</div>';
-    VeloraData.request('/api/v1/admin/billing').then(function(d){
+    TiraltaData.request('/api/v1/admin/billing').then(function(d){
       var data=(d&&d.data)?d.data:d;
       body.innerHTML = bOverview(data);
     }).catch(function(e){
@@ -2236,19 +2236,19 @@ function toggleMobileSidebar() {
 
   (function initBilling(){
     if(!$('billingBody')) return;
-    if(!VeloraData.ready){ return; }
-    VeloraData.ready().then(function(u){ if(u) loadBilling(); }).catch(function(){});
+    if(!TiraltaData.ready){ return; }
+    TiraltaData.ready().then(function(u){ if(u) loadBilling(); }).catch(function(){});
     var r=$('billingRefresh'); if(r){ r.addEventListener('click', function(){ loadBilling(); }); }
   })();
 
   
   
   
-  function aK(stem){ return window.VeloraAdminAnalyticsKeys && window.VeloraAdminAnalyticsKeys[stem] || stem; }
-  function aT(stem, p){ return VeloraLocale.t(aK(stem), p); }
+  function aK(stem){ return window.TiraltaAdminAnalyticsKeys && window.TiraltaAdminAnalyticsKeys[stem] || stem; }
+  function aT(stem, p){ return TiraltaLocale.t(aK(stem), p); }
   function aErr(msg){ var b=$('analyticsErrorBox'); if(b){ b.hidden=false; var s=b.querySelector('span'); if(s) s.textContent=msg; } }
   function aErrHide(){ var b=$('analyticsErrorBox'); if(b) b.hidden=true; }
-  function aFetch(path){ return VeloraData.request(path).then(function(d){ return (d&&d.data)?d.data:d; }); }
+  function aFetch(path){ return TiraltaData.request(path).then(function(d){ return (d&&d.data)?d.data:d; }); }
   var aRange = '30d';
 
   function aQuery(){
@@ -2398,8 +2398,8 @@ function toggleMobileSidebar() {
 
   (function initAnalytics(){
     if(!$('analyticsBody')) return;
-    if(!VeloraData.ready){ return; }
-    VeloraData.ready().then(function(u){ if(u) loadAnalytics(); }).catch(function(){});
+    if(!TiraltaData.ready){ return; }
+    TiraltaData.ready().then(function(u){ if(u) loadAnalytics(); }).catch(function(){});
     var r=$('analyticsRefresh'); if(r){ r.addEventListener('click', function(){ loadAnalytics(); }); }
     var sel=$('analyticsRange'); if(sel){
       sel.addEventListener('change', function(){

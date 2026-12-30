@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Velora\Core;
+namespace Tiralta\Core;
 
 /**
  * Field-level AES-256-GCM encryption for broker secrets (roadmap v0.2 spec,

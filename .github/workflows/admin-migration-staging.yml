@@ -55,7 +55,7 @@ jobs:
   backup:
     if: ${{ (inputs.mode || github.event.inputs.mode) == 'apply' }}
     secrets: inherit
-    uses: ./.github/workflows/velora-db-backup-staging.yml
+    uses: ./.github/workflows/tiralta-db-backup-staging.yml
 
   migrate:
     name: Admin migration check/apply on STAGING
@@ -91,7 +91,7 @@ jobs:
           set -euo pipefail
           # Canonical gate implementation: the mutating probe below may only run
           # when THIS step proves a fresh INTEGRITY_VERIFIED backup exists.
-          python3 ops/velora-mgmt/backup_gate.py
+          python3 ops/tiralta-mgmt/backup_gate.py
 
       - name: Install lftp
         run: |
@@ -124,7 +124,7 @@ jobs:
           export NAME HASH
           python3 - <<'PY'
           import os, pathlib
-          tpl = pathlib.Path('ops/velora-mgmt/probe/admin_migration_probe.php.tmpl').read_text()
+          tpl = pathlib.Path('ops/tiralta-mgmt/probe/admin_migration_probe.php.tmpl').read_text()
           tpl = (tpl.replace('__HASH__', os.environ['HASH'])
                      .replace('__MODE__', os.environ['INPUT_MODE'])
                      .replace('__ENV__', 'staging'))

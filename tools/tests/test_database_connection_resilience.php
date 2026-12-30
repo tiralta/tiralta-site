@@ -48,9 +48,9 @@ file_put_contents($root . '/config/velora.env', implode("\n", [
 
 require dirname(__DIR__, 2) . '/api/src/bootstrap.php';
 
-use Velora\Core\Database;
-use Velora\Core\Exceptions\ServiceUnavailableException;
-use Velora\Core\Exceptions\ApiException;
+use Tiralta\Core\Database;
+use Tiralta\Core\Exceptions\ServiceUnavailableException;
+use Tiralta\Core\Exceptions\ApiException;
 
 // ---- Scenario 1: successful connection (SQLite) ----
 try {

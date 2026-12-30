@@ -4,8 +4,8 @@
 <script data-velora-early="1">
 (function(){
   document.addEventListener('DOMContentLoaded', function () {
-    if (!window.VeloraData) { window.location.replace('/login'); return; }
-    VeloraData.requireSession('/login').catch(function () { window.location.replace('/login'); });
+    if (!window.TiraltaData) { window.location.replace('/login'); return; }
+    TiraltaData.requireSession('/login').catch(function () { window.location.replace('/login'); });
   });
 })();
 </script>
@@ -13,7 +13,7 @@
 (function(){
   function hideAdmin() {
     try {
-      var u = window.VeloraData ? VeloraData.getUser() : null;
+      var u = window.TiraltaData ? TiraltaData.getUser() : null;
       var isAdmin = u && u.role === 'admin';
       var nodes = document.querySelectorAll('[data-velora-adminhide-target="1"], #adminLinkSide, #adminLinkNav');
       for (var i = 0; i < nodes.length; i++) {
@@ -31,7 +31,7 @@
 })();
 </script>
 <meta charset="utf-8"/><script src="/public/assets/velora-locale-registry.js?v=2026.08.30.2"></script>
-<script src="/public/assets/velora-latin-digits.js?v=2026.08.30.8"></script><script src="/public/assets/velora-locale-bootstrap.js?v=2026.08.30.2"></script><link href="/public/assets/velora-localization.css?v=2026.08.30.2" rel="stylesheet"/><script src="/public/assets/velora-localization.js?v=2026.08.30.2"></script><script src="/public/assets/velora-data.js?v=2026.08.30.2"></script><script defer="" src="/public/assets/velora-dynamic-content.js?v=2026.08.30.2"></script><meta content="width=device-width,initial-scale=1" name="viewport"/><title data-i18n="pages.news.news.events.velora.08fdeb55">اخبار و رویدادها | VELORA</title><style>:root{--g:#ffd36c;--m:#adb6c5;--green:#67e1aa}*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 15% 88%,#a8792145,transparent 35%),#070707;color:#f8f7f3;font-family:Tahoma,Arial}.shell{display:flex;min-height:100vh}.side{width:270px;padding:25px 17px;background:linear-gradient(180deg,#0e1a33,#060a14);border-left:1px solid rgba(212,175,55,.35);display:flex;flex-direction:column}.logo{font:bold 23px Arial;letter-spacing:5px;color:#fff0bd;padding:3px 8px 34px}.logo b{color:var(--g);font-size:30px}.nav{display:grid;gap:5px}.nav a{display:flex;gap:12px;align-items:center;padding:13px;color:#f4df9f;text-decoration:none;border-radius:10px;font-size:13px;font-weight:bold}.nav a.active{color:#fff;border:1px solid #e9c75e88;background:#d3aa5025}.ico{width:19px;color:var(--g);font:19px Arial}.user{margin-top:auto;border:1px solid #fff2;border-radius:12px;padding:12px;background:#08101d77;font-size:12px}.user small{display:block;color:var(--m);margin-top:5px;font-size:10px}.main{flex:1;padding:24px}.top,.card{border:1px solid #ffffff35;border-radius:14px;background:linear-gradient(135deg,#fff2,#0a0a0b90)}.top{padding:15px 18px}.top i{display:block;color:#e7c15a;font:8px Arial;letter-spacing:2px}.top b{display:block;margin-top:5px;font-size:17px}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:13px}.card{padding:16px;min-height:125px}.card small{color:var(--m)}.card b{display:block;margin-top:14px;font:700 21px Arial;color:#fff0bd}.panel{margin-top:13px;min-height:270px}.green{color:var(--green)!important}@media(max-width:980px){.side{display:none}.main{padding:12px}.grid{grid-template-columns:1fr 1fr}}
+<script src="/public/assets/velora-latin-digits.js?v=2026.08.30.8"></script><script src="/public/assets/velora-locale-bootstrap.js?v=2026.08.30.2"></script><link href="/public/assets/velora-localization.css?v=2026.08.30.2" rel="stylesheet"/><script src="/public/assets/velora-localization.js?v=2026.08.30.2"></script><script src="/public/assets/velora-data.js?v=2026.08.30.2"></script><script defer="" src="/public/assets/velora-dynamic-content.js?v=2026.08.30.2"></script><meta content="width=device-width,initial-scale=1" name="viewport"/><title data-i18n="pages.news.news.events.velora.08fdeb55">اخبار و رویدادها | TIRALTA</title><style>:root{--g:#ffd36c;--m:#adb6c5;--green:#67e1aa}*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 15% 88%,#a8792145,transparent 35%),#070707;color:#f8f7f3;font-family:Tahoma,Arial}.shell{display:flex;min-height:100vh}.side{width:270px;padding:25px 17px;background:linear-gradient(180deg,#0e1a33,#060a14);border-left:1px solid rgba(212,175,55,.35);display:flex;flex-direction:column}.logo{font:bold 23px Arial;letter-spacing:5px;color:#fff0bd;padding:3px 8px 34px}.logo b{color:var(--g);font-size:30px}.nav{display:grid;gap:5px}.nav a{display:flex;gap:12px;align-items:center;padding:13px;color:#f4df9f;text-decoration:none;border-radius:10px;font-size:13px;font-weight:bold}.nav a.active{color:#fff;border:1px solid #e9c75e88;background:#d3aa5025}.ico{width:19px;color:var(--g);font:19px Arial}.user{margin-top:auto;border:1px solid #fff2;border-radius:12px;padding:12px;background:#08101d77;font-size:12px}.user small{display:block;color:var(--m);margin-top:5px;font-size:10px}.main{flex:1;padding:24px}.top,.card{border:1px solid #ffffff35;border-radius:14px;background:linear-gradient(135deg,#fff2,#0a0a0b90)}.top{padding:15px 18px}.top i{display:block;color:#e7c15a;font:8px Arial;letter-spacing:2px}.top b{display:block;margin-top:5px;font-size:17px}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:13px}.card{padding:16px;min-height:125px}.card small{color:var(--m)}.card b{display:block;margin-top:14px;font:700 21px Arial;color:#fff0bd}.panel{margin-top:13px;min-height:270px}.green{color:var(--green)!important}@media(max-width:980px){.side{display:none}.main{padding:12px}.grid{grid-template-columns:1fr 1fr}}
   .sidebar{width:240px;flex-shrink:0;background:linear-gradient(180deg,rgba(10,17,34,.9),rgba(6,10,20,.95));border-left:1px solid var(--border, rgba(255,255,255,.07));display:flex;flex-direction:column;padding:20px 14px;position:sticky;top:0;height:100vh}
   .sb-logo{display:flex;align-items:center;gap:10px;padding:4px 8px 18px}
   .sb-logo img{width:34px;height:34px;filter:drop-shadow(0 0 10px rgba(233,196,92,.35))}
@@ -47,7 +47,7 @@
 </style>
 <style id="velora-unified-luxury-sidebar-css">
 /* ============================================================
-   VELORA UNIFIED LUXURY SIDEBAR (DESKTOP & MOBILE DRAWER)
+   TIRALTA UNIFIED LUXURY SIDEBAR (DESKTOP & MOBILE DRAWER)
    Saturated Royal Gold Icons & Text on Rich Dark Navy Background
    ============================================================ */
 .sidebar {
@@ -277,8 +277,8 @@
 </style>
 <script>
 function toggleMobileSidebar() {
-  var s = document.getElementById('veloraSidebar');
-  var o = document.getElementById('veloraSidebarOverlay');
+  var s = document.getElementById('tiraltaSidebar');
+  var o = document.getElementById('tiraltaSidebarOverlay');
   if (!s || !o) return;
   s.classList.toggle('drawer-open');
   o.classList.toggle('open');
@@ -286,14 +286,14 @@ function toggleMobileSidebar() {
 </script>
 <script data-velora-user-sync="1">
 (function(){
-  function syncVeloraUser() {
+  function syncTiraltaUser() {
     try {
-      var u = window.VeloraData ? VeloraData.getUser() : null;
+      var u = window.TiraltaData ? TiraltaData.getUser() : null;
       if (!u || !u.fullName || u.email === 'ali.rezaei@velora.app') {
         // No fake user injection: show neutral placeholders until the memory session is ready.
         u = null;
       }
-      var name = (u && u.fullName) ? u.fullName : VeloraLocale.t('common.user');
+      var name = (u && u.fullName) ? u.fullName : TiraltaLocale.t('common.user');
       var email = (u && u.email) ? u.email : '';
       var av = name.trim().charAt(0) || 'V';
 
@@ -310,7 +310,7 @@ function toggleMobileSidebar() {
       if (elEmail) elEmail.textContent = email;
 
       var elGreet = document.getElementById('greetName');
-      if (elGreet) elGreet.textContent = name.split(' ')[0] || VeloraLocale.t('common.trader');
+      if (elGreet) elGreet.textContent = name.split(' ')[0] || TiraltaLocale.t('common.trader');
 
       var elPName = document.getElementById('pName');
       if (elPName) elPName.textContent = name;
@@ -319,16 +319,16 @@ function toggleMobileSidebar() {
       if (elPMail) elPMail.textContent = email;
     } catch(e) {}
   }
-  if (window.VeloraLocale && VeloraLocale.ready) {
-    VeloraLocale.ready.then(syncVeloraUser).catch(function () {});
-    document.addEventListener('velora:locale-change', syncVeloraUser);
-    window.addEventListener('velora:session', syncVeloraUser);
+  if (window.TiraltaLocale && TiraltaLocale.ready) {
+    TiraltaLocale.ready.then(syncTiraltaUser).catch(function () {});
+    document.addEventListener('velora:locale-change', syncTiraltaUser);
+    window.addEventListener('velora:session', syncTiraltaUser);
   }
 })();
 </script>
 <style id="velora-modern-topbar-css">
 /* ============================================================
-   VELORA LUXURY TOP NAVIGATION & BACK-BAR (DESKTOP & MOBILE)
+   TIRALTA LUXURY TOP NAVIGATION & BACK-BAR (DESKTOP & MOBILE)
    Frosted Glass · Saturated Royal Gold · Interactive Breadcrumbs
    ============================================================ */
 .velora-top-nav-bar {
@@ -481,8 +481,8 @@ function toggleMobileSidebar() {
 </style>
 <link rel="stylesheet" href="/public/assets/velora-latin-digits.css?v=2026.08.30.8">
 <link rel="stylesheet" href="/public/assets/velora-sidebar-icons.css?v=2026.08.13.45"><script src="/public/assets/velora-sidebar-icons.js?v=2026.08.13.42"></script>
-</head><body><div class="shell"><aside class="sidebar" id="veloraSidebar">
-<div class="sb-logo"><img alt="V" src="/velora-logo.svg"/><span data-i18n="common.velora.2e043621">VELORA</span></div>
+</head><body><div class="shell"><aside class="sidebar" id="tiraltaSidebar">
+<div class="sb-logo"><img alt="V" src="/velora-logo.svg"/><span data-i18n="common.velora.2e043621">TIRALTA</span></div>
 <nav class="sb-nav">
 <a class="sb-item" href="/dashboard/index.html"><i class="ico">⌂</i><span data-i18n="common.dashboard.2aea7aaf">داشبورد</span></a>
 <a class="sb-item" href="/markets/index.html"><i class="ico">⌁</i><span data-i18n="common.markets.9f1cdf65">بازارها</span></a>
@@ -509,7 +509,7 @@ function toggleMobileSidebar() {
 </button>
 </div>
 </aside>
-<div class="sidebar-overlay" id="veloraSidebarOverlay" onclick="toggleMobileSidebar()"></div><main class="main">
+<div class="sidebar-overlay" id="tiraltaSidebarOverlay" onclick="toggleMobileSidebar()"></div><main class="main">
 <div class="velora-top-nav-bar">
 <div class="velora-nav-left">
 <button aria-label="منو" class="sidebar-drawer-toggle" data-i18n-aria-label="common.menu.1f381a4e" onclick="toggleMobileSidebar()" type="button"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>

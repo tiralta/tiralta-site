@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Velora\AI\Feedback;
+namespace Tiralta\AI\Feedback;
 
-use Velora\AI\Repositories\AIRepository;
+use Tiralta\AI\Repositories\AIRepository;
 
 /**
  * Repository for ai_feedback — stores user corrections for future training.
