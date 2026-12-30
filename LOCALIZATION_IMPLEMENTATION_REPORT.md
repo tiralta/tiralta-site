@@ -1,4 +1,4 @@
-# VELORA Trade localization refactor — implementation report
+# TIRALTA Trade localization refactor — implementation report
 
 Date: 2026-08-13  
 Release: `2026.08.13.7`  

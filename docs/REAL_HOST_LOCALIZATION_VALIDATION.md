@@ -1,4 +1,4 @@
-# VELORA — Real Host Localization Validation Checklist
+# TIRALTA — Real Host Localization Validation Checklist
 
 > **Purpose:** manual, human-run verification on the actual production (or a
 > production-equivalent) host, after the FA/EN localization closure work has

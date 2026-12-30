@@ -1,4 +1,4 @@
-# Velora AI Retention Cron Setup (cPanel)
+# Tiralta AI Retention Cron Setup (cPanel)
 
 ## Purpose
 

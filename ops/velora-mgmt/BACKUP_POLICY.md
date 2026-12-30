@@ -1,4 +1,4 @@
-# Velora Backup, Retention & Rollback — Discovery & Architecture
+# Tiralta Backup, Retention & Rollback — Discovery & Architecture
 
 > Status labels: **VERIFIED** (direct evidence) · **PARTIALLY VERIFIED** · **UNVERIFIED** ·
 > **BLOCKED** / **NOT IMPLEMENTED**. No backup is claimed without evidence.
@@ -150,7 +150,7 @@ NO VERIFIED BACKUP → STOP
   deploy or migration jobs) and via `workflow_call` from deploy/migration
   workflows. The temporary server-side dump under `velora_private_staging/backups/`
   is never the canonical backup; the verified artifact is the Release Asset in
-  **veloratrade/velora-backups**.
+  **tiralta/tiralta-backups**.
 - **Valid evidence (machine-verifiable only):** the reusable workflow's outputs —
   `backup_id` (`db-backup-staging-*`), `release_tag`, `sha256` (64-hex),
   `source_commit_sha`, `verification_status == INTEGRITY_VERIFIED`, `environment`.

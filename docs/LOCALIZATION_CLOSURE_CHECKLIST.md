@@ -1,9 +1,9 @@
-# VELORA — Localization Closure Checklist (fa/en)
+# TIRALTA — Localization Closure Checklist (fa/en)
 
 > **Status of this document:** merged closure checklist. It carries forward every item from
 > the existing bilingual governance checklist, [`05_BILINGUAL_CHECKLIST.md`](./05_BILINGUAL_CHECKLIST.md)
 > (PR-02, static-catalog / route-build scope), and adds the full-product coverage items
-> discovered by the **Velora FA/EN Localization — Final Gap Audit** (dashboard/API/backend,
+> discovered by the **Tiralta FA/EN Localization — Final Gap Audit** (dashboard/API/backend,
 > user-preference persistence, and future-feature readiness — see
 > `velora_complete_localization_audit.md`). No original item was deleted; duplicates across
 > the two source documents were consolidated into a single row with combined evidence.

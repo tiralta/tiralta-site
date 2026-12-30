@@ -1,4 +1,4 @@
-VELORA — بسته کامل تغییرات برای هاست
+TIRALTA — بسته کامل تغییرات برای هاست
 نسخه: 2026.08.13.47
 دامنه: https://veloratrade.ir
 ریشه: /home/piknet/public_html/

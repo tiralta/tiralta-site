@@ -70,7 +70,7 @@ final report (§18)
   (approved-article pipeline) is NOT the same thing as instance migration.
   Do not reuse archive tooling to copy instance graphs, and do not reuse
   this migration procedure to process archive articles.
-- The Gemini Relay (Velora runtime → Gemini via n8n) is untouched by
+- The Gemini Relay (Tiralta runtime → Gemini via n8n) is untouched by
   migration except as noted by the owner.
 
 ## 4. Read-only discovery phase
@@ -108,7 +108,7 @@ For each instance, record per table: name, live id, columns (name + type +
 required), row count (count only; row content only if the owner later
 authorizes row transfer).
 
-Canonical Velora table names (compare by **name**, never by id):
+Canonical Tiralta table names (compare by **name**, never by id):
 
 `seo_scan_snapshots`, `seo_gsc_snapshots`, `seo_opportunities`,
 `seo_run_log`, `seo_article_drafts`, `seo_article_archive`.
@@ -309,7 +309,7 @@ owner decision needed. Then wait.
 
 ## 20. No-production-data rule
 
-- No production Velora application data is in scope for n8n instance
+- No production Tiralta application data is in scope for n8n instance
   migration. n8n Data Table **row content** is copied only if the owner
   explicitly authorizes row transfer for named tables (§§6, 15–16).
 - **Production data is not copied into velora-modern** as part of this
@@ -317,7 +317,7 @@ owner decision needed. Then wait.
 
 ## 21. No-database-migration rule
 
-- **The production Velora database is not part of this migration.** No
+- **The production Tiralta database is not part of this migration.** No
   schema change, no data move, no backup/restore, no seed, no
   deploy-adjacent database work is authorized by this contract.
 - Database migration is OUT OF SCOPE. If database work is ever requested,

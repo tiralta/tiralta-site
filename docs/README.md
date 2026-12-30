@@ -1,4 +1,4 @@
-# VELORA — Engineering Operations Handbook
+# TIRALTA — Engineering Operations Handbook
 
 > ## ⛔ START HERE — دستورالعمل اجباری agent
 >
@@ -94,7 +94,7 @@
 | وضعیت | ACTIVE |
 | آخرین به‌روزرسانی | 2026-08-28 |
 | مالک | veloratrade (Project Owner) |
-| دامنه اعتبار | کل مخزن `veloratrade/veloratrade` و محیط‌های Staging/Production |
+| دامنه اعتبار | کل مخزن `tiralta/tiralta-site` و محیط‌های Staging/Production |
 | مرجع نسخه پایه | Git tag: **`docs-baseline-v1`** (کامیت `06408c9`) |
 | چرخه بازبینی | پس از هر عملیات مؤثر بر محیط‌ها یا اسناد، در همان جلسه |
 

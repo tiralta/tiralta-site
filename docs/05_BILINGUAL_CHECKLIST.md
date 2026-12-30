@@ -1,4 +1,4 @@
-# VELORA — Bilingual Checklist (fa/en)
+# TIRALTA — Bilingual Checklist (fa/en)
 
 ## 0. Non-Negotiable Bilingual Development Rules
 
@@ -68,7 +68,7 @@
 
 ---
 
-> **Purpose:** the human-side governance checklist for the Velora bilingual system.
+> **Purpose:** the human-side governance checklist for the Tiralta bilingual system.
 > The automated gates catch regressions in CI; this document is the manual surface
 > every release and every new user-facing feature must pass.
 >

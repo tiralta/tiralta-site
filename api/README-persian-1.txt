@@ -1,4 +1,4 @@
-قالب Premium ایمیل خوش‌آمدگویی VELORA
+قالب Premium ایمیل خوش‌آمدگویی TIRALTA
 
 فقط این فایل را با Overwrite جایگزین کنید:
 api/src/Auth/AuthService.php → public_html/api/src/Auth/AuthService.php

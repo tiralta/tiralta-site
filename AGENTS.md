@@ -1,6 +1,6 @@
-# VELORA — Agent Operating Contract
+# TIRALTA — Agent Operating Contract
 
-این فایل قرارداد اجباری تمام Agentهایی است که روی مخزن `veloratrade/veloratrade` کار می‌کنند.
+این فایل قرارداد اجباری تمام Agentهایی است که روی مخزن `tiralta/tiralta-site` کار می‌کنند.
 عبارت‌های **باید** و **ممنوع است** الزام قطعی هستند، نه پیشنهاد.
 
 ## 1. هدف

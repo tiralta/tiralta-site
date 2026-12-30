@@ -1,4 +1,4 @@
-# VELORA — PROJECT STRUCTURE MAP & PATH AUDIT
+# TIRALTA — PROJECT STRUCTURE MAP & PATH AUDIT
 
 **Verified English Source-of-Truth Baseline**
 
@@ -139,7 +139,7 @@ No CRITICAL issue was verified. Four HIGH findings concern source-tree data/runt
 ### Import and Path Contract
 
 - Browser code uses global namespaces and script ordering; no @/ alias or bundler resolution exists.
-- PHP autoload maps only Velora\ to api/src/{Namespace}.php; Composer is not used.
+- PHP autoload maps only Tiralta\ to api/src/{Namespace}.php; Composer is not used.
 - Static browser paths are predominantly web-root absolute; source-relative paths serve build tooling.
 - Only one case-fold collision exists: MANIFEST.json versus manifest.json.
 
@@ -235,41 +235,41 @@ Every handler below was verified for class-file and method existence. Protected 
 | Method + path | Handler | Access / permission | Status / limit |
 |---|---|---|---|
 | GET /health | Inline response | Public | Handled before Router dispatch |
-| POST /api/v1/auth/register | Velora\Auth\AuthController::register | Public | Handler verified; rate 5 / 3600 s |
-| POST /api/v1/auth/verify-email | Velora\Auth\AuthController::verifyEmail | Public | Handler verified; rate 20 / 900 s |
-| POST /api/v1/auth/resend-verification | Velora\Auth\AuthController::resendVerification | Public | Handler verified; rate 4 / 3600 s |
-| POST /api/v1/auth/resend-verification-email | Velora\Auth\AuthController::resendVerification | Public | Handler verified; rate 4 / 3600 s |
-| POST /api/v1/auth/login | Velora\Auth\AuthController::login | Public | Handler verified; rate 8 / 300 s |
-| POST /api/v1/auth/refresh | Velora\Auth\AuthController::refresh | Public | Handler verified; rate 30 / 300 s |
-| POST /api/v1/auth/logout | Velora\Auth\AuthController::logout | Public | Handler verified |
-| POST /api/v1/auth/forgot-password | Velora\Auth\AuthController::forgotPassword | Public | Handler verified; rate 4 / 3600 s |
-| POST /api/v1/auth/reset-password | Velora\Auth\AuthController::resetPassword | Public | Handler verified; rate 6 / 3600 s |
-| POST /api/v1/content-translations/lookup | Velora\Core\Locale\ContentTranslationController::lookup | Public | Handler verified |
-| GET /api/v1/auth/me | Velora\Auth\AuthController::me | JWT authenticated | Handler verified |
-| POST /api/v1/auth/change-password | Velora\Auth\AuthController::changePassword | JWT authenticated | Handler verified; rate 8 / 900 s |
-| GET /api/v1/trades | Velora\Trades\TradeController::index | JWT authenticated | Handler verified |
-| POST /api/v1/trades | Velora\Trades\TradeController::store | JWT authenticated | Handler verified |
-| GET /api/v1/trades/symbols | Velora\Trades\TradeController::symbols | JWT authenticated | Handler verified |
-| POST /api/v1/trades/extract-screenshot | Velora\Trades\ScreenshotExtractController::extract | JWT authenticated | Handler verified; rate 8 / user / 300 s |
-| GET /api/v1/trades/{id}/exits | Velora\Trades\TradeExitController::index | JWT authenticated | Handler verified |
-| POST /api/v1/trades/{id}/exits | Velora\Trades\TradeExitController::store | JWT authenticated | Handler verified |
-| DELETE /api/v1/trades/exits/{exitId} | Velora\Trades\TradeExitController::destroy | JWT authenticated | Handler verified |
-| GET /api/v1/trades/{id} | Velora\Trades\TradeController::show | JWT authenticated | Handler verified |
-| PUT /api/v1/trades/{id} | Velora\Trades\TradeController::update | JWT authenticated | Handler verified |
-| DELETE /api/v1/trades/{id} | Velora\Trades\TradeController::destroy | JWT authenticated | Handler verified |
-| GET /api/v1/accounts | Velora\Accounts\AccountController::index | JWT authenticated | Handler verified |
-| POST /api/v1/accounts | Velora\Accounts\AccountController::store | JWT authenticated | Handler verified |
-| POST /api/v1/accounts/detect-server | Velora\Accounts\AccountController::detectServer | JWT authenticated | Handler verified |
-| POST /api/v1/accounts/connect-metaapi | Velora\Accounts\AccountController::connectMetaApi | JWT authenticated | Handler verified |
-| POST /api/v1/accounts/{id}/sync | Velora\Accounts\AccountController::sync | JWT authenticated | Handler verified |
-| GET /api/v1/accounts/{id}/sync-status | Velora\Accounts\AccountController::syncStatus | JWT authenticated | Handler verified |
-| DELETE /api/v1/accounts/{id} | Velora\Accounts\AccountController::destroy | JWT authenticated | Handler verified |
-| POST /api/v1/webhooks/metaapi | Velora\Webhooks\MetaApiWebhookController::handle | Public transport; HMAC verified in service | Handler verified |
-| GET /api/v1/webhooks/metaapi/test | Velora\Webhooks\MetaApiWebhookController::test | Development only; Production 404 | Handler verified |
-| GET /api/v1/dashboard/summary | Velora\Dashboard\DashboardController::summary | JWT authenticated | Handler verified |
-| GET /api/v1/dashboard/equity-curve | Velora\Dashboard\DashboardController::equityCurve | JWT authenticated | Handler verified |
-| GET /api/v1/dashboard/strategies | Velora\Dashboard\DashboardController::strategies | JWT authenticated | Handler verified |
-| GET /api/v1/admin/users | Velora\Admin\AdminController::users | JWT + admin role | Handler verified |
+| POST /api/v1/auth/register | Tiralta\Auth\AuthController::register | Public | Handler verified; rate 5 / 3600 s |
+| POST /api/v1/auth/verify-email | Tiralta\Auth\AuthController::verifyEmail | Public | Handler verified; rate 20 / 900 s |
+| POST /api/v1/auth/resend-verification | Tiralta\Auth\AuthController::resendVerification | Public | Handler verified; rate 4 / 3600 s |
+| POST /api/v1/auth/resend-verification-email | Tiralta\Auth\AuthController::resendVerification | Public | Handler verified; rate 4 / 3600 s |
+| POST /api/v1/auth/login | Tiralta\Auth\AuthController::login | Public | Handler verified; rate 8 / 300 s |
+| POST /api/v1/auth/refresh | Tiralta\Auth\AuthController::refresh | Public | Handler verified; rate 30 / 300 s |
+| POST /api/v1/auth/logout | Tiralta\Auth\AuthController::logout | Public | Handler verified |
+| POST /api/v1/auth/forgot-password | Tiralta\Auth\AuthController::forgotPassword | Public | Handler verified; rate 4 / 3600 s |
+| POST /api/v1/auth/reset-password | Tiralta\Auth\AuthController::resetPassword | Public | Handler verified; rate 6 / 3600 s |
+| POST /api/v1/content-translations/lookup | Tiralta\Core\Locale\ContentTranslationController::lookup | Public | Handler verified |
+| GET /api/v1/auth/me | Tiralta\Auth\AuthController::me | JWT authenticated | Handler verified |
+| POST /api/v1/auth/change-password | Tiralta\Auth\AuthController::changePassword | JWT authenticated | Handler verified; rate 8 / 900 s |
+| GET /api/v1/trades | Tiralta\Trades\TradeController::index | JWT authenticated | Handler verified |
+| POST /api/v1/trades | Tiralta\Trades\TradeController::store | JWT authenticated | Handler verified |
+| GET /api/v1/trades/symbols | Tiralta\Trades\TradeController::symbols | JWT authenticated | Handler verified |
+| POST /api/v1/trades/extract-screenshot | Tiralta\Trades\ScreenshotExtractController::extract | JWT authenticated | Handler verified; rate 8 / user / 300 s |
+| GET /api/v1/trades/{id}/exits | Tiralta\Trades\TradeExitController::index | JWT authenticated | Handler verified |
+| POST /api/v1/trades/{id}/exits | Tiralta\Trades\TradeExitController::store | JWT authenticated | Handler verified |
+| DELETE /api/v1/trades/exits/{exitId} | Tiralta\Trades\TradeExitController::destroy | JWT authenticated | Handler verified |
+| GET /api/v1/trades/{id} | Tiralta\Trades\TradeController::show | JWT authenticated | Handler verified |
+| PUT /api/v1/trades/{id} | Tiralta\Trades\TradeController::update | JWT authenticated | Handler verified |
+| DELETE /api/v1/trades/{id} | Tiralta\Trades\TradeController::destroy | JWT authenticated | Handler verified |
+| GET /api/v1/accounts | Tiralta\Accounts\AccountController::index | JWT authenticated | Handler verified |
+| POST /api/v1/accounts | Tiralta\Accounts\AccountController::store | JWT authenticated | Handler verified |
+| POST /api/v1/accounts/detect-server | Tiralta\Accounts\AccountController::detectServer | JWT authenticated | Handler verified |
+| POST /api/v1/accounts/connect-metaapi | Tiralta\Accounts\AccountController::connectMetaApi | JWT authenticated | Handler verified |
+| POST /api/v1/accounts/{id}/sync | Tiralta\Accounts\AccountController::sync | JWT authenticated | Handler verified |
+| GET /api/v1/accounts/{id}/sync-status | Tiralta\Accounts\AccountController::syncStatus | JWT authenticated | Handler verified |
+| DELETE /api/v1/accounts/{id} | Tiralta\Accounts\AccountController::destroy | JWT authenticated | Handler verified |
+| POST /api/v1/webhooks/metaapi | Tiralta\Webhooks\MetaApiWebhookController::handle | Public transport; HMAC verified in service | Handler verified |
+| GET /api/v1/webhooks/metaapi/test | Tiralta\Webhooks\MetaApiWebhookController::test | Development only; Production 404 | Handler verified |
+| GET /api/v1/dashboard/summary | Tiralta\Dashboard\DashboardController::summary | JWT authenticated | Handler verified |
+| GET /api/v1/dashboard/equity-curve | Tiralta\Dashboard\DashboardController::equityCurve | JWT authenticated | Handler verified |
+| GET /api/v1/dashboard/strategies | Tiralta\Dashboard\DashboardController::strategies | JWT authenticated | Handler verified |
+| GET /api/v1/admin/users | Tiralta\Admin\AdminController::users | JWT + admin role | Handler verified |
 
 ### Dependency Flow
 
